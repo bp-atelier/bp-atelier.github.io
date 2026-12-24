@@ -40,6 +40,104 @@
   },
   "apps": [
     {
+      "iconUrl": "",
+      "iconType": "unit",
+      "lightGrad": "linear-gradient(135deg, #ffd6ea 0%, #dcd0ff 52%, #c6f0ff 100%)",
+      "lightIconBg": "linear-gradient(135deg, #f48cc0 0%, #a98bff 100%)",
+      "darkGrad": "linear-gradient(135deg, #2d1222 0%, #1c132a 55%, #110d1b 100%)",
+      "darkIconBg": "linear-gradient(135deg, #7d2444 0%, #3d1d3c 100%)",
+      "tags": [
+        "Test PWA",
+        "Auto-Synced",
+        "Offline",
+        "FOSS"
+      ],
+      "platforms": [
+        "Android",
+        "Linux",
+        "Windows",
+        "iOS"
+      ],
+      "features": [
+        "Automatically discovered by admin.html via app.json",
+        "Real installable PWA with manifest.json",
+        "Permanent link at bp-atelier.github.io/sample-hello-pwa/",
+        "Safe to delete anytime after testing"
+      ],
+      "changelog": [
+        {
+          "ver": "v1.0.0",
+          "date": "2026-12-24",
+          "note": "Added to store"
+        },
+        {
+          "ver": "v1.0.0",
+          "date": "2026-12-24",
+          "note": "Initial sample test release."
+        }
+      ],
+      "screenshots": [
+        {
+          "label": "Hello PWA Screen",
+          "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)",
+          "imageUrl": ""
+        },
+        {
+          "label": "App Preview 1",
+          "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)",
+          "imageUrl": ""
+        },
+        {
+          "label": "App Preview",
+          "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)",
+          "imageUrl": ""
+        },
+        {
+          "label": "App Preview",
+          "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)",
+          "imageUrl": ""
+        },
+        {
+          "label": "App Preview",
+          "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)",
+          "imageUrl": ""
+        },
+        {
+          "label": "App Preview",
+          "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)",
+          "imageUrl": ""
+        },
+        {
+          "label": "App Preview 6",
+          "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)",
+          "imageUrl": ""
+        }
+      ],
+      "id": "sample-hello-pwa",
+      "name": "Sample Hello PWA",
+      "tagline": "A tiny test PWA verifying auto-sync and live install on BP Atelier.",
+      "category": "Utilities",
+      "license": "FOSS (MIT)",
+      "isFoss": true,
+      "isSample": true,
+      "isLive": true,
+      "version": "v1.0.0",
+      "updatedAt": "2026-12-24",
+      "size": "~12 KB",
+      "appUrl": "https://bp-atelier.github.io/sample-hello-pwa/",
+      "repoUrl": "https://github.com/bp-atelier/sample-hello-pwa",
+      "qrUrl": "https://bp-atelier.github.io/?app=sample-hello-pwa",
+      "description": "This tiny sample web app exists to test your complete BP Atelier workflow: drop app.json in its own GitHub repository, click Sync App Repos inside admin.html, then Save & Publish Live to watch it appear on bp-atelier.github.io!",
+      "likes": 0
+    },
+    {
       "id": "best-calculator",
       "name": "Best Calculator",
       "tagline": "Your upcoming first web app: clean, offline-ready everyday math.",
@@ -64,8 +162,18 @@
       "darkGrad": "linear-gradient(135deg, #2d1222 0%, #1c132a 55%, #110d1b 100%)",
       "darkIconBg": "linear-gradient(135deg, #7d2444 0%, #3d1d3c 100%)",
       "iconType": "calc",
-      "tags": ["Offline PWA", "Zero Ads", "FOSS", "In Progress"],
-      "platforms": ["Android", "Linux", "Windows", "iOS"],
+      "tags": [
+        "Offline PWA",
+        "Zero Ads",
+        "FOSS",
+        "In Progress"
+      ],
+      "platforms": [
+        "Android",
+        "Linux",
+        "Windows",
+        "iOS"
+      ],
       "size": "~45 KB",
       "description": "This slot is reserved for the first web app you are currently building. Once you turn on GitHub Pages for its repository (bp-atelier/best-calculator), this product page will link directly to it and let visitors install it as a standalone app.",
       "features": [
@@ -75,12 +183,31 @@
         "Permanent link built for QR codes that will never break"
       ],
       "changelog": [
-        { "ver": "v0.1.0-draft", "date": "2026-12-24", "note": "Product page placeholder reserved before initial launch." }
+        {
+          "ver": "v0.1.0-draft",
+          "date": "2026-12-24",
+          "note": "Product page placeholder reserved before initial launch."
+        }
       ],
       "screenshots": [
-        { "label": "Main Keypad View", "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)", "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)", "imageUrl": "" },
-        { "label": "History Tape Panel", "lightBg": "linear-gradient(135deg,#fff0c2,#ffd1e6)", "darkBg": "linear-gradient(135deg,#2c2013,#150f1d)", "imageUrl": "" },
-        { "label": "Light & Dark Modes", "lightBg": "linear-gradient(135deg,#d8f5ea,#dcd0ff)", "darkBg": "linear-gradient(135deg,#18242a,#1c1228)", "imageUrl": "" }
+        {
+          "label": "Main Keypad View",
+          "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)",
+          "imageUrl": ""
+        },
+        {
+          "label": "History Tape Panel",
+          "lightBg": "linear-gradient(135deg,#fff0c2,#ffd1e6)",
+          "darkBg": "linear-gradient(135deg,#2c2013,#150f1d)",
+          "imageUrl": ""
+        },
+        {
+          "label": "Light & Dark Modes",
+          "lightBg": "linear-gradient(135deg,#d8f5ea,#dcd0ff)",
+          "darkBg": "linear-gradient(135deg,#18242a,#1c1228)",
+          "imageUrl": ""
+        }
       ]
     },
     {
@@ -108,8 +235,16 @@
       "darkGrad": "linear-gradient(135deg, #2b1d17 0%, #241428 55%, #120d19 100%)",
       "darkIconBg": "linear-gradient(135deg, #8b6036 0%, #5b2640 100%)",
       "iconType": "notes",
-      "tags": ["Markdown", "Local-First", "Sample"],
-      "platforms": ["Android", "Linux", "iOS"],
+      "tags": [
+        "Markdown",
+        "Local-First",
+        "Sample"
+      ],
+      "platforms": [
+        "Android",
+        "Linux",
+        "iOS"
+      ],
       "size": "~62 KB",
       "description": "A sample catalog entry demonstrating how a productivity PWA appears in your storefront. Keeps notes locally inside the browser with instant search and keyboard shortcuts.",
       "features": [
@@ -119,12 +254,30 @@
         "Lightweight footprint for older phones"
       ],
       "changelog": [
-        { "ver": "v1.4.2", "date": "2026-12-18", "note": "Added quick tag pinning and soft paper theme tweak." },
-        { "ver": "v1.4.0", "date": "2026-11-30", "note": "Added Markdown live preview toggle." }
+        {
+          "ver": "v1.4.2",
+          "date": "2026-12-18",
+          "note": "Added quick tag pinning and soft paper theme tweak."
+        },
+        {
+          "ver": "v1.4.0",
+          "date": "2026-11-30",
+          "note": "Added Markdown live preview toggle."
+        }
       ],
       "screenshots": [
-        { "label": "Split Markdown Editor", "lightBg": "linear-gradient(135deg,#fff0c2,#ffd6ea)", "darkBg": "linear-gradient(135deg,#2b1c15,#160f1e)", "imageUrl": "" },
-        { "label": "Tag Filter Drawer", "lightBg": "linear-gradient(135deg,#e4d4ff,#ffe1ef)", "darkBg": "linear-gradient(135deg,#241432,#120c19)", "imageUrl": "" }
+        {
+          "label": "Split Markdown Editor",
+          "lightBg": "linear-gradient(135deg,#fff0c2,#ffd6ea)",
+          "darkBg": "linear-gradient(135deg,#2b1c15,#160f1e)",
+          "imageUrl": ""
+        },
+        {
+          "label": "Tag Filter Drawer",
+          "lightBg": "linear-gradient(135deg,#e4d4ff,#ffe1ef)",
+          "darkBg": "linear-gradient(135deg,#241432,#120c19)",
+          "imageUrl": ""
+        }
       ]
     },
     {
@@ -152,8 +305,17 @@
       "darkGrad": "linear-gradient(135deg, #211538 0%, #2f142a 55%, #110c18 100%)",
       "darkIconBg": "linear-gradient(135deg, #52307a 0%, #83294d 100%)",
       "iconType": "timer",
-      "tags": ["Focus Timer", "Sound FX", "Sample"],
-      "platforms": ["Android", "Linux", "Windows", "iOS"],
+      "tags": [
+        "Focus Timer",
+        "Sound FX",
+        "Sample"
+      ],
+      "platforms": [
+        "Android",
+        "Linux",
+        "Windows",
+        "iOS"
+      ],
       "size": "~58 KB",
       "description": "A sample catalog entry showing a cozy focus timer with 25/5 cycles, short break reminders, and session streaks saved locally.",
       "features": [
@@ -163,11 +325,25 @@
         "Works completely offline"
       ],
       "changelog": [
-        { "ver": "v2.0.1", "date": "2026-12-20", "note": "Improved battery efficiency on mobile screens." }
+        {
+          "ver": "v2.0.1",
+          "date": "2026-12-20",
+          "note": "Improved battery efficiency on mobile screens."
+        }
       ],
       "screenshots": [
-        { "label": "Focus Timer Ring", "lightBg": "linear-gradient(135deg,#dcd0ff,#ffcfe8)", "darkBg": "linear-gradient(135deg,#211538,#2b1326)", "imageUrl": "" },
-        { "label": "Daily Streak Grid", "lightBg": "linear-gradient(135deg,#c6f0ff,#dcd0ff)", "darkBg": "linear-gradient(135deg,#122030,#1a122a)", "imageUrl": "" }
+        {
+          "label": "Focus Timer Ring",
+          "lightBg": "linear-gradient(135deg,#dcd0ff,#ffcfe8)",
+          "darkBg": "linear-gradient(135deg,#211538,#2b1326)",
+          "imageUrl": ""
+        },
+        {
+          "label": "Daily Streak Grid",
+          "lightBg": "linear-gradient(135deg,#c6f0ff,#dcd0ff)",
+          "darkBg": "linear-gradient(135deg,#122030,#1a122a)",
+          "imageUrl": ""
+        }
       ]
     },
     {
@@ -195,8 +371,16 @@
       "darkGrad": "linear-gradient(135deg, #132231 0%, #16242a 55%, #110d1b 100%)",
       "darkIconBg": "linear-gradient(135deg, #2b506e 0%, #2a5955 100%)",
       "iconType": "unit",
-      "tags": ["Converter", "Offline PWA", "Sample"],
-      "platforms": ["Android", "Linux", "iOS"],
+      "tags": [
+        "Converter",
+        "Offline PWA",
+        "Sample"
+      ],
+      "platforms": [
+        "Android",
+        "Linux",
+        "iOS"
+      ],
       "size": "~38 KB",
       "description": "A sample utility app designed for instant side-by-side unit conversions without ads, popups, or bloated downloads.",
       "features": [
@@ -206,11 +390,25 @@
         "Copy formatted result with one tap"
       ],
       "changelog": [
-        { "ver": "v1.1.0", "date": "2026-11-12", "note": "Added binary/decimal storage unit mode." }
+        {
+          "ver": "v1.1.0",
+          "date": "2026-11-12",
+          "note": "Added binary/decimal storage unit mode."
+        }
       ],
       "screenshots": [
-        { "label": "Dual Converter Panel", "lightBg": "linear-gradient(135deg,#c6f0ff,#e4d4ff)", "darkBg": "linear-gradient(135deg,#132231,#181228)", "imageUrl": "" },
-        { "label": "Pinned Favorites", "lightBg": "linear-gradient(135deg,#d8f5ea,#c6f0ff)", "darkBg": "linear-gradient(135deg,#162624,#121a2a)", "imageUrl": "" }
+        {
+          "label": "Dual Converter Panel",
+          "lightBg": "linear-gradient(135deg,#c6f0ff,#e4d4ff)",
+          "darkBg": "linear-gradient(135deg,#132231,#181228)",
+          "imageUrl": ""
+        },
+        {
+          "label": "Pinned Favorites",
+          "lightBg": "linear-gradient(135deg,#d8f5ea,#c6f0ff)",
+          "darkBg": "linear-gradient(135deg,#162624,#121a2a)",
+          "imageUrl": ""
+        }
       ]
     },
     {
@@ -238,8 +436,16 @@
       "darkGrad": "linear-gradient(135deg, #251538 0%, #1a1930 55%, #0f0b17 100%)",
       "darkIconBg": "linear-gradient(135deg, #5d3282 0%, #314468 100%)",
       "iconType": "synth",
-      "tags": ["Audio", "Ambient", "Sample"],
-      "platforms": ["Android", "Linux", "Windows"],
+      "tags": [
+        "Audio",
+        "Ambient",
+        "Sample"
+      ],
+      "platforms": [
+        "Android",
+        "Linux",
+        "Windows"
+      ],
       "size": "~94 KB",
       "description": "A sample non-FOSS (freeware) listing so you can see how the FOSS Only filter works inside the store catalog.",
       "features": [
@@ -248,11 +454,25 @@
         "Touch-friendly pads for phones"
       ],
       "changelog": [
-        { "ver": "v0.9.5", "date": "2026-12-05", "note": "Added low-latency mobile audio unlock." }
+        {
+          "ver": "v0.9.5",
+          "date": "2026-12-05",
+          "note": "Added low-latency mobile audio unlock."
+        }
       ],
       "screenshots": [
-        { "label": "Chime Grid View", "lightBg": "linear-gradient(135deg,#e7d9ff,#ffe0f0)", "darkBg": "linear-gradient(135deg,#26163a,#241126)", "imageUrl": "" },
-        { "label": "Mixer Controls", "lightBg": "linear-gradient(135deg,#c8f0f9,#e7d9ff)", "darkBg": "linear-gradient(135deg,#182436,#1d142c)", "imageUrl": "" }
+        {
+          "label": "Chime Grid View",
+          "lightBg": "linear-gradient(135deg,#e7d9ff,#ffe0f0)",
+          "darkBg": "linear-gradient(135deg,#26163a,#241126)",
+          "imageUrl": ""
+        },
+        {
+          "label": "Mixer Controls",
+          "lightBg": "linear-gradient(135deg,#c8f0f9,#e7d9ff)",
+          "darkBg": "linear-gradient(135deg,#182436,#1d142c)",
+          "imageUrl": ""
+        }
       ]
     },
     {
@@ -280,8 +500,17 @@
       "darkGrad": "linear-gradient(135deg, #331320 0%, #271522 55%, #120c18 100%)",
       "darkIconBg": "linear-gradient(135deg, #912641 0%, #6b3b2e 100%)",
       "iconType": "game",
-      "tags": ["Casual", "Touch", "Offline PWA", "Sample"],
-      "platforms": ["Android", "iOS", "Linux"],
+      "tags": [
+        "Casual",
+        "Touch",
+        "Offline PWA",
+        "Sample"
+      ],
+      "platforms": [
+        "Android",
+        "iOS",
+        "Linux"
+      ],
       "size": "~70 KB",
       "description": "A sample casual game demonstrating how games appear alongside utilities with full Store-style badges and offline play.",
       "features": [
@@ -290,11 +519,25 @@
         "Swipe or arrow-key controls"
       ],
       "changelog": [
-        { "ver": "v1.2.3", "date": "2026-12-11", "note": "Balanced gentle speed ramp and particle trails." }
+        {
+          "ver": "v1.2.3",
+          "date": "2026-12-11",
+          "note": "Balanced gentle speed ramp and particle trails."
+        }
       ],
       "screenshots": [
-        { "label": "Sky Glide Arena", "lightBg": "linear-gradient(135deg,#ffd1e0,#d6ccff)", "darkBg": "linear-gradient(135deg,#331320,#1c1228)", "imageUrl": "" },
-        { "label": "High Scores", "lightBg": "linear-gradient(135deg,#ffe6c9,#ffd1e0)", "darkBg": "linear-gradient(135deg,#2a1a16,#1b1020)", "imageUrl": "" }
+        {
+          "label": "Sky Glide Arena",
+          "lightBg": "linear-gradient(135deg,#ffd1e0,#d6ccff)",
+          "darkBg": "linear-gradient(135deg,#331320,#1c1228)",
+          "imageUrl": ""
+        },
+        {
+          "label": "High Scores",
+          "lightBg": "linear-gradient(135deg,#ffe6c9,#ffd1e0)",
+          "darkBg": "linear-gradient(135deg,#2a1a16,#1b1020)",
+          "imageUrl": ""
+        }
       ]
     }
   ]
