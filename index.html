@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BP Atelier — FOSS Web App &amp; PWA Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       LIGHT MODE: Cute & Dreamy Fairytale Pastel
+       ========================================================================= */
+    :root {
+      --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+      --font-body: 'Nunito', 'Inter', system-ui, sans-serif;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --radius-pill: 999px;
+
+      --bg-base: #fef6fb;
+      --bg-gradient:
+        radial-gradient(circle at 12% 15%, rgba(255, 200, 228, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(206, 196, 255, 0.7) 0%, transparent 44%),
+        radial-gradient(circle at 80% 85%, rgba(186, 238, 255, 0.65) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(255, 240, 196, 0.62) 0%, transparent 42%),
+        linear-gradient(160deg, #fff5fa 0%, #f5f0ff 48%, #eef9ff 100%);
+      --pattern-svg: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 14l2.5 5.5L32 22l-5.5 2.5L24 30l-2.5-5.5L16 22l5.5-2.5z' fill='%23ffffff' fill-opacity='0.7'/%3E%3Cpath d='M92 68l1.8 4L98 73.8l-4.2 1.8L92 79.8l-1.8-4.2L86 73.8l4.2-1.8z' fill='%23f9a8d4' fill-opacity='0.45'/%3E%3Ccircle cx='78' cy='24' r='2.2' fill='%23c4b5fd' fill-opacity='0.55'/%3E%3Ccircle cx='34' cy='92' r='2.8' fill='%23bae6fd' fill-opacity='0.65'/%3E%3Ccircle cx='106' cy='40' r='1.5' fill='%23fde68a' fill-opacity='0.8'/%3E%3C/svg%3E");
+
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.9);
+      --surface-subtle: rgba(246, 238, 255, 0.65);
+      --surface-header: rgba(255, 250, 253, 0.78);
+
+      --text: #3d2c54;
+      --text-muted: #766391;
+      --border: rgba(235, 198, 232, 0.9);
+      --border-soft: rgba(220, 200, 240, 0.65);
+      --inner-gloss: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(234, 196, 236, 0.35);
+
+      --accent: #ec78b0;
+      --accent-2: #a98bff;
+      --accent-grad: linear-gradient(135deg, #f48cc0 0%, #b594ff 100%);
+      --accent-grad-hover: linear-gradient(135deg, #ec6eb0 0%, #9f78ff 100%);
+      --accent-text: #ffffff;
+      --badge-sample-bg: #fff2c6;
+      --badge-sample-text: #8c5a09;
+      --badge-yours-bg: #ffe0f0;
+      --badge-yours-text: #9d2463;
+      --badge-foss-bg: #dcfce7;
+      --badge-foss-text: #166534;
+      --accent-soft: #ffebf5;
+
+      --shadow-card: 0 12px 30px -10px rgba(173, 126, 199, 0.28), 0 4px 10px -4px rgba(244, 140, 192, 0.18);
+      --shadow-hover: 0 18px 36px -10px rgba(169, 139, 255, 0.36), 0 8px 18px -6px rgba(244, 140, 192, 0.26);
+      --shadow-btn: 0 6px 16px -4px rgba(236, 120, 176, 0.45);
+      --modal-backdrop: rgba(88, 62, 118, 0.38);
+
+      --heart-color: #e84f97;
+      --notice-border: rgba(245, 194, 98, 0.7);
+      --notice-bg: rgba(255, 245, 214, 0.78);
+    }
+
+    /* =========================================================================
+       DARK MODE: Moody, Elegant Gothic
+       ========================================================================= */
+    [data-theme="dark"] {
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --radius-lg: 10px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --radius-pill: 6px;
+
+      --bg-base: #0c0911;
+      --bg-gradient:
+        radial-gradient(circle at 18% 12%, rgba(128, 32, 62, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 86% 16%, rgba(84, 52, 122, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(44, 24, 62, 0.38) 0%, transparent 52%),
+        linear-gradient(170deg, #0b0810 0%, #130e1c 52%, #0e0a14 100%);
+      --pattern-svg: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M48 8L88 48L48 88L8 48Z' fill='none' stroke='%23d6b26e' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='48' cy='48' r='1.5' fill='%23d6b26e' fill-opacity='0.18'/%3E%3Cpath d='M48 22l1.2 3.3L52.5 26.5l-3.3 1.2L48 31l-1.2-3.3L43.5 26.5l3.3-1.2z' fill='%23e8e0f0' fill-opacity='0.12'/%3E%3C/svg%3E");
+
+      --surface: rgba(24, 18, 33, 0.86);
+      --surface-strong: rgba(30, 22, 41, 0.94);
+      --surface-subtle: rgba(38, 28, 52, 0.72);
+      --surface-header: rgba(16, 12, 23, 0.88);
+
+      --text: #ece5f2;
+      --text-muted: #a698b8;
+      --border: rgba(182, 148, 96, 0.38);
+      --border-soft: rgba(145, 118, 170, 0.24);
+      --inner-gloss: inset 0 1px 0 rgba(255, 236, 200, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+
+      --accent: #c84b6b;
+      --accent-2: #d6b26e;
+      --accent-grad: linear-gradient(135deg, #a62c4e 0%, #642b57 100%);
+      --accent-grad-hover: linear-gradient(135deg, #c1375c 0%, #7c356c 100%);
+      --accent-text: #f7f0f5;
+      --badge-sample-bg: rgba(214, 178, 110, 0.16);
+      --badge-sample-text: #ebd097;
+      --badge-yours-bg: rgba(200, 75, 107, 0.22);
+      --badge-yours-text: #f4a4ba;
+      --badge-foss-bg: rgba(110, 175, 155, 0.18);
+      --badge-foss-text: #a5e0cc;
+      --accent-soft: rgba(200, 75, 107, 0.15);
+
+      --shadow-card: 0 14px 34px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(214, 178, 110, 0.08);
+      --shadow-hover: 0 20px 42px -10px rgba(0, 0, 0, 0.85), 0 0 24px -6px rgba(200, 75, 107, 0.32);
+      --shadow-btn: 0 6px 20px -4px rgba(166, 44, 78, 0.55);
+      --modal-backdrop: rgba(6, 4, 10, 0.78);
+
+      --heart-color: #e06384;
+      --notice-border: rgba(214, 178, 110, 0.42);
+      --notice-bg: rgba(44, 31, 48, 0.72);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text);
+      background-color: var(--bg-base);
+      background-image: var(--pattern-svg), var(--bg-gradient);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: 0.015em;
+    }
+
+    [data-theme="dark"] .font-display {
+      letter-spacing: 0.04em;
+    }
+
+    /* Glassy / Glossy Theme Boxes */
+    .theme-box {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card), var(--inner-gloss);
+      border-radius: var(--radius-lg);
+      transition: border-radius 0.25s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .theme-box-sm {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card), var(--inner-gloss);
+      border-radius: var(--radius-md);
+      transition: border-radius 0.25s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .theme-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card), var(--inner-gloss);
+      border-radius: var(--radius-lg);
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, border-radius 0.25s ease;
+    }
+
+    .theme-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 70%);
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    [data-theme="dark"] .theme-card::before {
+      background: linear-gradient(160deg, rgba(214, 178, 110, 0.08) 0%, transparent 45%);
+    }
+
+    .theme-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover), var(--inner-gloss);
+      border-color: var(--accent);
+    }
+
+    .theme-btn {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--inner-gloss);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      user-select: none;
+    }
+
+    .theme-btn:hover { transform: translateY(-1.5px); }
+    .theme-btn:active { transform: translateY(0.5px) scale(0.98); }
+
+    .theme-btn-primary {
+      background: var(--accent-grad);
+      color: var(--accent-text);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow-btn), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    [data-theme="dark"] .theme-btn-primary {
+      border-color: rgba(214, 178, 110, 0.45);
+      box-shadow: var(--shadow-btn), inset 0 1px 0 rgba(255, 232, 185, 0.25);
+    }
+
+    .theme-btn-primary:hover {
+      background: var(--accent-grad-hover);
+    }
+
+    .theme-btn-secondary {
+      background: var(--surface-strong);
+      color: var(--text);
+    }
+
+    .theme-btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+    }
+
+    .theme-input {
+      background: var(--surface-strong);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--inner-gloss);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .theme-input::placeholder { color: var(--text-muted); opacity: 0.85; }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .theme-chip {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-strong);
+      color: var(--text-muted);
+      border-radius: var(--radius-pill);
+      padding: 0.42rem 0.9rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .theme-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .theme-chip.active {
+      background: var(--accent-grad);
+      color: var(--accent-text);
+      border-color: transparent;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .theme-badge {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0.34rem 0.62rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .text-muted { color: var(--text-muted); }
+    .surface-subtle { background: var(--surface-subtle); }
+    .border-theme { border-color: var(--border); }
+    .border-soft { border-color: var(--border-soft); }
+
+    /* Glossy icon orb / gothic crest frame */
+    .app-icon-frame {
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-icon-frame::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .app-icon-frame {
+      border-color: rgba(214, 178, 110, 0.55);
+      box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 232, 185, 0.25);
+    }
+
+    [data-theme="dark"] .app-icon-frame::after {
+      background: linear-gradient(180deg, rgba(255, 240, 210, 0.14) 0%, transparent 100%);
+    }
+
+    /* Subtle floating corner sparkles in light mode */
+    .banner-ornament {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Theme-aware header icon visibility */
+    .only-light { display: inline-flex; }
+    .only-dark { display: none; }
+    [data-theme="dark"] .only-light { display: none; }
+    [data-theme="dark"] .only-dark { display: inline-flex; }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      pointer-events: none;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    #qr-container canvas,
+    #qr-container img {
+      margin: 0 auto;
+      border: 6px solid #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-theme" style="background: var(--surface-header); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="brandBtn" class="flex items-center gap-3 text-left shrink-0 focus:outline-none">
+        <div class="w-10 h-10 app-icon-frame shrink-0" style="background: var(--accent-grad);">
+          <!-- Light: Fairytale sparkle crest -->
+          <svg class="w-5 h-5 only-light relative z-10" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+            <path d="M12 2.5l2.2 6.1 6.1 2.2-6.1 2.2L12 19.1l-2.2-6.1-6.1-2.2 6.1-2.2L12 2.5z"/>
+            <circle cx="19" cy="5.5" r="1.4"/>
+            <circle cx="5.5" cy="18.5" r="1.1"/>
+          </svg>
+          <!-- Dark: Gothic crescent & star -->
+          <svg class="w-5 h-5 only-dark relative z-10" viewBox="0 0 24 24" fill="none" stroke="#f0d9a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 14.3A8.5 8.5 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5z" fill="rgba(214,178,110,0.2)"/>
+            <path d="M16 4l.7 1.8L18.5 6.5l-1.8.7L16 9l-.7-1.8-1.8-.7 1.8-.7z" fill="#f0d9a8" stroke="none"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div id="siteBrandTitle" class="font-display text-base sm:text-lg font-semibold">BP Atelier</div>
+          <div class="text-[10.5px] font-mono text-muted hidden sm:block">bp-atelier.github.io</div>
+        </div>
+      </button>
+
+      <!-- Desktop Search -->
+      <div class="hidden md:flex flex-1 max-w-md mx-2 relative">
+        <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search web apps, tags, categories..." class="theme-input w-full pl-10 pr-4 py-2 text-sm" />
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="guideBtn" class="theme-btn theme-btn-secondary px-3 py-2 text-xs" title="How to install PWAs">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+          <span class="hidden sm:inline">Install</span>
+        </button>
+        <button id="ownerGuideBtn" class="theme-btn theme-btn-secondary px-3 py-2 text-xs" title="GitHub Pages &amp; URL guide">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span class="hidden lg:inline">Publish Guide</span>
+        </button>
+        <button id="themeToggle" class="theme-btn theme-btn-secondary px-3 py-2 text-xs" aria-label="Switch between Fairytale Light and Gothic Dark theme" title="Switch Theme">
+          <span class="only-light items-center gap-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="hidden sm:inline">Gothic</span>
+          </span>
+          <span class="only-dark items-center gap-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#f0d9a8" stroke-width="2"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"/></svg>
+            <span class="hidden sm:inline">Fairytale</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Row -->
+    <div class="md:hidden px-4 pb-3 relative">
+      <svg class="w-4 h-4 text-muted absolute left-7 top-[11px] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="searchInputMobile" type="search" placeholder="Search web apps, tags..." class="theme-input w-full pl-10 pr-4 py-2 text-sm" />
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+    <!-- STOREFRONT HOME VIEW -->
+    <section id="storeView">
+      <!-- Subtle Preview Notice Banner -->
+      <div id="previewBanner" class="theme-box-sm p-3.5 sm:px-5 mb-7 flex flex-wrap items-center justify-between gap-3" style="background: var(--notice-bg); border-color: var(--notice-border);">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+          <span class="theme-badge" style="background: var(--badge-sample-bg); color: var(--badge-sample-text);">Preview</span>
+          <span>
+            Showing <strong>1 draft app</strong> (<code class="font-mono text-xs">best-calculator</code>) plus <strong>5 sample entries</strong> so you can explore both themes.
+          </span>
+        </div>
+        <button id="dismissBannerBtn" class="text-xs font-semibold underline text-muted hover:text-current">Dismiss</button>
+      </div>
+
+      <!-- Featured Spotlight Carousel (Steam-style) -->
+      <div class="mb-9">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <h2 class="font-display text-sm sm:text-base font-semibold flex items-center gap-2">
+            <span class="only-light">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#ec78b0"><path d="M12 2l2.3 6.2L20.5 10.5l-6.2 2.3L12 19l-2.3-6.2L3.5 10.5l6.2-2.3L12 2z"/></svg>
+            </span>
+            <span class="only-dark">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#d6b26e"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg>
+            </span>
+            Featured &amp; Recommended
+          </h2>
+          <div class="flex items-center gap-2">
+            <button id="prevSlideBtn" class="theme-btn theme-btn-secondary w-9 h-9 p-0" aria-label="Previous featured app">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="nextSlideBtn" class="theme-btn theme-btn-secondary w-9 h-9 p-0" aria-label="Next featured app">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="featuredStage" class="theme-box overflow-hidden"></div>
+        <div id="featuredDots" class="flex items-center justify-center gap-2 mt-3.5"></div>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="theme-box-sm p-3.5 sm:p-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Category Chips -->
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-1 lg:pb-0"></div>
+
+        <!-- Right Controls -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="fossOnlyBtn" class="theme-chip" title="Filter Free &amp; Open Source apps">FOSS Only</button>
+          <select id="sortSelect" class="theme-input px-3 py-1.5 text-xs font-semibold" aria-label="Sort web apps">
+            <option value="popular">Sort: Popular</option>
+            <option value="trending">Sort: Trending</option>
+            <option value="liked">Sort: Most Liked</option>
+            <option value="downloaded">Sort: Most Downloaded</option>
+            <option value="newest">Sort: Newest</option>
+            <option value="random">Sort: Shuffle</option>
+          </select>
+          <button id="randomAppBtn" class="theme-btn theme-btn-secondary px-3 py-1.5 text-xs" title="Open a random app">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            <span class="hidden sm:inline">Random</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Catalog Header -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="font-display text-sm sm:text-base font-semibold flex items-center gap-2.5">
+          <span>Browse Collection</span>
+          <span id="resultsCount" class="theme-badge surface-subtle border-soft" style="color: var(--text);">6</span>
+        </div>
+        <button id="clearFiltersBtn" class="text-xs font-semibold underline text-muted hidden hover:text-current">Clear filters</button>
+      </div>
+
+      <!-- App Grid -->
+      <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden theme-box p-10 text-center mt-4">
+        <div class="font-display text-lg font-semibold mb-2">Nothing Found</div>
+        <p class="text-sm text-muted mb-5">Try another search keyword or reset your category filters.</p>
+        <button id="emptyResetBtn" class="theme-btn theme-btn-primary px-5 py-2.5 text-sm">Reset All Filters</button>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAIL VIEW -->
+    <section id="detailView" class="hidden"></section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-theme mt-16 py-9" style="background: var(--surface-header); backdrop-filter: blur(18px);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+      <div>
+        <div class="font-display text-sm font-semibold mb-1" style="color: var(--text);">BP Atelier · No Accounts · No Tracking</div>
+        <p>Installable Progressive Web Apps hosted freely on GitHub Pages (<code class="font-mono">bp-atelier.github.io</code>).</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-medium">
+        <button id="footerGuideBtn" class="underline hover:text-current">How to Install</button>
+        <button id="footerOwnerBtn" class="underline hover:text-current">Permanent URL Guide</button>
+        <a href="https://github.com/bp-atelier" target="_blank" rel="noopener noreferrer" class="underline hover:text-current">github.com/bp-atelier</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INSTALL PWA MODAL -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(6px);">
+    <div class="theme-box w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="theme-badge mb-2" style="background: var(--accent-soft); color: var(--accent);">PWA Install</span>
+          <h3 id="installModalTitle" class="font-display text-lg font-semibold">Install on Your Device</h3>
+        </div>
+        <button data-close-modal="installModal" class="theme-btn theme-btn-secondary w-9 h-9 p-0">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-4" id="osTabs">
+        <button data-os="android" class="theme-chip active">Android</button>
+        <button data-os="linux" class="theme-chip">Linux / Desktop</button>
+        <button data-os="ios" class="theme-chip">iPhone / iPad</button>
+      </div>
+
+      <div id="osInstructions" class="space-y-3 text-sm leading-relaxed"></div>
+
+      <div class="mt-6 pt-4 border-t border-soft flex items-center justify-end gap-2">
+        <button data-close-modal="installModal" class="theme-btn theme-btn-primary px-5 py-2.5">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR CODE MODAL -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(6px);">
+    <div class="theme-box w-full max-w-sm p-6 text-center">
+      <div class="flex items-center justify-between mb-3">
+        <span class="theme-badge" style="background: var(--accent-soft); color: var(--accent);">Permanent QR Link</span>
+        <button data-close-modal="qrModal" class="theme-btn theme-btn-secondary w-9 h-9 p-0">✕</button>
+      </div>
+      <h3 id="qrTitle" class="font-display text-base font-semibold mb-1">App QR Code</h3>
+      <p id="qrUrlLabel" class="font-mono text-[11px] text-muted break-all mb-4"></p>
+      <div id="qr-container" class="flex justify-center items-center py-4 surface-subtle border border-soft mb-4" style="border-radius: var(--radius-md);"></div>
+      <p class="text-xs text-muted mb-5 leading-relaxed">Print or share this QR code confidently—its URL never changes when you add more apps or redesign your storefront.</p>
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="copyQrUrlBtn" class="theme-btn theme-btn-primary px-4 py-2 text-xs">Copy URL</button>
+        <button data-close-modal="qrModal" class="theme-btn theme-btn-secondary px-4 py-2 text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER PUBLISH & PERMANENT URL GUIDE MODAL -->
+  <div id="ownerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(6px);">
+    <div class="theme-box w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="theme-badge mb-2" style="background: var(--badge-yours-bg); color: var(--badge-yours-text);">Owner Blueprint</span>
+          <h3 class="font-display text-lg font-semibold">Unbreakable URLs &amp; Publishing</h3>
+        </div>
+        <button data-close-modal="ownerModal" class="theme-btn theme-btn-secondary w-9 h-9 p-0">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm leading-relaxed">
+        <div class="p-4 surface-subtle border border-soft" style="border-radius: var(--radius-md);">
+          <div class="font-display text-sm font-semibold mb-2">1. Golden Rule for Permanent QR Codes</div>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li>• <strong>Storefront repository:</strong> Create a GitHub repo named <code class="font-mono font-semibold">bp-atelier.github.io</code>. Your store lives permanently at <code class="font-mono">https://bp-atelier.github.io/</code>.</li>
+            <li>• <strong>Each app's own repository:</strong> Name it with a clean slug like <code class="font-mono font-semibold">best-calculator</code>. GitHub Pages serves it permanently at <code class="font-mono">https://bp-atelier.github.io/best-calculator/</code>.</li>
+            <li>• <strong>Storefront product page:</strong> Accessible forever at <code class="font-mono">https://bp-atelier.github.io/?app=best-calculator</code>. Even if you redesign the whole store later, never rename the <code class="font-mono">id</code>/repo slug and every printed QR code keeps working!</li>
+          </ul>
+        </div>
+
+        <div class="p-4 surface-subtle border border-soft" style="border-radius: var(--radius-md);">
+          <div class="font-display text-sm font-semibold mb-2">2. Publish in Your Browser (No Coding Tools)</div>
+          <ol class="space-y-1.5 list-decimal list-inside text-xs sm:text-sm">
+            <li>On GitHub, click <strong>New repository</strong> and name it <code class="font-mono">bp-atelier.github.io</code> (Public).</li>
+            <li>Open the new repo, click <strong>Add file → Upload files</strong>, and upload this <code class="font-mono">index.html</code> file.</li>
+            <li>Click <strong>Commit changes</strong>.</li>
+            <li>Go to <strong>Settings → Pages</strong> → Source: <strong>Deploy from a branch</strong> → select <code class="font-mono">main</code> and <code class="font-mono">/ (root)</code> → <strong>Save</strong>.</li>
+            <li>Wait ~1 minute, then visit <code class="font-mono">https://bp-atelier.github.io/</code>.</li>
+          </ol>
+        </div>
+
+        <div class="p-4 surface-subtle border border-soft" style="border-radius: var(--radius-md);">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="font-display text-sm font-semibold">3. Adding a Future App (Copy Template)</div>
+            <button id="copyTemplateBtn" class="theme-btn theme-btn-secondary px-3 py-1 text-[11px]">Copy JSON</button>
+          </div>
+          <p class="text-xs text-muted mb-2">When you finish a new app, paste one block like this inside <code class="font-mono">APPS_DATA</code> in <code class="font-mono">index.html</code>:</p>
+          <pre id="appTemplateCode" class="p-3 text-[11px] font-mono overflow-x-auto border border-soft" style="background: var(--bg-base); border-radius: var(--radius-sm);">{
+  id: 'my-new-app',
+  name: 'My New App',
+  tagline: 'One short sentence explaining what it does.',
+  category: 'Utilities',
+  license: 'FOSS (MIT)',
+  isFoss: true,
+  isLive: true,
+  version: 'v1.0.0',
+  updatedAt: '2026-12-24',
+  appUrl: 'https://bp-atelier.github.io/my-new-app/',
+  repoUrl: 'https://github.com/bp-atelier/my-new-app',
+  tags: ['Offline', 'Fast', 'No Ads']
+}</pre>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-soft flex justify-end">
+        <button data-close-modal="ownerModal" class="theme-btn theme-btn-primary px-5 py-2.5">Close Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="theme-box-sm px-4 py-2.5 text-xs font-semibold flex items-center gap-2" style="background: var(--accent-grad); color: var(--accent-text); border-color: rgba(255,255,255,0.4);">
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SITE CONFIG — Change your site name or GitHub username right here!
+    // =========================================================================
+    const SITE_CONFIG = {
+      brandName: 'BP Atelier',
+      githubUsername: 'bp-atelier',
+      baseUrl: 'https://bp-atelier.github.io',
+    };
+
+    // =========================================================================
+    // APP CATALOG — Never rename an existing `id` after printing QR codes!
+    // =========================================================================
+    const APPS_DATA = [
+      {
+        id: 'best-calculator',
+        name: 'Best Calculator',
+        tagline: 'Your upcoming first web app: clean, offline-ready everyday math.',
+        category: 'Utilities',
+        license: 'FOSS (MIT)',
+        isFoss: true,
+        isSample: false,
+        isLive: false,
+        featured: true,
+        version: 'v0.1.0-draft',
+        updatedAt: '2026-12-24',
+        likes: 128,
+        downloads: 640,
+        trendScore: 95,
+        popularScore: 94,
+        lightGrad: 'linear-gradient(135deg, #ffd6ea 0%, #dcd0ff 52%, #c6f0ff 100%)',
+        lightIconBg: 'linear-gradient(135deg, #f48cc0 0%, #a98bff 100%)',
+        darkGrad: 'linear-gradient(135deg, #2d1222 0%, #1c132a 55%, #110d1b 100%)',
+        darkIconBg: 'linear-gradient(135deg, #7d2444 0%, #3d1d3c 100%)',
+        lightAccent: '#c44583',
+        darkAccent: '#e2bd78',
+        iconType: 'calc',
+        tags: ['Offline PWA', 'Zero Ads', 'FOSS', 'In Progress'],
+        platforms: ['Android', 'Linux', 'Windows', 'iOS'],
+        size: '~45 KB',
+        description:
+          'This slot is reserved for the first web app you are currently building. Once you turn on GitHub Pages for its repository (bp-atelier/best-calculator), this product page will link directly to it and let visitors install it as a standalone app.',
+        features: [
+          'Installs directly to phone home screen or Linux app launcher',
+          'Works completely offline after the first visit',
+          'Free and Open Source with no signups or tracking',
+          'Permanent link built for QR codes that will never break'
+        ],
+        changelog: [
+          { ver: 'v0.1.0-draft', date: '2026-12-24', note: 'Product page placeholder reserved before initial launch.' }
+        ],
+        screenshots: [
+          { label: 'Main Keypad View', lightBg: 'linear-gradient(135deg,#ffd6ea,#c6f0ff)', darkBg: 'linear-gradient(135deg,#2e1223,#120d1d)' },
+          { label: 'History Tape Panel', lightBg: 'linear-gradient(135deg,#fff0c2,#ffd1e6)', darkBg: 'linear-gradient(135deg,#2c2013,#150f1d)' },
+          { label: 'Light & Dark Modes', lightBg: 'linear-gradient(135deg,#d8f5ea,#dcd0ff)', darkBg: 'linear-gradient(135deg,#18242a,#1c1228)' }
+        ]
+      },
+      {
+        id: 'pixel-notes',
+        name: 'Petal Notes',
+        tagline: 'Sample listing: fast local-first scratchpad with Markdown & tags.',
+        category: 'Productivity',
+        license: 'FOSS (MIT)',
+        isFoss: true,
+        isSample: true,
+        isLive: false,
+        featured: true,
+        version: 'v1.4.2',
+        updatedAt: '2026-12-18',
+        likes: 342,
+        downloads: 2150,
+        trendScore: 88,
+        popularScore: 98,
+        lightGrad: 'linear-gradient(135deg, #fff0c2 0%, #ffd9e8 58%, #e4d4ff 100%)',
+        lightIconBg: 'linear-gradient(135deg, #f6b26b 0%, #f08cb8 100%)',
+        darkGrad: 'linear-gradient(135deg, #2b1d17 0%, #241428 55%, #120d19 100%)',
+        darkIconBg: 'linear-gradient(135deg, #8b6036 0%, #5b2640 100%)',
+        lightAccent: '#a85f10',
+        darkAccent: '#dfc085',
+        iconType: 'notes',
+        tags: ['Markdown', 'Local-First', 'Sample'],
+        platforms: ['Android', 'Linux', 'iOS'],
+        size: '~62 KB',
+        description:
+          'A sample catalog entry demonstrating how a productivity PWA appears in your storefront. Keeps notes locally inside the browser with instant search and keyboard shortcuts.',
+        features: [
+          'Instant full-text search across notes',
+          'Export any note as .md or .txt',
+          'Zero cloud dependency or login walls',
+          'Lightweight footprint for older phones'
+        ],
+        changelog: [
+          { ver: 'v1.4.2', date: '2026-12-18', note: 'Added quick tag pinning and soft paper theme tweak.' },
+          { ver: 'v1.4.0', date: '2026-11-30', note: 'Added Markdown live preview toggle.' }
+        ],
+        screenshots: [
+          { label: 'Split Markdown Editor', lightBg: 'linear-gradient(135deg,#fff0c2,#ffd6ea)', darkBg: 'linear-gradient(135deg,#2b1c15,#160f1e)' },
+          { label: 'Tag Filter Drawer', lightBg: 'linear-gradient(135deg,#e4d4ff,#ffe1ef)', darkBg: 'linear-gradient(135deg,#241432,#120c19)' },
+          { label: 'Export Sheet', lightBg: 'linear-gradient(135deg,#d1fae5,#e4d4ff)', darkBg: 'linear-gradient(135deg,#152624,#161020)' }
+        ]
+      },
+      {
+        id: 'pomodoro-quest',
+        name: 'Moonlight Timer',
+        tagline: 'Sample listing: dreamy focus timer with gentle chime alerts.',
+        category: 'Productivity',
+        license: 'FOSS (GPL-3.0)',
+        isFoss: true,
+        isSample: true,
+        isLive: false,
+        featured: true,
+        version: 'v2.0.1',
+        updatedAt: '2026-12-20',
+        likes: 289,
+        downloads: 1890,
+        trendScore: 99,
+        popularScore: 91,
+        lightGrad: 'linear-gradient(135deg, #dcd0ff 0%, #ffcfe8 55%, #ffefc7 100%)',
+        lightIconBg: 'linear-gradient(135deg, #a78bfa 0%, #f472b6 100%)',
+        darkGrad: 'linear-gradient(135deg, #211538 0%, #2f142a 55%, #110c18 100%)',
+        darkIconBg: 'linear-gradient(135deg, #52307a 0%, #83294d 100%)',
+        lightAccent: '#6b42c2',
+        darkAccent: '#d6a5c7',
+        iconType: 'timer',
+        tags: ['Focus Timer', 'Sound FX', 'Sample'],
+        platforms: ['Android', 'Linux', 'Windows', 'iOS'],
+        size: '~58 KB',
+        description:
+          'A sample catalog entry showing a cozy focus timer with 25/5 cycles, short break reminders, and session streaks saved locally.',
+        features: [
+          'Custom work/break intervals in one click',
+          'Optional soft chime notifications',
+          'Fullscreen desk clock mode for laptops',
+          'Works completely offline'
+        ],
+        changelog: [
+          { ver: 'v2.0.1', date: '2026-12-20', note: 'Improved battery efficiency on mobile screens.' }
+        ],
+        screenshots: [
+          { label: 'Focus Timer Ring', lightBg: 'linear-gradient(135deg,#dcd0ff,#ffcfe8)', darkBg: 'linear-gradient(135deg,#211538,#2b1326)' },
+          { label: 'Daily Streak Grid', lightBg: 'linear-gradient(135deg,#c6f0ff,#dcd0ff)', darkBg: 'linear-gradient(135deg,#122030,#1a122a)' },
+          { label: 'Compact Mini Window', lightBg: 'linear-gradient(135deg,#ffefc7,#ffcfe8)', darkBg: 'linear-gradient(135deg,#291e14,#1a1024)' }
+        ]
+      },
+      {
+        id: 'unit-forge',
+        name: 'Prism Converter',
+        tagline: 'Sample listing: pocket converter for length, data, temperature & more.',
+        category: 'Utilities',
+        license: 'FOSS (MIT)',
+        isFoss: true,
+        isSample: true,
+        isLive: false,
+        featured: false,
+        version: 'v1.1.0',
+        updatedAt: '2026-11-12',
+        likes: 164,
+        downloads: 1320,
+        trendScore: 72,
+        popularScore: 82,
+        lightGrad: 'linear-gradient(135deg, #c6f0ff 0%, #d8f5ea 52%, #e4d4ff 100%)',
+        lightIconBg: 'linear-gradient(135deg, #60b8f0 0%, #6ee7b7 100%)',
+        darkGrad: 'linear-gradient(135deg, #132231 0%, #16242a 55%, #110d1b 100%)',
+        darkIconBg: 'linear-gradient(135deg, #2b506e 0%, #2a5955 100%)',
+        lightAccent: '#1b6d96',
+        darkAccent: '#9fd0e0',
+        iconType: 'unit',
+        tags: ['Converter', 'Offline PWA', 'Sample'],
+        platforms: ['Android', 'Linux', 'iOS'],
+        size: '~38 KB',
+        description:
+          'A sample utility app designed for instant side-by-side unit conversions without ads, popups, or bloated downloads.',
+        features: [
+          '12 everyday conversion categories',
+          'Instant typing with zero submit button',
+          'Pin favorite unit pairs at top',
+          'Copy formatted result with one tap'
+        ],
+        changelog: [
+          { ver: 'v1.1.0', date: '2026-11-12', note: 'Added binary/decimal storage unit mode.' }
+        ],
+        screenshots: [
+          { label: 'Dual Converter Panel', lightBg: 'linear-gradient(135deg,#c6f0ff,#e4d4ff)', darkBg: 'linear-gradient(135deg,#132231,#181228)' },
+          { label: 'Pinned Favorites', lightBg: 'linear-gradient(135deg,#d8f5ea,#c6f0ff)', darkBg: 'linear-gradient(135deg,#162624,#121a2a)' }
+        ]
+      },
+      {
+        id: 'synth-pad-8bit',
+        name: 'Velvet Chimes',
+        tagline: 'Sample listing: tiny ambient music box & pad maker in your browser.',
+        category: 'Media',
+        license: 'Freeware',
+        isFoss: false,
+        isSample: true,
+        isLive: false,
+        featured: false,
+        version: 'v0.9.5',
+        updatedAt: '2026-12-05',
+        likes: 215,
+        downloads: 980,
+        trendScore: 84,
+        popularScore: 79,
+        lightGrad: 'linear-gradient(135deg, #e7d9ff 0%, #c8f0f9 55%, #ffe0f0 100%)',
+        lightIconBg: 'linear-gradient(135deg, #b794f6 0%, #81e6d9 100%)',
+        darkGrad: 'linear-gradient(135deg, #251538 0%, #1a1930 55%, #0f0b17 100%)',
+        darkIconBg: 'linear-gradient(135deg, #5d3282 0%, #314468 100%)',
+        lightAccent: '#6938c7',
+        darkAccent: '#c4b1e8',
+        iconType: 'synth',
+        tags: ['Audio', 'Ambient', 'Sample'],
+        platforms: ['Android', 'Linux', 'Windows'],
+        size: '~94 KB',
+        description:
+          'A sample non-FOSS (freeware) listing so you can see how the "FOSS Only" filter works inside the store catalog.',
+        features: [
+          'Soft harmonic bell and pad sequencer',
+          'Tap tempo and mute channels',
+          'Touch-friendly pads for phones'
+        ],
+        changelog: [
+          { ver: 'v0.9.5', date: '2026-12-05', note: 'Added low-latency mobile audio unlock.' }
+        ],
+        screenshots: [
+          { label: 'Chime Grid View', lightBg: 'linear-gradient(135deg,#e7d9ff,#ffe0f0)', darkBg: 'linear-gradient(135deg,#26163a,#241126)' },
+          { label: 'Mixer Controls', lightBg: 'linear-gradient(135deg,#c8f0f9,#e7d9ff)', darkBg: 'linear-gradient(135deg,#182436,#1d142c)' }
+        ]
+      },
+      {
+        id: 'grid-runner',
+        name: 'Starlight Drift',
+        tagline: 'Sample listing: dreamy one-thumb sky glider built for quick breaks.',
+        category: 'Games',
+        license: 'FOSS (MIT)',
+        isFoss: true,
+        isSample: true,
+        isLive: false,
+        featured: false,
+        version: 'v1.2.3',
+        updatedAt: '2026-12-11',
+        likes: 410,
+        downloads: 3040,
+        trendScore: 93,
+        popularScore: 96,
+        lightGrad: 'linear-gradient(135deg, #ffd1e0 0%, #ffe6c9 55%, #d6ccff 100%)',
+        lightIconBg: 'linear-gradient(135deg, #fb7fa6 0%, #f6ad7b 100%)',
+        darkGrad: 'linear-gradient(135deg, #331320 0%, #271522 55%, #120c18 100%)',
+        darkIconBg: 'linear-gradient(135deg, #912641 0%, #6b3b2e 100%)',
+        lightAccent: '#c13264',
+        darkAccent: '#e69fb3',
+        iconType: 'game',
+        tags: ['Casual', 'Touch', 'Offline PWA', 'Sample'],
+        platforms: ['Android', 'iOS', 'Linux'],
+        size: '~70 KB',
+        description:
+          'A sample casual game demonstrating how games appear alongside utilities with full Store-style badges and offline play.',
+        features: [
+          'Smooth 60fps lightweight canvas engine',
+          'Local high-score board',
+          'Swipe or arrow-key controls'
+        ],
+        changelog: [
+          { ver: 'v1.2.3', date: '2026-12-11', note: 'Balanced gentle speed ramp and particle trails.' }
+        ],
+        screenshots: [
+          { label: 'Sky Glide Arena', lightBg: 'linear-gradient(135deg,#ffd1e0,#d6ccff)', darkBg: 'linear-gradient(135deg,#331320,#1c1228)' },
+          { label: 'High Scores', lightBg: 'linear-gradient(135deg,#ffe6c9,#ffd1e0)', darkBg: 'linear-gradient(135deg,#2a1a16,#1b1020)' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      theme: 'light',
+      search: '',
+      category: 'All',
+      fossOnly: false,
+      sort: 'popular',
+      featuredIndex: 0,
+      currentAppId: null,
+      screenshotIndex: 0,
+      likedIds: new Set(),
+      deferredPrompt: null,
+      currentOs: 'android',
+      shuffleSeed: Math.random(),
+    };
+
+    try {
+      const savedTheme = localStorage.getItem('bp_atelier_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
+      const savedLikes = JSON.parse(localStorage.getItem('bp_atelier_likes') || '[]');
+      if (Array.isArray(savedLikes)) state.likedIds = new Set(savedLikes);
+      if (localStorage.getItem('bp_atelier_hide_banner') === '1') {
+        document.getElementById('previewBanner')?.classList.add('hidden');
+      }
+    } catch (_) {}
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+    });
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      try { localStorage.setItem('bp_atelier_theme', state.theme); } catch (_) {}
+      // Re-render visual banners so gradients/icons adapt seamlessly
+      renderFeatured();
+      renderGrid();
+      if (state.currentAppId) renderDetail(state.currentAppId);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, successMsg = 'Copied to clipboard!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); } catch (_) { showToast('Copy failed — select manually'); }
+      ta.remove();
+    }
+
+    function formatNum(n) {
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+      return String(n);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function getCanonicalAppUrl(app) { return `${SITE_CONFIG.baseUrl}/${app.id}/`; }
+    function getCanonicalStoreUrl(app) { return `${SITE_CONFIG.baseUrl}/?app=${encodeURIComponent(app.id)}`; }
+    function getRepoUrl(app) { return `https://github.com/${SITE_CONFIG.githubUsername}/${app.id}`; }
+    function getDisplayLikes(app) { return app.likes + (state.likedIds.has(app.id) ? 1 : 0); }
+
+    // Dual-aesthetic SVG icons: soft rounded charms (Light) & crisp gothic crests (Dark)
+    function renderAppGlyph(type, isDark) {
+      const stroke = isDark ? '#f2dfb3' : '#ffffff';
+      const sw = isDark ? '1.75' : '2.1';
+      if (type === 'calc') {
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2.5" width="16" height="19" rx="${isDark ? '2' : '4'}"/>
+          <line x1="8" y1="6.5" x2="16" y2="6.5"/>
+          <circle cx="8.5" cy="11.5" r="0.9" fill="${stroke}"/><circle cx="12" cy="11.5" r="0.9" fill="${stroke}"/><circle cx="15.5" cy="11.5" r="0.9" fill="${stroke}"/>
+          <circle cx="8.5" cy="15" r="0.9" fill="${stroke}"/><circle cx="12" cy="15" r="0.9" fill="${stroke}"/><line x1="15.5" y1="14.2" x2="15.5" y2="18"/>
+          <circle cx="8.5" cy="18" r="0.9" fill="${stroke}"/><circle cx="12" cy="18" r="0.9" fill="${stroke}"/>
+        </svg>`;
+      }
+      if (type === 'notes') {
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+        </svg>`;
+      }
+      if (type === 'timer') {
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>
+        </svg>`;
+      }
+      if (type === 'unit') {
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0 3-3m-3 3-3-3"/>
+        </svg>`;
+      }
+      if (type === 'synth') {
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>`;
+      }
+      return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5l2.6 5.9L21 10l-4.7 4.2 1.4 6.3L12 17.3 6.3 20.5l1.4-6.3L3 10l6.4-1.6L12 2.5z"/>
+      </svg>`;
+    }
+
+    function renderAppIcon(app, sizeClass = 'w-14 h-14') {
+      const isDark = state.theme === 'dark';
+      const bg = isDark ? app.darkIconBg : app.lightIconBg;
+      return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${bg};">${renderAppGlyph(app.iconType, isDark)}</div>`;
+    }
+
+    function renderAppBanner(app, labelOverride = null, bgOverride = null) {
+      const isDark = state.theme === 'dark';
+      const bg = bgOverride || (isDark ? app.darkGrad : app.lightGrad);
+      const label = labelOverride || app.name;
+      const pillBg = isDark ? 'rgba(18, 12, 26, 0.78)' : 'rgba(255, 255, 255, 0.78)';
+      const pillColor = isDark ? '#f2dfb3' : '#4a3363';
+      const pillBorder = isDark ? 'rgba(214, 178, 110, 0.5)' : 'rgba(255, 255, 255, 0.92)';
+
+      // Decorative background motifs matching each mode
+      const decor = isDark
+        ? `<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+             <path d="M200 18 L340 120 L200 222 L60 120 Z" fill="none" stroke="#d6b26e" stroke-width="1"/>
+             <circle cx="200" cy="120" r="88" fill="none" stroke="#d6b26e" stroke-width="0.8" stroke-dasharray="4 6"/>
+             <path d="M52 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e8e0f0" opacity="0.6"/>
+             <path d="M348 184l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d6b26e" opacity="0.7"/>
+             <path d="M332 48a14 14 0 0 1-14 14 14 14 0 0 0 18-18 14 14 0 0 1-4 4z" fill="#d6b26e" opacity="0.5"/>
+           </svg>`
+        : `<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-70" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+             <circle cx="66" cy="54" r="36" fill="rgba(255,255,255,0.45)"/>
+             <circle cx="342" cy="190" r="48" fill="rgba(255,255,255,0.4)"/>
+             <circle cx="322" cy="52" r="18" fill="rgba(255,255,255,0.5)"/>
+             <path d="M98 168l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffffff"/>
+             <path d="M308 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffffff"/>
+             <path d="M138 42l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z" fill="#ffffff" opacity="0.85"/>
+           </svg>`;
+
+      return `
+        <div class="w-full h-full banner-ornament flex items-center justify-center p-6 select-none" style="background: ${bg};">
+          ${decor}
+          <div class="relative z-10 flex flex-col items-center text-center gap-3.5">
+            ${renderAppIcon(app, 'w-16 h-16 sm:w-20 sm:h-20')}
+            <div class="font-display text-sm sm:text-lg font-semibold px-4 py-1.5 backdrop-blur-md"
+                 style="background:${pillBg}; color:${pillColor}; border:1.5px solid ${pillBorder}; border-radius:var(--radius-pill); box-shadow:0 6px 16px -6px rgba(0,0,0,0.22);">
+              ${escapeHtml(label)}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // FILTER & SORT
+    // =========================================================================
+    function getFilteredApps() {
+      const q = state.search.trim().toLowerCase();
+      let list = APPS_DATA.filter((app) => {
+        if (state.category !== 'All' && app.category !== state.category) return false;
+        if (state.fossOnly && !app.isFoss) return false;
+        if (q) {
+          const hay = `${app.name} ${app.tagline} ${app.category} ${app.tags.join(' ')} ${app.license}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list = [...list];
+      if (state.sort === 'popular') list.sort((a, b) => b.popularScore - a.popularScore);
+      else if (state.sort === 'trending') list.sort((a, b) => b.trendScore - a.trendScore);
+      else if (state.sort === 'liked') list.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a));
+      else if (state.sort === 'downloaded') list.sort((a, b) => b.downloads - a.downloads);
+      else if (state.sort === 'newest') list.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+      else if (state.sort === 'random') {
+        list.sort((a, b) => {
+          const ha = Math.sin((a.id.charCodeAt(0) + 1) * 999 * state.shuffleSeed);
+          const hb = Math.sin((b.id.charCodeAt(0) + 1) * 999 * state.shuffleSeed);
+          return ha - hb;
+        });
+      }
+      return list;
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderFeatured() {
+      const featured = APPS_DATA.filter((a) => a.featured);
+      if (!featured.length) return;
+      state.featuredIndex = (state.featuredIndex + featured.length) % featured.length;
+      const app = featured[state.featuredIndex];
+
+      document.getElementById('featuredStage').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7 h-56 sm:h-72 lg:h-80 border-b lg:border-b-0 lg:border-r border-theme cursor-pointer" data-open-app="${app.id}">
+            ${renderAppBanner(app)}
+          </div>
+          <div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                <span class="theme-badge" style="background: var(--accent-soft); color: var(--accent);">${escapeHtml(app.category)}</span>
+                ${app.isFoss ? `<span class="theme-badge" style="background: var(--badge-foss-bg); color: var(--badge-foss-text);">FOSS</span>` : ''}
+                ${app.isSample
+                  ? `<span class="theme-badge" style="background: var(--badge-sample-bg); color: var(--badge-sample-text);">Sample</span>`
+                  : `<span class="theme-badge" style="background: var(--badge-yours-bg); color: var(--badge-yours-text);">Your App</span>`}
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-semibold leading-tight mb-2.5 cursor-pointer hover:opacity-80" data-open-app="${app.id}">${escapeHtml(app.name)}</h3>
+              <p class="text-sm text-muted leading-relaxed mb-4">${escapeHtml(app.tagline)}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${app.tags.slice(0, 4).map((t) => `<span class="text-[11px] font-medium px-2.5 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="grid grid-cols-3 gap-2.5 mb-4 text-center">
+                <div class="p-2.5 border border-soft surface-subtle" style="border-radius:var(--radius-sm);">
+                  <div class="font-semibold text-sm">♥ ${formatNum(getDisplayLikes(app))}</div>
+                  <div class="text-[11px] text-muted">Likes</div>
+                </div>
+                <div class="p-2.5 border border-soft surface-subtle" style="border-radius:var(--radius-sm);">
+                  <div class="font-semibold text-sm">↓ ${formatNum(app.downloads)}</div>
+                  <div class="text-[11px] text-muted">Installs</div>
+                </div>
+                <div class="p-2.5 border border-soft surface-subtle" style="border-radius:var(--radius-sm);">
+                  <div class="font-semibold text-sm font-mono">${escapeHtml(app.version.replace('-draft', ''))}</div>
+                  <div class="text-[11px] text-muted">Version</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button class="theme-btn theme-btn-primary px-5 py-2.5 flex-1 text-sm" data-open-app="${app.id}">View &amp; Install →</button>
+                <button class="theme-btn theme-btn-secondary px-4 py-2.5 text-xs" data-qr-app="${app.id}" title="Show permanent QR code">QR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('featuredDots').innerHTML = featured.map((_, idx) => `
+        <button data-slide-idx="${idx}" aria-label="Show featured app ${idx + 1}"
+          class="h-2.5 transition-all border border-theme ${idx === state.featuredIndex ? 'w-8' : 'w-2.5'}"
+          style="border-radius: 999px; background: ${idx === state.featuredIndex ? 'var(--accent-grad)' : 'var(--surface-strong)'};"></button>
+      `).join('');
+    }
+
+    function renderCategories() {
+      const cats = ['All', ...new Set(APPS_DATA.map((a) => a.category))];
+      document.getElementById('categoryFilters').innerHTML = cats.map((cat) => `
+        <button class="theme-chip ${state.category === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>
+      `).join('');
+    }
+
+    function renderGrid() {
+      const apps = getFilteredApps();
+      const grid = document.getElementById('appGrid');
+      const empty = document.getElementById('emptyState');
+      const count = document.getElementById('resultsCount');
+      const clearBtn = document.getElementById('clearFiltersBtn');
+
+      count.textContent = String(apps.length);
+      const hasFilter = state.category !== 'All' || state.fossOnly || state.search.trim().length > 0;
+      clearBtn.classList.toggle('hidden', !hasFilter);
+
+      if (!apps.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = apps.map((app) => {
+        const liked = state.likedIds.has(app.id);
+        return `
+          <article class="theme-card flex flex-col overflow-hidden cursor-pointer" data-open-app="${app.id}">
+            <div class="h-40 border-b border-soft relative">
+              ${renderAppBanner(app)}
+              <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+                ${app.isSample
+                  ? `<span class="theme-badge backdrop-blur-sm" style="background: var(--badge-sample-bg); color: var(--badge-sample-text);">Sample</span>`
+                  : `<span class="theme-badge backdrop-blur-sm" style="background: var(--badge-yours-bg); color: var(--badge-yours-text);">Draft</span>`}
+                ${app.isFoss ? `<span class="theme-badge backdrop-blur-sm" style="background: var(--badge-foss-bg); color: var(--badge-foss-text);">FOSS</span>` : ''}
+              </div>
+              <div class="absolute bottom-2.5 right-3 z-10 text-[10.5px] font-mono px-2.5 py-1 backdrop-blur-md"
+                   style="border-radius:var(--radius-pill); background:rgba(20,14,28,0.68); color:#f7f2fb; border:1px solid rgba(255,255,255,0.22);">
+                ${escapeHtml(app.version.replace('-draft', ''))}
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3 relative z-10">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-display text-base font-semibold leading-snug">${escapeHtml(app.name)}</h3>
+                  <span class="text-[11px] font-semibold text-muted shrink-0">${escapeHtml(app.category)}</span>
+                </div>
+                <p class="text-xs text-muted leading-relaxed">${escapeHtml(app.tagline)}</p>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  ${app.tags.slice(0, 3).map((t) => `<span class="text-[10.5px] font-medium px-2 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(t)}</span>`).join('')}
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-soft text-xs">
+                  <div class="flex items-center gap-3 text-muted font-medium">
+                    <span class="${liked ? 'font-bold' : ''}" style="${liked ? 'color: var(--heart-color);' : ''}">♥ ${formatNum(getDisplayLikes(app))}</span>
+                    <span>↓ ${formatNum(app.downloads)}</span>
+                  </div>
+                  <span class="font-display text-xs font-semibold" style="color: var(--accent);">Open →</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDetail(appId) {
+      const app = APPS_DATA.find((a) => a.id === appId);
+      if (!app) { goHome(); return; }
+      state.currentAppId = app.id;
+      const isDark = state.theme === 'dark';
+      const liked = state.likedIds.has(app.id);
+      const shot = app.screenshots[state.screenshotIndex] || app.screenshots[0];
+      const storeUrl = getCanonicalStoreUrl(app);
+      const appUrl = getCanonicalAppUrl(app);
+      const repoUrl = getRepoUrl(app);
+
+      document.getElementById('storeView').classList.add('hidden');
+      const dv = document.getElementById('detailView');
+      dv.classList.remove('hidden');
+
+      dv.innerHTML = `
+        <!-- Breadcrumb -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-2 text-xs text-muted font-medium">
+            <button id="backToStoreBtn" class="theme-btn theme-btn-secondary px-3.5 py-1.5 text-xs">← Store</button>
+            <span>/</span>
+            <span>${escapeHtml(app.category)}</span>
+            <span>/</span>
+            <span style="color: var(--text); font-weight: 700;">${escapeHtml(app.name)}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="theme-btn theme-btn-secondary px-3.5 py-1.5 text-xs" data-qr-app="${app.id}">QR Code</button>
+            <button id="copyShareUrlBtn" class="theme-btn theme-btn-secondary px-3.5 py-1.5 text-xs">Copy Link</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- LEFT: Showcase + Details -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="theme-box overflow-hidden">
+              <div class="h-64 sm:h-80 border-b border-soft">
+                ${renderAppBanner(app, shot.label, isDark ? shot.darkBg : shot.lightBg)}
+              </div>
+              <div class="p-3.5 surface-subtle flex items-center gap-2 overflow-x-auto scrollbar-hide">
+                ${app.screenshots.map((s, idx) => `
+                  <button data-shot-idx="${idx}"
+                    class="theme-btn px-3.5 py-1.5 text-xs shrink-0 ${idx === state.screenshotIndex ? 'theme-btn-primary' : 'theme-btn-secondary'}">
+                    ${escapeHtml(s.label)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="theme-box p-6">
+              <h2 class="font-display text-base font-semibold mb-3">About This Web App</h2>
+              <p class="text-sm leading-relaxed mb-5">${escapeHtml(app.description)}</p>
+              <h3 class="font-display text-xs uppercase tracking-wider mb-2.5 text-muted">Key Highlights</h3>
+              <ul class="space-y-2.5 text-sm">
+                ${app.features.map((f) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-bold mt-0.5" style="color: var(--accent);">✦</span>
+                    <span>${escapeHtml(f)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="theme-box p-6">
+              <h2 class="font-display text-base font-semibold mb-3">Release Notes</h2>
+              <div class="space-y-3">
+                ${app.changelog.map((c) => `
+                  <div class="p-3.5 surface-subtle border border-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-radius:var(--radius-sm);">
+                    <div>
+                      <span class="font-mono text-xs font-semibold mr-2" style="color: var(--accent);">${escapeHtml(c.ver)}</span>
+                      <span class="text-xs sm:text-sm">${escapeHtml(c.note)}</span>
+                    </div>
+                    <span class="text-[11px] font-mono text-muted shrink-0">${escapeHtml(c.date)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Sticky Install Panel -->
+          <div class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+            <div class="theme-box p-6">
+              <div class="flex items-center gap-3.5 mb-4">
+                ${renderAppIcon(app, 'w-14 h-14')}
+                <div>
+                  <h1 class="font-display text-xl font-semibold leading-tight">${escapeHtml(app.name)}</h1>
+                  <div class="flex flex-wrap gap-1.5 mt-1.5">
+                    <span class="theme-badge surface-subtle border-soft" style="color:var(--text);">${escapeHtml(app.category)}</span>
+                    ${app.isFoss ? `<span class="theme-badge" style="background: var(--badge-foss-bg); color: var(--badge-foss-text);">FOSS</span>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs text-muted leading-relaxed mb-4">${escapeHtml(app.tagline)}</p>
+
+              ${!app.isLive ? `
+                <div class="p-3 mb-4 border text-xs leading-snug" style="border-radius:var(--radius-sm); border-color: var(--notice-border); background: var(--notice-bg);">
+                  <strong>Not live yet:</strong> When published, Install launches <code class="font-mono text-[11px]">/${escapeHtml(app.id)}/</code> directly as a PWA.
+                </div>
+              ` : ''}
+
+              <div class="space-y-2.5 mb-4">
+                <button id="installPwaBtn" class="theme-btn theme-btn-primary w-full py-3 text-sm">
+                  ↓ Install PWA
+                </button>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button id="likeAppBtn" class="theme-btn theme-btn-secondary py-2 text-xs" style="${liked ? 'border-color: var(--heart-color); color: var(--heart-color);' : ''}">
+                    ${liked ? '♥ Liked' : '♡ Like'} (${formatNum(getDisplayLikes(app))})
+                  </button>
+                  <button class="theme-btn theme-btn-secondary py-2 text-xs" data-qr-app="${app.id}">
+                    QR Code
+                  </button>
+                </div>
+                ${app.isFoss ? `
+                  <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary w-full py-2 text-xs no-underline">
+                    View Source on GitHub ↗
+                  </a>
+                ` : ''}
+              </div>
+
+              <div class="divide-y divide-current/10 text-xs font-mono border-t border-soft pt-2">
+                <div class="py-2 flex justify-between gap-2"><span class="text-muted">Version</span><span>${escapeHtml(app.version)}</span></div>
+                <div class="py-2 flex justify-between gap-2"><span class="text-muted">License</span><span>${escapeHtml(app.license)}</span></div>
+                <div class="py-2 flex justify-between gap-2"><span class="text-muted">Downloads</span><span>${app.downloads.toLocaleString()}</span></div>
+                <div class="py-2 flex justify-between gap-2"><span class="text-muted">Est. Size</span><span>${escapeHtml(app.size)}</span></div>
+                <div class="py-2 flex justify-between gap-2"><span class="text-muted">Updated</span><span>${escapeHtml(app.updatedAt)}</span></div>
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-soft">
+                <div class="text-[11px] font-display font-semibold uppercase text-muted mb-2">Runs On</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${app.platforms.map((p) => `<span class="text-[11px] font-medium px-2.5 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(p)}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="theme-box-sm p-4 surface-subtle">
+              <div class="font-display text-xs font-semibold mb-2">Permanent URLs (QR-Safe)</div>
+              <div class="space-y-2 text-[11px] font-mono">
+                <div>
+                  <div class="text-muted text-[10px]">Store Product Page:</div>
+                  <div class="break-all select-all">${escapeHtml(storeUrl)}</div>
+                </div>
+                <div>
+                  <div class="text-muted text-[10px]">App Repo (PWA Host):</div>
+                  <div class="break-all select-all">${escapeHtml(appUrl)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('backToStoreBtn').addEventListener('click', goHome);
+      document.getElementById('copyShareUrlBtn').addEventListener('click', () => copyText(storeUrl, 'Product link copied!'));
+      document.getElementById('likeAppBtn').addEventListener('click', () => {
+        if (state.likedIds.has(app.id)) state.likedIds.delete(app.id);
+        else state.likedIds.add(app.id);
+        try { localStorage.setItem('bp_atelier_likes', JSON.stringify([...state.likedIds])); } catch (_) {}
+        renderDetail(app.id);
+        renderFeatured();
+        renderGrid();
+      });
+
+      document.getElementById('installPwaBtn').addEventListener('click', async () => {
+        if (state.deferredPrompt && app.isLive) {
+          state.deferredPrompt.prompt();
+          await state.deferredPrompt.userChoice;
+          state.deferredPrompt = null;
+        } else {
+          openInstallModal(app.name);
+        }
+      });
+
+      dv.querySelectorAll('[data-shot-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.screenshotIndex = Number(btn.getAttribute('data-shot-idx'));
+          renderDetail(app.id);
+        });
+      });
+
+      dv.querySelectorAll('[data-qr-app]').forEach((btn) => {
+        btn.addEventListener('click', () => openQrModal(app));
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openApp(appId) {
+      state.screenshotIndex = 0;
+      const url = new URL(window.location.href);
+      url.searchParams.set('app', appId);
+      try { window.history.pushState({ appId }, '', url.toString()); } catch (_) {}
+      renderDetail(appId);
+    }
+
+    function goHome() {
+      state.currentAppId = null;
+      const url = new URL(window.location.href);
+      url.searchParams.delete('app');
+      try { window.history.pushState({}, '', url.toString()); } catch (_) {}
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('storeView').classList.remove('hidden');
+      renderFeatured();
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // MODALS
+    // =========================================================================
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderOsInstructions() {
+      const content = {
+        android: `
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>1.</strong> Open the app page in <strong>Chrome</strong> (or Brave / Edge) on your Android phone.</div>
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>2.</strong> Tap the <strong>three-dot menu (⋮)</strong> in the top right.</div>
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>3.</strong> Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. It now opens like a native app, even offline!</div>
+        `,
+        linux: `
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>1.</strong> Open the app in <strong>Chrome, Chromium, Brave, or Edge</strong> on your Linux laptop or desktop.</div>
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>2.</strong> Click the small <strong>Install icon</strong> on the right side of the address bar (or menu → <strong>Save and share → Install page as app</strong>).</div>
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>3.</strong> It appears in your desktop app launcher as its own window.</div>
+        `,
+        ios: `
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>1.</strong> Open the app in <strong>Safari</strong> on iPhone or iPad.</div>
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>2.</strong> Tap the <strong>Share button</strong> (square with arrow pointing up).</div>
+          <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);"><strong>3.</strong> Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</div>
+        `
+      };
+      document.getElementById('osInstructions').innerHTML = content[state.currentOs];
+      document.querySelectorAll('#osTabs [data-os]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-os') === state.currentOs);
+      });
+    }
+
+    function openInstallModal(appName = 'Your Device') {
+      document.getElementById('installModalTitle').textContent = `Install ${appName}`;
+      renderOsInstructions();
+      openModal('installModal');
+    }
+
+    function openQrModal(app) {
+      const targetUrl = getCanonicalStoreUrl(app);
+      document.getElementById('qrTitle').textContent = `${app.name} QR Code`;
+      document.getElementById('qrUrlLabel').textContent = targetUrl;
+      const box = document.getElementById('qr-container');
+      box.innerHTML = '';
+      try {
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(box, {
+            text: targetUrl,
+            width: 180,
+            height: 180,
+            colorDark: '#231630',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          box.innerHTML = `<div class="p-4 text-xs font-mono">QR preview unavailable offline.<br/>Copy URL below!</div>`;
+        }
+      } catch (_) {
+        box.innerHTML = `<div class="p-4 text-xs font-mono">Copy the URL below to generate a QR code.</div>`;
+      }
+      document.getElementById('copyQrUrlBtn').onclick = () => copyText(targetUrl, 'Permanent QR URL copied!');
+      openModal('qrModal');
+    }
+
+    // =========================================================================
+    // EVENT WIRING
+    // =========================================================================
+    function bindEvents() {
+      document.getElementById('brandBtn').addEventListener('click', goHome);
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+      });
+
+      document.getElementById('guideBtn').addEventListener('click', () => openInstallModal('Any Web App'));
+      document.getElementById('footerGuideBtn').addEventListener('click', () => openInstallModal('Any Web App'));
+      document.getElementById('ownerGuideBtn').addEventListener('click', () => openModal('ownerModal'));
+      document.getElementById('footerOwnerBtn').addEventListener('click', () => openModal('ownerModal'));
+
+      document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+        document.getElementById('previewBanner').classList.add('hidden');
+        try { localStorage.setItem('bp_atelier_hide_banner', '1'); } catch (_) {}
+      });
+
+      document.getElementById('copyTemplateBtn').addEventListener('click', () => {
+        copyText(document.getElementById('appTemplateCode').textContent, 'App JSON template copied!');
+      });
+
+      const handleSearch = (val) => {
+        state.search = val;
+        document.getElementById('searchInput').value = val;
+        document.getElementById('searchInputMobile').value = val;
+        if (state.currentAppId) goHome();
+        else renderGrid();
+      };
+      document.getElementById('searchInput').addEventListener('input', (e) => handleSearch(e.target.value));
+      document.getElementById('searchInputMobile').addEventListener('input', (e) => handleSearch(e.target.value));
+
+      document.getElementById('fossOnlyBtn').addEventListener('click', (e) => {
+        state.fossOnly = !state.fossOnly;
+        e.currentTarget.classList.toggle('active', state.fossOnly);
+        renderGrid();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        if (state.sort === 'random') state.shuffleSeed = Math.random();
+        renderGrid();
+      });
+
+      document.getElementById('randomAppBtn').addEventListener('click', () => {
+        const pool = getFilteredApps();
+        const pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : APPS_DATA[0];
+        openApp(pick.id);
+      });
+
+      const resetAll = () => {
+        state.category = 'All';
+        state.fossOnly = false;
+        state.search = '';
+        state.sort = 'popular';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchInputMobile').value = '';
+        document.getElementById('sortSelect').value = 'popular';
+        document.getElementById('fossOnlyBtn').classList.remove('active');
+        renderCategories();
+        renderGrid();
+      };
+      document.getElementById('clearFiltersBtn').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        state.featuredIndex -= 1;
+        renderFeatured();
+      });
+      document.getElementById('nextSlideBtn').addEventListener('click', () => {
+        state.featuredIndex += 1;
+        renderFeatured();
+      });
+
+      document.addEventListener('click', (e) => {
+        const catBtn = e.target.closest('[data-cat]');
+        if (catBtn) {
+          state.category = catBtn.getAttribute('data-cat');
+          renderCategories();
+          renderGrid();
+          return;
+        }
+        const slideBtn = e.target.closest('[data-slide-idx]');
+        if (slideBtn) {
+          state.featuredIndex = Number(slideBtn.getAttribute('data-slide-idx'));
+          renderFeatured();
+          return;
+        }
+        const qrBtn = e.target.closest('[data-qr-app]');
+        if (qrBtn) {
+          e.stopPropagation();
+          const app = APPS_DATA.find((a) => a.id === qrBtn.getAttribute('data-qr-app'));
+          if (app) openQrModal(app);
+          return;
+        }
+        const openBtn = e.target.closest('[data-open-app]');
+        if (openBtn) {
+          openApp(openBtn.getAttribute('data-open-app'));
+          return;
+        }
+        const osBtn = e.target.closest('[data-os]');
+        if (osBtn) {
+          state.currentOs = osBtn.getAttribute('data-os');
+          renderOsInstructions();
+          return;
+        }
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          closeModal(closeBtn.getAttribute('data-close-modal'));
+          return;
+        }
+      });
+
+      ['installModal', 'qrModal', 'ownerModal'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['installModal', 'qrModal', 'ownerModal'].forEach(closeModal);
+        }
+      });
+
+      window.addEventListener('popstate', () => {
+        const params = new URLSearchParams(window.location.search);
+        const appId = params.get('app');
+        if (appId && APPS_DATA.some((a) => a.id === appId)) renderDetail(appId);
+        else {
+          state.currentAppId = null;
+          document.getElementById('detailView').classList.add('hidden');
+          document.getElementById('storeView').classList.remove('hidden');
+          renderFeatured();
+          renderGrid();
+        }
+      });
+    }
+
+    // INIT
+    document.getElementById('siteBrandTitle').textContent = SITE_CONFIG.brandName;
+    renderCategories();
+    applyTheme();
+    bindEvents();
+
+    const initParams = new URLSearchParams(window.location.search);
+    const initApp = initParams.get('app');
+    if (initApp && APPS_DATA.some((a) => a.id === initApp)) {
+      renderDetail(initApp);
+    }
+  </script>
+</body>
+</html>
