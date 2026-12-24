@@ -22,12 +22,12 @@
   </script>
   <style>
     /* =========================================================================
-       LIGHT MODE: Cute & Dreamy Fairytale Pastel
+       LIGHT MODE: Cute & Dreamy Fairytale Pastel (60+ FPS Optimized)
        ========================================================================= */
     :root {
       --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
       --font-body: 'Nunito', 'Inter', system-ui, sans-serif;
-      --radius-lg: 26px;
+      --radius-lg: 24px;
       --radius-md: 18px;
       --radius-sm: 14px;
       --radius-pill: 999px;
@@ -39,20 +39,21 @@
         radial-gradient(circle at 80% 85%, rgba(186, 238, 255, 0.65) 0%, transparent 48%),
         radial-gradient(circle at 18% 82%, rgba(255, 240, 196, 0.62) 0%, transparent 42%),
         linear-gradient(160deg, #fff5fa 0%, #f5f0ff 48%, #eef9ff 100%);
-      --pattern-svg: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 14l2.5 5.5L32 22l-5.5 2.5L24 30l-2.5-5.5L16 22l5.5-2.5z' fill='%23ffffff' fill-opacity='0.7'/%3E%3Cpath d='M92 68l1.8 4L98 73.8l-4.2 1.8L92 79.8l-1.8-4.2L86 73.8l4.2-1.8z' fill='%23f9a8d4' fill-opacity='0.45'/%3E%3Ccircle cx='78' cy='24' r='2.2' fill='%23c4b5fd' fill-opacity='0.55'/%3E%3Ccircle cx='34' cy='92' r='2.8' fill='%23bae6fd' fill-opacity='0.65'/%3E%3Ccircle cx='106' cy='40' r='1.5' fill='%23fde68a' fill-opacity='0.8'/%3E%3C/svg%3E");
+      --pattern-svg: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 14l2.5 5.5L32 22l-5.5 2.5L24 30l-2.5-5.5L16 22l5.5-2.5z' fill='%23ffffff' fill-opacity='0.75'/%3E%3Cpath d='M92 68l1.8 4L98 73.8l-4.2 1.8L92 79.8l-1.8-4.2L86 73.8l4.2-1.8z' fill='%23f9a8d4' fill-opacity='0.48'/%3E%3Ccircle cx='78' cy='24' r='2.2' fill='%23c4b5fd' fill-opacity='0.58'/%3E%3Ccircle cx='34' cy='92' r='2.8' fill='%23bae6fd' fill-opacity='0.68'/%3E%3C/svg%3E");
 
-      --surface: rgba(255, 255, 255, 0.78);
-      --surface-strong: rgba(255, 255, 255, 0.9);
-      --surface-subtle: rgba(246, 238, 255, 0.65);
-      --surface-header: rgba(255, 250, 253, 0.78);
+      /* Higher opacity glossy fills replace expensive mobile backdrop-blur */
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-strong: #ffffff;
+      --surface-subtle: #f7f1ff;
+      --surface-header: rgba(255, 250, 253, 0.96);
 
       --text: #3d2c54;
-      --text-muted: #766391;
-      --border: rgba(235, 198, 232, 0.9);
-      --border-soft: rgba(220, 200, 240, 0.65);
-      --inner-gloss: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(234, 196, 236, 0.35);
+      --text-muted: #725f8d;
+      --border: #e9c7e6;
+      --border-soft: #e3d3f2;
+      --inner-gloss: inset 0 2px 0 rgba(255, 255, 255, 0.98);
 
-      --accent: #ec78b0;
+      --accent: #e463a2;
       --accent-2: #a98bff;
       --accent-grad: linear-gradient(135deg, #f48cc0 0%, #b594ff 100%);
       --accent-grad-hover: linear-gradient(135deg, #ec6eb0 0%, #9f78ff 100%);
@@ -65,18 +66,19 @@
       --badge-foss-text: #166534;
       --accent-soft: #ffebf5;
 
-      --shadow-card: 0 12px 30px -10px rgba(173, 126, 199, 0.28), 0 4px 10px -4px rgba(244, 140, 192, 0.18);
-      --shadow-hover: 0 18px 36px -10px rgba(169, 139, 255, 0.36), 0 8px 18px -6px rgba(244, 140, 192, 0.26);
-      --shadow-btn: 0 6px 16px -4px rgba(236, 120, 176, 0.45);
-      --modal-backdrop: rgba(88, 62, 118, 0.38);
+      --shadow-card: 0 8px 20px -8px rgba(173, 126, 199, 0.28);
+      --shadow-hover: 0 14px 28px -8px rgba(169, 139, 255, 0.34);
+      --shadow-btn: 0 5px 14px -4px rgba(236, 120, 176, 0.42);
+      --modal-backdrop: rgba(65, 45, 92, 0.48);
 
       --heart-color: #e84f97;
-      --notice-border: rgba(245, 194, 98, 0.7);
-      --notice-bg: rgba(255, 245, 214, 0.78);
+      --notice-border: #f0c975;
+      --notice-bg: #fff8e1;
+      --loader-bg: #fff5fa;
     }
 
     /* =========================================================================
-       DARK MODE: Moody, Elegant Gothic
+       DARK MODE: Moody, Elegant Gothic (60+ FPS Optimized)
        ========================================================================= */
     [data-theme="dark"] {
       --font-display: 'Cinzel', Georgia, serif;
@@ -92,20 +94,20 @@
         radial-gradient(circle at 86% 16%, rgba(84, 52, 122, 0.26) 0%, transparent 46%),
         radial-gradient(circle at 50% 90%, rgba(44, 24, 62, 0.38) 0%, transparent 52%),
         linear-gradient(170deg, #0b0810 0%, #130e1c 52%, #0e0a14 100%);
-      --pattern-svg: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M48 8L88 48L48 88L8 48Z' fill='none' stroke='%23d6b26e' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='48' cy='48' r='1.5' fill='%23d6b26e' fill-opacity='0.18'/%3E%3Cpath d='M48 22l1.2 3.3L52.5 26.5l-3.3 1.2L48 31l-1.2-3.3L43.5 26.5l3.3-1.2z' fill='%23e8e0f0' fill-opacity='0.12'/%3E%3C/svg%3E");
+      --pattern-svg: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M48 8L88 48L48 88L8 48Z' fill='none' stroke='%23d6b26e' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='48' cy='48' r='1.5' fill='%23d6b26e' fill-opacity='0.18'/%3E%3C/svg%3E");
 
-      --surface: rgba(24, 18, 33, 0.86);
-      --surface-strong: rgba(30, 22, 41, 0.94);
-      --surface-subtle: rgba(38, 28, 52, 0.72);
-      --surface-header: rgba(16, 12, 23, 0.88);
+      --surface: rgba(24, 18, 33, 0.95);
+      --surface-strong: #1e1629;
+      --surface-subtle: #251b33;
+      --surface-header: rgba(16, 12, 23, 0.97);
 
       --text: #ece5f2;
-      --text-muted: #a698b8;
-      --border: rgba(182, 148, 96, 0.38);
-      --border-soft: rgba(145, 118, 170, 0.24);
-      --inner-gloss: inset 0 1px 0 rgba(255, 236, 200, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      --text-muted: #a99aba;
+      --border: rgba(182, 148, 96, 0.4);
+      --border-soft: rgba(145, 118, 170, 0.25);
+      --inner-gloss: inset 0 1px 0 rgba(255, 236, 200, 0.08);
 
-      --accent: #c84b6b;
+      --accent: #d45b7a;
       --accent-2: #d6b26e;
       --accent-grad: linear-gradient(135deg, #a62c4e 0%, #642b57 100%);
       --accent-grad-hover: linear-gradient(135deg, #c1375c 0%, #7c356c 100%);
@@ -116,16 +118,17 @@
       --badge-yours-text: #f4a4ba;
       --badge-foss-bg: rgba(110, 175, 155, 0.18);
       --badge-foss-text: #a5e0cc;
-      --accent-soft: rgba(200, 75, 107, 0.15);
+      --accent-soft: rgba(200, 75, 107, 0.18);
 
-      --shadow-card: 0 14px 34px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(214, 178, 110, 0.08);
-      --shadow-hover: 0 20px 42px -10px rgba(0, 0, 0, 0.85), 0 0 24px -6px rgba(200, 75, 107, 0.32);
-      --shadow-btn: 0 6px 20px -4px rgba(166, 44, 78, 0.55);
-      --modal-backdrop: rgba(6, 4, 10, 0.78);
+      --shadow-card: 0 10px 24px -8px rgba(0, 0, 0, 0.72);
+      --shadow-hover: 0 14px 30px -8px rgba(0, 0, 0, 0.84), 0 0 18px -6px rgba(200, 75, 107, 0.28);
+      --shadow-btn: 0 5px 16px -4px rgba(166, 44, 78, 0.52);
+      --modal-backdrop: rgba(6, 4, 10, 0.8);
 
       --heart-color: #e06384;
       --notice-border: rgba(214, 178, 110, 0.42);
-      --notice-bg: rgba(44, 31, 48, 0.72);
+      --notice-bg: #261a29;
+      --loader-bg: #0c0911;
     }
 
     * { box-sizing: border-box; }
@@ -136,52 +139,79 @@
       font-family: var(--font-body);
       color: var(--text);
       background-color: var(--bg-base);
-      background-image: var(--pattern-svg), var(--bg-gradient);
-      background-attachment: fixed;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
     }
+
+    /* Dedicated GPU-composited background layer — eliminates mobile scroll stutter */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--bg-base);
+      background-image: var(--pattern-svg), var(--bg-gradient);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    /* Initial Loading Screen */
+    #appLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--loader-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    #appLoader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-spinner {
+      width: 38px;
+      height: 38px;
+      border: 3px solid var(--border-soft);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: bpSpin 0.75s linear infinite;
+    }
+    @keyframes bpSpin { to { transform: rotate(360deg); } }
 
     .font-display {
       font-family: var(--font-display);
       letter-spacing: 0.015em;
     }
+    [data-theme="dark"] .font-display { letter-spacing: 0.04em; }
 
-    [data-theme="dark"] .font-display {
-      letter-spacing: 0.04em;
-    }
-
-    /* Glassy / Glossy Theme Boxes */
     .theme-box {
       background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow-card), var(--inner-gloss);
       border-radius: var(--radius-lg);
-      transition: border-radius 0.25s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .theme-box-sm {
       background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow-card), var(--inner-gloss);
       border-radius: var(--radius-md);
-      transition: border-radius 0.25s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .theme-card {
       background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow-card), var(--inner-gloss);
       border-radius: var(--radius-lg);
       position: relative;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, border-radius 0.25s ease;
+      contain: layout style;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
     .theme-card::before {
@@ -190,19 +220,19 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 70%);
-      opacity: 0.7;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, transparent 28%);
       z-index: 1;
     }
-
     [data-theme="dark"] .theme-card::before {
-      background: linear-gradient(160deg, rgba(214, 178, 110, 0.08) 0%, transparent 45%);
+      background: linear-gradient(180deg, rgba(214, 178, 110, 0.07) 0%, transparent 30%);
     }
 
-    .theme-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover), var(--inner-gloss);
-      border-color: var(--accent);
+    @media (hover: hover) {
+      .theme-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover), var(--inner-gloss);
+        border-color: var(--accent);
+      }
     }
 
     .theme-btn {
@@ -212,7 +242,7 @@
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--border);
       box-shadow: var(--inner-gloss);
-      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -220,31 +250,24 @@
       gap: 0.4rem;
       user-select: none;
     }
-
-    .theme-btn:hover { transform: translateY(-1.5px); }
-    .theme-btn:active { transform: translateY(0.5px) scale(0.98); }
+    .theme-btn:active { transform: scale(0.97); }
 
     .theme-btn-primary {
       background: var(--accent-grad);
       color: var(--accent-text);
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: var(--shadow-btn), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: var(--shadow-btn), inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
     }
-
     [data-theme="dark"] .theme-btn-primary {
       border-color: rgba(214, 178, 110, 0.45);
-      box-shadow: var(--shadow-btn), inset 0 1px 0 rgba(255, 232, 185, 0.25);
+      box-shadow: var(--shadow-btn);
     }
-
-    .theme-btn-primary:hover {
-      background: var(--accent-grad-hover);
-    }
+    .theme-btn-primary:hover { background: var(--accent-grad-hover); }
 
     .theme-btn-secondary {
       background: var(--surface-strong);
       color: var(--text);
     }
-
     .theme-btn-secondary:hover {
       border-color: var(--accent);
       background: var(--surface-subtle);
@@ -256,9 +279,7 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-pill);
       box-shadow: var(--inner-gloss);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
     .theme-input::placeholder { color: var(--text-muted); opacity: 0.85; }
     .theme-input:focus {
       outline: none;
@@ -274,17 +295,12 @@
       background: var(--surface-strong);
       color: var(--text-muted);
       border-radius: var(--radius-pill);
-      padding: 0.42rem 0.9rem;
+      padding: 0.4rem 0.85rem;
       cursor: pointer;
-      transition: all 0.16s ease;
       white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
-
-    .theme-chip:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
+    .theme-chip:hover { border-color: var(--accent); color: var(--text); }
     .theme-chip.active {
       background: var(--accent-grad);
       color: var(--accent-text);
@@ -294,17 +310,17 @@
 
     .theme-badge {
       font-family: var(--font-body);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       line-height: 1;
-      padding: 0.34rem 0.62rem;
+      padding: 0.32rem 0.58rem;
       border-radius: var(--radius-pill);
       letter-spacing: 0.03em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      gap: 0.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.32);
     }
 
     .text-muted { color: var(--text-muted); }
@@ -312,118 +328,134 @@
     .border-theme { border-color: var(--border); }
     .border-soft { border-color: var(--border-soft); }
 
-    /* Glossy icon orb / gothic crest frame */
     .app-icon-frame {
       border-radius: var(--radius-md);
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
+      box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.2), inset 0 2px 2px rgba(255, 255, 255, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
     }
-
     .app-icon-frame::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 48%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+      top: 0; left: 0; right: 0; height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, transparent 100%);
       pointer-events: none;
     }
-
     [data-theme="dark"] .app-icon-frame {
       border-color: rgba(214, 178, 110, 0.55);
-      box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 232, 185, 0.25);
+      box-shadow: 0 8px 18px -5px rgba(0, 0, 0, 0.65);
     }
-
     [data-theme="dark"] .app-icon-frame::after {
-      background: linear-gradient(180deg, rgba(255, 240, 210, 0.14) 0%, transparent 100%);
+      background: linear-gradient(180deg, rgba(255, 240, 210, 0.12) 0%, transparent 100%);
     }
 
-    /* Subtle floating corner sparkles in light mode */
-    .banner-ornament {
-      position: relative;
-      overflow: hidden;
-    }
-
+    .banner-ornament { position: relative; overflow: hidden; }
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Theme-aware header icon visibility */
     .only-light { display: inline-flex; }
     .only-dark { display: none; }
     [data-theme="dark"] .only-light { display: none; }
     [data-theme="dark"] .only-dark { display: inline-flex; }
 
+    /* Quick Search Dropdown attached directly to header search */
+    .quick-search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      max-height: min(62vh, 360px);
+      overflow-y: auto;
+      background: var(--surface-strong);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.32);
+    }
+
     #toast {
       position: fixed;
       bottom: 22px;
       right: 22px;
-      z-index: 90;
+      z-index: 100;
       transform: translateY(130%);
       opacity: 0;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
       pointer-events: none;
     }
     #toast.show { transform: translateY(0); opacity: 1; }
 
     #qr-container canvas,
-    #qr-container img {
+    #qr-container img,
+    #tip-qr-container canvas,
+    #tip-qr-container img {
       margin: 0 auto;
       border: 6px solid #ffffff;
       border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
   </style>
 </head>
 <body>
+  <!-- Smooth GPU-composited Background Layer -->
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <!-- Loading Overlay (fades cleanly once ready) -->
+  <div id="appLoader" role="status" aria-live="polite">
+    <div class="loader-spinner"></div>
+    <div class="font-display text-sm font-semibold" style="color: var(--text);">Loading BP Atelier…</div>
+  </div>
+
   <!-- TOP NAVIGATION -->
-  <header class="sticky top-0 z-40 border-b border-theme" style="background: var(--surface-header); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 border-b border-theme" style="background: var(--surface-header);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand -->
-      <button id="brandBtn" class="flex items-center gap-3 text-left shrink-0 focus:outline-none">
-        <div class="w-10 h-10 app-icon-frame shrink-0" style="background: var(--accent-grad);">
-          <!-- Light: Fairytale sparkle crest -->
+      <button id="brandBtn" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 app-icon-frame shrink-0" style="background: var(--accent-grad);">
           <svg class="w-5 h-5 only-light relative z-10" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
             <path d="M12 2.5l2.2 6.1 6.1 2.2-6.1 2.2L12 19.1l-2.2-6.1-6.1-2.2 6.1-2.2L12 2.5z"/>
             <circle cx="19" cy="5.5" r="1.4"/>
-            <circle cx="5.5" cy="18.5" r="1.1"/>
           </svg>
-          <!-- Dark: Gothic crescent & star -->
           <svg class="w-5 h-5 only-dark relative z-10" viewBox="0 0 24 24" fill="none" stroke="#f0d9a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.2 14.3A8.5 8.5 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5z" fill="rgba(214,178,110,0.2)"/>
             <path d="M16 4l.7 1.8L18.5 6.5l-1.8.7L16 9l-.7-1.8-1.8-.7 1.8-.7z" fill="#f0d9a8" stroke="none"/>
           </svg>
         </div>
         <div class="leading-tight">
-          <div id="siteBrandTitle" class="font-display text-base sm:text-lg font-semibold">BP Atelier</div>
+          <div id="siteBrandTitle" class="font-display text-sm sm:text-lg font-semibold">BP Atelier</div>
           <div class="text-[10.5px] font-mono text-muted hidden sm:block">bp-atelier.github.io</div>
         </div>
       </button>
 
-      <!-- Desktop Search -->
-      <div class="hidden md:flex flex-1 max-w-md mx-2 relative">
+      <!-- Desktop Independent Quick Search (Dropdown results right below) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-2 relative" id="topSearchWrapDesktop">
         <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
         </svg>
-        <input id="searchInput" type="search" placeholder="Search web apps, tags, categories..." class="theme-input w-full pl-10 pr-4 py-2 text-sm" />
+        <input id="topSearchInput" type="search" autocomplete="off" placeholder="Quick jump to any app…" class="theme-input w-full pl-10 pr-8 py-2 text-sm" />
+        <button id="topSearchClear" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-current text-xs font-bold" aria-label="Clear quick search">✕</button>
+        <div id="topSearchResults" class="quick-search-dropdown hidden p-1.5"></div>
       </div>
 
       <!-- Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="guideBtn" class="theme-btn theme-btn-secondary px-3 py-2 text-xs" title="How to install PWAs">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="aboutNavBtn" class="theme-btn theme-btn-secondary px-2.5 sm:px-3 py-2 text-xs" title="About me, contact &amp; tips">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <span class="hidden sm:inline">About</span>
+        </button>
+        <button id="guideBtn" class="theme-btn theme-btn-secondary px-2.5 sm:px-3 py-2 text-xs" title="How to install PWAs">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
           <span class="hidden sm:inline">Install</span>
         </button>
-        <button id="ownerGuideBtn" class="theme-btn theme-btn-secondary px-3 py-2 text-xs" title="GitHub Pages &amp; URL guide">
+        <button id="ownerGuideBtn" class="theme-btn theme-btn-secondary px-2.5 sm:px-3 py-2 text-xs hidden lg:inline-flex" title="GitHub Pages &amp; URL guide">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <span class="hidden lg:inline">Publish Guide</span>
+          <span>Publish Guide</span>
         </button>
-        <button id="themeToggle" class="theme-btn theme-btn-secondary px-3 py-2 text-xs" aria-label="Switch between Fairytale Light and Gothic Dark theme" title="Switch Theme">
+        <button id="themeToggle" class="theme-btn theme-btn-secondary px-2.5 sm:px-3 py-2 text-xs" aria-label="Switch between Fairytale Light and Gothic Dark theme" title="Switch Theme">
           <span class="only-light items-center gap-1.5">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <span class="hidden sm:inline">Gothic</span>
@@ -436,17 +468,21 @@
       </div>
     </div>
 
-    <!-- Mobile Search Row -->
-    <div class="md:hidden px-4 pb-3 relative">
-      <svg class="w-4 h-4 text-muted absolute left-7 top-[11px] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-      </svg>
-      <input id="searchInputMobile" type="search" placeholder="Search web apps, tags..." class="theme-input w-full pl-10 pr-4 py-2 text-sm" />
+    <!-- Mobile Independent Quick Search Row -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative" id="topSearchWrapMobile">
+        <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="topSearchInputMobile" type="search" autocomplete="off" placeholder="Quick jump to any app…" class="theme-input w-full pl-10 pr-8 py-2 text-sm" />
+        <button id="topSearchClearMobile" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-current text-xs font-bold" aria-label="Clear quick search">✕</button>
+        <div id="topSearchResultsMobile" class="quick-search-dropdown hidden p-1.5"></div>
+      </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-9">
     <!-- STOREFRONT HOME VIEW -->
     <section id="storeView">
       <!-- Subtle Preview Notice Banner -->
@@ -454,13 +490,13 @@
         <div class="flex items-center gap-2.5 text-xs sm:text-sm">
           <span class="theme-badge" style="background: var(--badge-sample-bg); color: var(--badge-sample-text);">Preview</span>
           <span>
-            Showing <strong>1 draft app</strong> (<code class="font-mono text-xs">best-calculator</code>) plus <strong>5 sample entries</strong> so you can explore both themes.
+            Showing <strong>1 draft app</strong> (<code class="font-mono text-xs">best-calculator</code>) plus <strong>5 sample entries</strong> while your PWAs are in progress.
           </span>
         </div>
         <button id="dismissBannerBtn" class="text-xs font-semibold underline text-muted hover:text-current">Dismiss</button>
       </div>
 
-      <!-- Featured Spotlight Carousel (Steam-style) -->
+      <!-- Featured Spotlight Carousel -->
       <div class="mb-9">
         <div class="flex items-center justify-between gap-2 mb-3.5">
           <h2 class="font-display text-sm sm:text-base font-semibold flex items-center gap-2">
@@ -485,27 +521,32 @@
         <div id="featuredDots" class="flex items-center justify-center gap-2 mt-3.5"></div>
       </div>
 
-      <!-- Filter & Sort Bar -->
-      <div class="theme-box-sm p-3.5 sm:p-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Category Chips -->
-        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-1 lg:pb-0"></div>
-
-        <!-- Right Controls -->
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button id="fossOnlyBtn" class="theme-chip" title="Filter Free &amp; Open Source apps">FOSS Only</button>
-          <select id="sortSelect" class="theme-input px-3 py-1.5 text-xs font-semibold" aria-label="Sort web apps">
-            <option value="popular">Sort: Popular</option>
-            <option value="trending">Sort: Trending</option>
-            <option value="liked">Sort: Most Liked</option>
-            <option value="downloaded">Sort: Most Downloaded</option>
-            <option value="newest">Sort: Newest</option>
-            <option value="random">Sort: Shuffle</option>
-          </select>
-          <button id="randomAppBtn" class="theme-btn theme-btn-secondary px-3 py-1.5 text-xs" title="Open a random app">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-            <span class="hidden sm:inline">Random</span>
-          </button>
+      <!-- Browse Collection Filter & Search Bar (Updates Grid Below in Real Time) -->
+      <div class="theme-box-sm p-3.5 sm:p-4 mb-6 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input id="collectionSearchInput" type="search" placeholder="Filter Browse Collection by name, tag, or license…" class="theme-input w-full pl-10 pr-4 py-2 text-sm" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="fossOnlyBtn" class="theme-chip" title="Filter Free &amp; Open Source apps">FOSS Only</button>
+            <select id="sortSelect" class="theme-input px-3 py-1.5 text-xs font-semibold" aria-label="Sort web apps">
+              <option value="popular">Sort: Popular</option>
+              <option value="trending">Sort: Trending</option>
+              <option value="liked">Sort: Most Liked</option>
+              <option value="downloaded">Sort: Most Downloaded</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="random">Sort: Shuffle</option>
+            </select>
+            <button id="randomAppBtn" class="theme-btn theme-btn-secondary px-3 py-1.5 text-xs" title="Open a random app">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+              <span class="hidden sm:inline">Random</span>
+            </button>
+          </div>
         </div>
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto scrollbar-hide pt-1"></div>
       </div>
 
       <!-- Catalog Header -->
@@ -518,7 +559,7 @@
       </div>
 
       <!-- App Grid -->
-      <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
 
       <!-- Empty State -->
       <div id="emptyState" class="hidden theme-box p-10 text-center mt-4">
@@ -530,25 +571,63 @@
 
     <!-- PRODUCT DETAIL VIEW -->
     <section id="detailView" class="hidden"></section>
+
+    <!-- ABOUT ME / CONTACT / TIP / POLICIES VIEW -->
+    <section id="aboutView" class="hidden"></section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-theme mt-16 py-9" style="background: var(--surface-header); backdrop-filter: blur(18px);">
+  <footer class="border-t border-theme mt-14 py-9" style="background: var(--surface-header);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
       <div>
         <div class="font-display text-sm font-semibold mb-1" style="color: var(--text);">BP Atelier · No Accounts · No Tracking</div>
         <p>Installable Progressive Web Apps hosted freely on GitHub Pages (<code class="font-mono">bp-atelier.github.io</code>).</p>
       </div>
       <div class="flex flex-wrap items-center gap-4 font-medium">
+        <button id="footerAboutBtn" class="underline hover:text-current">About &amp; Policies</button>
+        <button id="footerTipBtn" class="underline hover:text-current">Tip / Support</button>
         <button id="footerGuideBtn" class="underline hover:text-current">How to Install</button>
-        <button id="footerOwnerBtn" class="underline hover:text-current">Permanent URL Guide</button>
+        <button id="footerOwnerBtn" class="underline hover:text-current">Publish Guide</button>
         <a href="https://github.com/bp-atelier" target="_blank" rel="noopener noreferrer" class="underline hover:text-current">github.com/bp-atelier</a>
       </div>
     </div>
   </footer>
 
+  <!-- TIP / SUPPORT MODAL -->
+  <div id="tipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop);">
+    <div class="theme-box w-full max-w-md max-h-[90vh] overflow-y-auto p-6 text-center">
+      <div class="flex items-center justify-between mb-3">
+        <span class="theme-badge" style="background: var(--badge-yours-bg); color: var(--badge-yours-text);">Support Indie Apps</span>
+        <button data-close-modal="tipModal" class="theme-btn theme-btn-secondary w-9 h-9 p-0">✕</button>
+      </div>
+      <h3 class="font-display text-xl font-semibold mb-1.5">Leave a Tip</h3>
+      <p class="text-xs text-muted leading-relaxed mb-4">All apps on BP Atelier are free to use. If they help you out, you can support future open-source apps below.</p>
+
+      <div class="p-4 surface-subtle border border-soft mb-4" style="border-radius: var(--radius-md);">
+        <div class="font-display text-xs font-semibold uppercase tracking-wide mb-2">UPI (India)</div>
+        <div id="tip-qr-container" class="flex justify-center items-center py-3 mb-2"></div>
+        <div class="flex items-center justify-center gap-2">
+          <code id="tipUpiIdLabel" class="font-mono text-xs px-2.5 py-1 border border-soft" style="background: var(--surface-strong); border-radius: var(--radius-sm);"></code>
+          <button id="copyUpiBtn" class="theme-btn theme-btn-secondary px-3 py-1 text-[11px]">Copy UPI</button>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <a id="bmacLink" href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-primary w-full py-2.5 text-sm no-underline">
+          ☕ Buy Me a Coffee
+        </a>
+        <a id="kofiLink" href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary w-full py-2.5 text-xs no-underline">
+          Support on Ko-fi ↗
+        </a>
+        <a id="ghSponsorLink" href="https://github.com/bp-atelier" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary w-full py-2.5 text-xs no-underline">
+          Star / Follow on GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- INSTALL PWA MODAL -->
-  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(6px);">
+  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop);">
     <div class="theme-box w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
@@ -557,15 +636,12 @@
         </div>
         <button data-close-modal="installModal" class="theme-btn theme-btn-secondary w-9 h-9 p-0">✕</button>
       </div>
-
       <div class="flex flex-wrap gap-2 mb-4" id="osTabs">
         <button data-os="android" class="theme-chip active">Android</button>
         <button data-os="linux" class="theme-chip">Linux / Desktop</button>
         <button data-os="ios" class="theme-chip">iPhone / iPad</button>
       </div>
-
       <div id="osInstructions" class="space-y-3 text-sm leading-relaxed"></div>
-
       <div class="mt-6 pt-4 border-t border-soft flex items-center justify-end gap-2">
         <button data-close-modal="installModal" class="theme-btn theme-btn-primary px-5 py-2.5">Got It</button>
       </div>
@@ -573,7 +649,7 @@
   </div>
 
   <!-- QR CODE MODAL -->
-  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(6px);">
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop);">
     <div class="theme-box w-full max-w-sm p-6 text-center">
       <div class="flex items-center justify-between mb-3">
         <span class="theme-badge" style="background: var(--accent-soft); color: var(--accent);">Permanent QR Link</span>
@@ -591,7 +667,7 @@
   </div>
 
   <!-- OWNER PUBLISH & PERMANENT URL GUIDE MODAL -->
-  <div id="ownerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(6px);">
+  <div id="ownerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: var(--modal-backdrop);">
     <div class="theme-box w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
@@ -600,34 +676,26 @@
         </div>
         <button data-close-modal="ownerModal" class="theme-btn theme-btn-secondary w-9 h-9 p-0">✕</button>
       </div>
-
       <div class="space-y-4 text-sm leading-relaxed">
         <div class="p-4 surface-subtle border border-soft" style="border-radius: var(--radius-md);">
           <div class="font-display text-sm font-semibold mb-2">1. Golden Rule for Permanent QR Codes</div>
           <ul class="space-y-2 text-xs sm:text-sm">
-            <li>• <strong>Storefront repository:</strong> Create a GitHub repo named <code class="font-mono font-semibold">bp-atelier.github.io</code>. Your store lives permanently at <code class="font-mono">https://bp-atelier.github.io/</code>.</li>
-            <li>• <strong>Each app's own repository:</strong> Name it with a clean slug like <code class="font-mono font-semibold">best-calculator</code>. GitHub Pages serves it permanently at <code class="font-mono">https://bp-atelier.github.io/best-calculator/</code>.</li>
-            <li>• <strong>Storefront product page:</strong> Accessible forever at <code class="font-mono">https://bp-atelier.github.io/?app=best-calculator</code>. Even if you redesign the whole store later, never rename the <code class="font-mono">id</code>/repo slug and every printed QR code keeps working!</li>
+            <li>• <strong>Storefront repository:</strong> <code class="font-mono font-semibold">bp-atelier.github.io</code> → live at <code class="font-mono">https://bp-atelier.github.io/</code>.</li>
+            <li>• <strong>Each app's own repository:</strong> clean slug like <code class="font-mono font-semibold">best-calculator</code> → live at <code class="font-mono">https://bp-atelier.github.io/best-calculator/</code>.</li>
+            <li>• <strong>Storefront product page:</strong> permanent at <code class="font-mono">https://bp-atelier.github.io/?app=best-calculator</code>.</li>
           </ul>
         </div>
-
         <div class="p-4 surface-subtle border border-soft" style="border-radius: var(--radius-md);">
-          <div class="font-display text-sm font-semibold mb-2">2. Publish in Your Browser (No Coding Tools)</div>
-          <ol class="space-y-1.5 list-decimal list-inside text-xs sm:text-sm">
-            <li>On GitHub, click <strong>New repository</strong> and name it <code class="font-mono">bp-atelier.github.io</code> (Public).</li>
-            <li>Open the new repo, click <strong>Add file → Upload files</strong>, and upload this <code class="font-mono">index.html</code> file.</li>
-            <li>Click <strong>Commit changes</strong>.</li>
-            <li>Go to <strong>Settings → Pages</strong> → Source: <strong>Deploy from a branch</strong> → select <code class="font-mono">main</code> and <code class="font-mono">/ (root)</code> → <strong>Save</strong>.</li>
-            <li>Wait ~1 minute, then visit <code class="font-mono">https://bp-atelier.github.io/</code>.</li>
-          </ol>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="font-display text-sm font-semibold">2. Edit Your About / Contact / Tip Details</div>
+          </div>
+          <p class="text-xs text-muted">Update <code class="font-mono">SITE_CONFIG.about</code>, <code class="font-mono">SITE_CONFIG.contact</code>, and <code class="font-mono">SITE_CONFIG.tips</code> near the bottom of <code class="font-mono">index.html</code> (or use your upcoming private Admin Panel once ready).</p>
         </div>
-
         <div class="p-4 surface-subtle border border-soft" style="border-radius: var(--radius-md);">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="font-display text-sm font-semibold">3. Adding a Future App (Copy Template)</div>
             <button id="copyTemplateBtn" class="theme-btn theme-btn-secondary px-3 py-1 text-[11px]">Copy JSON</button>
           </div>
-          <p class="text-xs text-muted mb-2">When you finish a new app, paste one block like this inside <code class="font-mono">APPS_DATA</code> in <code class="font-mono">index.html</code>:</p>
           <pre id="appTemplateCode" class="p-3 text-[11px] font-mono overflow-x-auto border border-soft" style="background: var(--bg-base); border-radius: var(--radius-sm);">{
   id: 'my-new-app',
   name: 'My New App',
@@ -644,7 +712,6 @@
 }</pre>
         </div>
       </div>
-
       <div class="mt-6 pt-4 border-t border-soft flex justify-end">
         <button data-close-modal="ownerModal" class="theme-btn theme-btn-primary px-5 py-2.5">Close Guide</button>
       </div>
@@ -658,12 +725,29 @@
 
   <script>
     // =========================================================================
-    // SITE CONFIG — Change your site name or GitHub username right here!
+    // SITE CONFIG — Customize store info, About Me, Contact & Tips here
     // =========================================================================
     const SITE_CONFIG = {
       brandName: 'BP Atelier',
       githubUsername: 'bp-atelier',
       baseUrl: 'https://bp-atelier.github.io',
+      featuredLimit: 3, // Adjustable from your future Admin Panel!
+      about: {
+        headline: 'Independent Developer Building Free, Lightweight Web Apps',
+        bio: 'Replace this paragraph with your story: who you are, why you love building clean offline-first Progressive Web Apps, and what you are currently working on.',
+        location: 'Optional: Add your city or country',
+      },
+      contact: {
+        email: 'your-email@example.com',
+        phone: '+91-0000000000', // Replace with your number (used for Message/SMS & WhatsApp links)
+        whatsappNumber: '910000000000', // Digits only with country code
+      },
+      tips: {
+        upiId: 'yourname@upi',
+        upiPayeeName: 'BP Atelier',
+        buyMeACoffeeUrl: 'https://buymeacoffee.com/yourhandle',
+        kofiUrl: 'https://ko-fi.com/yourhandle',
+      }
     };
 
     // =========================================================================
@@ -690,8 +774,6 @@
         lightIconBg: 'linear-gradient(135deg, #f48cc0 0%, #a98bff 100%)',
         darkGrad: 'linear-gradient(135deg, #2d1222 0%, #1c132a 55%, #110d1b 100%)',
         darkIconBg: 'linear-gradient(135deg, #7d2444 0%, #3d1d3c 100%)',
-        lightAccent: '#c44583',
-        darkAccent: '#e2bd78',
         iconType: 'calc',
         tags: ['Offline PWA', 'Zero Ads', 'FOSS', 'In Progress'],
         platforms: ['Android', 'Linux', 'Windows', 'iOS'],
@@ -733,8 +815,6 @@
         lightIconBg: 'linear-gradient(135deg, #f6b26b 0%, #f08cb8 100%)',
         darkGrad: 'linear-gradient(135deg, #2b1d17 0%, #241428 55%, #120d19 100%)',
         darkIconBg: 'linear-gradient(135deg, #8b6036 0%, #5b2640 100%)',
-        lightAccent: '#a85f10',
-        darkAccent: '#dfc085',
         iconType: 'notes',
         tags: ['Markdown', 'Local-First', 'Sample'],
         platforms: ['Android', 'Linux', 'iOS'],
@@ -777,8 +857,6 @@
         lightIconBg: 'linear-gradient(135deg, #a78bfa 0%, #f472b6 100%)',
         darkGrad: 'linear-gradient(135deg, #211538 0%, #2f142a 55%, #110c18 100%)',
         darkIconBg: 'linear-gradient(135deg, #52307a 0%, #83294d 100%)',
-        lightAccent: '#6b42c2',
-        darkAccent: '#d6a5c7',
         iconType: 'timer',
         tags: ['Focus Timer', 'Sound FX', 'Sample'],
         platforms: ['Android', 'Linux', 'Windows', 'iOS'],
@@ -820,8 +898,6 @@
         lightIconBg: 'linear-gradient(135deg, #60b8f0 0%, #6ee7b7 100%)',
         darkGrad: 'linear-gradient(135deg, #132231 0%, #16242a 55%, #110d1b 100%)',
         darkIconBg: 'linear-gradient(135deg, #2b506e 0%, #2a5955 100%)',
-        lightAccent: '#1b6d96',
-        darkAccent: '#9fd0e0',
         iconType: 'unit',
         tags: ['Converter', 'Offline PWA', 'Sample'],
         platforms: ['Android', 'Linux', 'iOS'],
@@ -862,8 +938,6 @@
         lightIconBg: 'linear-gradient(135deg, #b794f6 0%, #81e6d9 100%)',
         darkGrad: 'linear-gradient(135deg, #251538 0%, #1a1930 55%, #0f0b17 100%)',
         darkIconBg: 'linear-gradient(135deg, #5d3282 0%, #314468 100%)',
-        lightAccent: '#6938c7',
-        darkAccent: '#c4b1e8',
         iconType: 'synth',
         tags: ['Audio', 'Ambient', 'Sample'],
         platforms: ['Android', 'Linux', 'Windows'],
@@ -903,8 +977,6 @@
         lightIconBg: 'linear-gradient(135deg, #fb7fa6 0%, #f6ad7b 100%)',
         darkGrad: 'linear-gradient(135deg, #331320 0%, #271522 55%, #120c18 100%)',
         darkIconBg: 'linear-gradient(135deg, #912641 0%, #6b3b2e 100%)',
-        lightAccent: '#c13264',
-        darkAccent: '#e69fb3',
         iconType: 'game',
         tags: ['Casual', 'Touch', 'Offline PWA', 'Sample'],
         platforms: ['Android', 'iOS', 'Linux'],
@@ -931,7 +1003,9 @@
     // =========================================================================
     const state = {
       theme: 'light',
-      search: '',
+      view: 'store', // 'store' | 'detail' | 'about'
+      aboutTab: 'bio', // 'bio' | 'privacy' | 'terms' | 'mit'
+      collectionSearch: '',
       category: 'All',
       fossOnly: false,
       sort: 'popular',
@@ -965,10 +1039,10 @@
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.theme);
       try { localStorage.setItem('bp_atelier_theme', state.theme); } catch (_) {}
-      // Re-render visual banners so gradients/icons adapt seamlessly
       renderFeatured();
       renderGrid();
-      if (state.currentAppId) renderDetail(state.currentAppId);
+      if (state.view === 'detail' && state.currentAppId) renderDetail(state.currentAppId);
+      if (state.view === 'about') renderAbout();
     }
 
     function showToast(msg) {
@@ -999,8 +1073,7 @@
     }
 
     function formatNum(n) {
-      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
-      return String(n);
+      return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
     }
 
     function escapeHtml(str) {
@@ -1012,85 +1085,60 @@
     function getRepoUrl(app) { return `https://github.com/${SITE_CONFIG.githubUsername}/${app.id}`; }
     function getDisplayLikes(app) { return app.likes + (state.likedIds.has(app.id) ? 1 : 0); }
 
-    // Dual-aesthetic SVG icons: soft rounded charms (Light) & crisp gothic crests (Dark)
+    function matchApps(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return [];
+      return APPS_DATA.filter((app) => {
+        const hay = `${app.name} ${app.tagline} ${app.category} ${app.tags.join(' ')} ${app.license}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
     function renderAppGlyph(type, isDark) {
       const stroke = isDark ? '#f2dfb3' : '#ffffff';
       const sw = isDark ? '1.75' : '2.1';
       if (type === 'calc') {
-        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="2.5" width="16" height="19" rx="${isDark ? '2' : '4'}"/>
-          <line x1="8" y1="6.5" x2="16" y2="6.5"/>
-          <circle cx="8.5" cy="11.5" r="0.9" fill="${stroke}"/><circle cx="12" cy="11.5" r="0.9" fill="${stroke}"/><circle cx="15.5" cy="11.5" r="0.9" fill="${stroke}"/>
-          <circle cx="8.5" cy="15" r="0.9" fill="${stroke}"/><circle cx="12" cy="15" r="0.9" fill="${stroke}"/><line x1="15.5" y1="14.2" x2="15.5" y2="18"/>
-          <circle cx="8.5" cy="18" r="0.9" fill="${stroke}"/><circle cx="12" cy="18" r="0.9" fill="${stroke}"/>
-        </svg>`;
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="${isDark ? '2' : '4'}"/><line x1="8" y1="6.5" x2="16" y2="6.5"/><circle cx="8.5" cy="11.5" r="0.9" fill="${stroke}"/><circle cx="12" cy="11.5" r="0.9" fill="${stroke}"/><circle cx="15.5" cy="11.5" r="0.9" fill="${stroke}"/><circle cx="8.5" cy="15" r="0.9" fill="${stroke}"/><circle cx="12" cy="15" r="0.9" fill="${stroke}"/><line x1="15.5" y1="14.2" x2="15.5" y2="18"/><circle cx="8.5" cy="18" r="0.9" fill="${stroke}"/><circle cx="12" cy="18" r="0.9" fill="${stroke}"/></svg>`;
       }
       if (type === 'notes') {
-        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
-        </svg>`;
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`;
       }
       if (type === 'timer') {
-        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>
-        </svg>`;
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg>`;
       }
       if (type === 'unit') {
-        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0 3-3m-3 3-3-3"/>
-        </svg>`;
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0 3-3m-3 3-3-3"/></svg>`;
       }
       if (type === 'synth') {
-        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-        </svg>`;
+        return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
       }
-      return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2.5l2.6 5.9L21 10l-4.7 4.2 1.4 6.3L12 17.3 6.3 20.5l1.4-6.3L3 10l6.4-1.6L12 2.5z"/>
-      </svg>`;
+      return `<svg class="w-1/2 h-1/2 relative z-10" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.6 5.9L21 10l-4.7 4.2 1.4 6.3L12 17.3 6.3 20.5l1.4-6.3L3 10l6.4-1.6L12 2.5z"/></svg>`;
     }
 
     function renderAppIcon(app, sizeClass = 'w-14 h-14') {
       const isDark = state.theme === 'dark';
-      const bg = isDark ? app.darkIconBg : app.lightIconBg;
-      return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${bg};">${renderAppGlyph(app.iconType, isDark)}</div>`;
+      return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${isDark ? app.darkIconBg : app.lightIconBg};">${renderAppGlyph(app.iconType, isDark)}</div>`;
     }
 
     function renderAppBanner(app, labelOverride = null, bgOverride = null) {
       const isDark = state.theme === 'dark';
       const bg = bgOverride || (isDark ? app.darkGrad : app.lightGrad);
       const label = labelOverride || app.name;
-      const pillBg = isDark ? 'rgba(18, 12, 26, 0.78)' : 'rgba(255, 255, 255, 0.78)';
+      const pillBg = isDark ? 'rgba(18, 12, 26, 0.86)' : 'rgba(255, 255, 255, 0.9)';
       const pillColor = isDark ? '#f2dfb3' : '#4a3363';
-      const pillBorder = isDark ? 'rgba(214, 178, 110, 0.5)' : 'rgba(255, 255, 255, 0.92)';
+      const pillBorder = isDark ? 'rgba(214, 178, 110, 0.5)' : 'rgba(255, 255, 255, 0.95)';
 
-      // Decorative background motifs matching each mode
       const decor = isDark
-        ? `<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-             <path d="M200 18 L340 120 L200 222 L60 120 Z" fill="none" stroke="#d6b26e" stroke-width="1"/>
-             <circle cx="200" cy="120" r="88" fill="none" stroke="#d6b26e" stroke-width="0.8" stroke-dasharray="4 6"/>
-             <path d="M52 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e8e0f0" opacity="0.6"/>
-             <path d="M348 184l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d6b26e" opacity="0.7"/>
-             <path d="M332 48a14 14 0 0 1-14 14 14 14 0 0 0 18-18 14 14 0 0 1-4 4z" fill="#d6b26e" opacity="0.5"/>
-           </svg>`
-        : `<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-70" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-             <circle cx="66" cy="54" r="36" fill="rgba(255,255,255,0.45)"/>
-             <circle cx="342" cy="190" r="48" fill="rgba(255,255,255,0.4)"/>
-             <circle cx="322" cy="52" r="18" fill="rgba(255,255,255,0.5)"/>
-             <path d="M98 168l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffffff"/>
-             <path d="M308 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffffff"/>
-             <path d="M138 42l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z" fill="#ffffff" opacity="0.85"/>
-           </svg>`;
+        ? `<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M200 18 L340 120 L200 222 L60 120 Z" fill="none" stroke="#d6b26e" stroke-width="1"/><circle cx="200" cy="120" r="88" fill="none" stroke="#d6b26e" stroke-width="0.8" stroke-dasharray="4 6"/><path d="M52 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e8e0f0" opacity="0.6"/><path d="M348 184l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d6b26e" opacity="0.7"/></svg>`
+        : `<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-70" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="66" cy="54" r="36" fill="rgba(255,255,255,0.45)"/><circle cx="342" cy="190" r="48" fill="rgba(255,255,255,0.4)"/><path d="M98 168l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#ffffff"/><path d="M308 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffffff"/></svg>`;
 
       return `
         <div class="w-full h-full banner-ornament flex items-center justify-center p-6 select-none" style="background: ${bg};">
           ${decor}
           <div class="relative z-10 flex flex-col items-center text-center gap-3.5">
             ${renderAppIcon(app, 'w-16 h-16 sm:w-20 sm:h-20')}
-            <div class="font-display text-sm sm:text-lg font-semibold px-4 py-1.5 backdrop-blur-md"
-                 style="background:${pillBg}; color:${pillColor}; border:1.5px solid ${pillBorder}; border-radius:var(--radius-pill); box-shadow:0 6px 16px -6px rgba(0,0,0,0.22);">
+            <div class="font-display text-sm sm:text-lg font-semibold px-4 py-1.5"
+                 style="background:${pillBg}; color:${pillColor}; border:1.5px solid ${pillBorder}; border-radius:var(--radius-pill); box-shadow:0 4px 12px -4px rgba(0,0,0,0.18);">
               ${escapeHtml(label)}
             </div>
           </div>
@@ -1098,10 +1146,61 @@
     }
 
     // =========================================================================
-    // FILTER & SORT
+    // TOP QUICK SEARCH (Completely independent from Browse Collection!)
+    // =========================================================================
+    function renderQuickSearch(query, dropdownId, clearBtnId) {
+      const dd = document.getElementById(dropdownId);
+      const clr = document.getElementById(clearBtnId);
+      const trimmed = query.trim();
+      clr.classList.toggle('hidden', !trimmed);
+
+      if (!trimmed) {
+        dd.classList.add('hidden');
+        dd.innerHTML = '';
+        return;
+      }
+
+      const matches = matchApps(trimmed);
+      dd.classList.remove('hidden');
+
+      if (!matches.length) {
+        dd.innerHTML = `<div class="p-4 text-center text-xs text-muted">No apps match "<strong>${escapeHtml(trimmed)}</strong>"</div>`;
+        return;
+      }
+
+      dd.innerHTML = `
+        <div class="px-2.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-muted border-b border-soft mb-1">
+          ${matches.length} quick result${matches.length === 1 ? '' : 's'} — tap to open
+        </div>
+        ${matches.map((app) => `
+          <button type="button" data-quick-open="${app.id}"
+            class="w-full text-left flex items-center gap-3 p-2 hover:opacity-90 transition-opacity border border-transparent hover:border-soft"
+            style="border-radius: var(--radius-sm); background: transparent;">
+            ${renderAppIcon(app, 'w-10 h-10')}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="font-display text-sm font-semibold truncate">${escapeHtml(app.name)}</span>
+                ${app.isFoss ? `<span class="text-[9.5px] px-1.5 py-0.5 font-bold" style="background:var(--badge-foss-bg); color:var(--badge-foss-text); border-radius:999px;">FOSS</span>` : ''}
+              </div>
+              <div class="text-[11.5px] text-muted truncate">${escapeHtml(app.tagline)}</div>
+            </div>
+            <span class="text-xs font-semibold shrink-0" style="color: var(--accent);">→</span>
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function hideAllQuickSearch() {
+      ['topSearchResults', 'topSearchResultsMobile'].forEach((id) => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    // =========================================================================
+    // BROWSE COLLECTION FILTER & SORT (Only controlled by bottom filter bar)
     // =========================================================================
     function getFilteredApps() {
-      const q = state.search.trim().toLowerCase();
+      const q = state.collectionSearch.trim().toLowerCase();
       let list = APPS_DATA.filter((app) => {
         if (state.category !== 'All' && app.category !== state.category) return false;
         if (state.fossOnly && !app.isFoss) return false;
@@ -1132,7 +1231,8 @@
     // RENDERERS
     // =========================================================================
     function renderFeatured() {
-      const featured = APPS_DATA.filter((a) => a.featured);
+      const featuredAll = APPS_DATA.filter((a) => a.featured);
+      const featured = featuredAll.slice(0, Math.max(1, SITE_CONFIG.featuredLimit || featuredAll.length));
       if (!featured.length) return;
       state.featuredIndex = (state.featuredIndex + featured.length) % featured.length;
       const app = featured[state.featuredIndex];
@@ -1183,8 +1283,8 @@
 
       document.getElementById('featuredDots').innerHTML = featured.map((_, idx) => `
         <button data-slide-idx="${idx}" aria-label="Show featured app ${idx + 1}"
-          class="h-2.5 transition-all border border-theme ${idx === state.featuredIndex ? 'w-8' : 'w-2.5'}"
-          style="border-radius: 999px; background: ${idx === state.featuredIndex ? 'var(--accent-grad)' : 'var(--surface-strong)'};"></button>
+          class="h-2.5 border border-theme ${idx === state.featuredIndex ? 'w-8' : 'w-2.5'}"
+          style="border-radius: 999px; transition: width 0.2s ease; background: ${idx === state.featuredIndex ? 'var(--accent-grad)' : 'var(--surface-strong)'};"></button>
       `).join('');
     }
 
@@ -1203,7 +1303,7 @@
       const clearBtn = document.getElementById('clearFiltersBtn');
 
       count.textContent = String(apps.length);
-      const hasFilter = state.category !== 'All' || state.fossOnly || state.search.trim().length > 0;
+      const hasFilter = state.category !== 'All' || state.fossOnly || state.collectionSearch.trim().length > 0;
       clearBtn.classList.toggle('hidden', !hasFilter);
 
       if (!apps.length) {
@@ -1221,16 +1321,15 @@
               ${renderAppBanner(app)}
               <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
                 ${app.isSample
-                  ? `<span class="theme-badge backdrop-blur-sm" style="background: var(--badge-sample-bg); color: var(--badge-sample-text);">Sample</span>`
-                  : `<span class="theme-badge backdrop-blur-sm" style="background: var(--badge-yours-bg); color: var(--badge-yours-text);">Draft</span>`}
-                ${app.isFoss ? `<span class="theme-badge backdrop-blur-sm" style="background: var(--badge-foss-bg); color: var(--badge-foss-text);">FOSS</span>` : ''}
+                  ? `<span class="theme-badge" style="background: var(--badge-sample-bg); color: var(--badge-sample-text);">Sample</span>`
+                  : `<span class="theme-badge" style="background: var(--badge-yours-bg); color: var(--badge-yours-text);">Draft</span>`}
+                ${app.isFoss ? `<span class="theme-badge" style="background: var(--badge-foss-bg); color: var(--badge-foss-text);">FOSS</span>` : ''}
               </div>
-              <div class="absolute bottom-2.5 right-3 z-10 text-[10.5px] font-mono px-2.5 py-1 backdrop-blur-md"
-                   style="border-radius:var(--radius-pill); background:rgba(20,14,28,0.68); color:#f7f2fb; border:1px solid rgba(255,255,255,0.22);">
+              <div class="absolute bottom-2.5 right-3 z-10 text-[10.5px] font-mono px-2.5 py-1"
+                   style="border-radius:var(--radius-pill); background:rgba(20,14,28,0.82); color:#f7f2fb; border:1px solid rgba(255,255,255,0.22);">
                 ${escapeHtml(app.version.replace('-draft', ''))}
               </div>
             </div>
-
             <div class="p-5 flex-1 flex flex-col justify-between gap-3 relative z-10">
               <div>
                 <div class="flex items-start justify-between gap-2 mb-1.5">
@@ -1239,7 +1338,6 @@
                 </div>
                 <p class="text-xs text-muted leading-relaxed">${escapeHtml(app.tagline)}</p>
               </div>
-
               <div>
                 <div class="flex flex-wrap gap-1.5 mb-3">
                   ${app.tags.slice(0, 3).map((t) => `<span class="text-[10.5px] font-medium px-2 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(t)}</span>`).join('')}
@@ -1258,6 +1356,13 @@
       }).join('');
     }
 
+    function showOnlyView(name) {
+      state.view = name;
+      document.getElementById('storeView').classList.toggle('hidden', name !== 'store');
+      document.getElementById('detailView').classList.toggle('hidden', name !== 'detail');
+      document.getElementById('aboutView').classList.toggle('hidden', name !== 'about');
+    }
+
     function renderDetail(appId) {
       const app = APPS_DATA.find((a) => a.id === appId);
       if (!app) { goHome(); return; }
@@ -1269,12 +1374,10 @@
       const appUrl = getCanonicalAppUrl(app);
       const repoUrl = getRepoUrl(app);
 
-      document.getElementById('storeView').classList.add('hidden');
+      showOnlyView('detail');
       const dv = document.getElementById('detailView');
-      dv.classList.remove('hidden');
 
       dv.innerHTML = `
-        <!-- Breadcrumb -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div class="flex items-center gap-2 text-xs text-muted font-medium">
             <button id="backToStoreBtn" class="theme-btn theme-btn-secondary px-3.5 py-1.5 text-xs">← Store</button>
@@ -1290,7 +1393,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- LEFT: Showcase + Details -->
           <div class="lg:col-span-8 space-y-6">
             <div class="theme-box overflow-hidden">
               <div class="h-64 sm:h-80 border-b border-soft">
@@ -1336,7 +1438,6 @@
             </div>
           </div>
 
-          <!-- RIGHT: Sticky Install Panel -->
           <div class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
             <div class="theme-box p-6">
               <div class="flex items-center gap-3.5 mb-4">
@@ -1349,34 +1450,24 @@
                   </div>
                 </div>
               </div>
-
               <p class="text-xs text-muted leading-relaxed mb-4">${escapeHtml(app.tagline)}</p>
-
               ${!app.isLive ? `
                 <div class="p-3 mb-4 border text-xs leading-snug" style="border-radius:var(--radius-sm); border-color: var(--notice-border); background: var(--notice-bg);">
                   <strong>Not live yet:</strong> When published, Install launches <code class="font-mono text-[11px]">/${escapeHtml(app.id)}/</code> directly as a PWA.
                 </div>
               ` : ''}
-
               <div class="space-y-2.5 mb-4">
-                <button id="installPwaBtn" class="theme-btn theme-btn-primary w-full py-3 text-sm">
-                  ↓ Install PWA
-                </button>
+                <button id="installPwaBtn" class="theme-btn theme-btn-primary w-full py-3 text-sm">↓ Install PWA</button>
                 <div class="grid grid-cols-2 gap-2.5">
                   <button id="likeAppBtn" class="theme-btn theme-btn-secondary py-2 text-xs" style="${liked ? 'border-color: var(--heart-color); color: var(--heart-color);' : ''}">
                     ${liked ? '♥ Liked' : '♡ Like'} (${formatNum(getDisplayLikes(app))})
                   </button>
-                  <button class="theme-btn theme-btn-secondary py-2 text-xs" data-qr-app="${app.id}">
-                    QR Code
-                  </button>
+                  <button class="theme-btn theme-btn-secondary py-2 text-xs" data-qr-app="${app.id}">QR Code</button>
                 </div>
                 ${app.isFoss ? `
-                  <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary w-full py-2 text-xs no-underline">
-                    View Source on GitHub ↗
-                  </a>
+                  <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary w-full py-2 text-xs no-underline">View Source on GitHub ↗</a>
                 ` : ''}
               </div>
-
               <div class="divide-y divide-current/10 text-xs font-mono border-t border-soft pt-2">
                 <div class="py-2 flex justify-between gap-2"><span class="text-muted">Version</span><span>${escapeHtml(app.version)}</span></div>
                 <div class="py-2 flex justify-between gap-2"><span class="text-muted">License</span><span>${escapeHtml(app.license)}</span></div>
@@ -1384,7 +1475,6 @@
                 <div class="py-2 flex justify-between gap-2"><span class="text-muted">Est. Size</span><span>${escapeHtml(app.size)}</span></div>
                 <div class="py-2 flex justify-between gap-2"><span class="text-muted">Updated</span><span>${escapeHtml(app.updatedAt)}</span></div>
               </div>
-
               <div class="mt-3 pt-3 border-t border-soft">
                 <div class="text-[11px] font-display font-semibold uppercase text-muted mb-2">Runs On</div>
                 <div class="flex flex-wrap gap-1.5">
@@ -1392,18 +1482,11 @@
                 </div>
               </div>
             </div>
-
             <div class="theme-box-sm p-4 surface-subtle">
               <div class="font-display text-xs font-semibold mb-2">Permanent URLs (QR-Safe)</div>
               <div class="space-y-2 text-[11px] font-mono">
-                <div>
-                  <div class="text-muted text-[10px]">Store Product Page:</div>
-                  <div class="break-all select-all">${escapeHtml(storeUrl)}</div>
-                </div>
-                <div>
-                  <div class="text-muted text-[10px]">App Repo (PWA Host):</div>
-                  <div class="break-all select-all">${escapeHtml(appUrl)}</div>
-                </div>
+                <div><div class="text-muted text-[10px]">Store Product Page:</div><div class="break-all select-all">${escapeHtml(storeUrl)}</div></div>
+                <div><div class="text-muted text-[10px]">App Repo (PWA Host):</div><div class="break-all select-all">${escapeHtml(appUrl)}</div></div>
               </div>
             </div>
           </div>
@@ -1420,7 +1503,6 @@
         renderFeatured();
         renderGrid();
       });
-
       document.getElementById('installPwaBtn').addEventListener('click', async () => {
         if (state.deferredPrompt && app.isLive) {
           state.deferredPrompt.prompt();
@@ -1430,36 +1512,193 @@
           openInstallModal(app.name);
         }
       });
-
       dv.querySelectorAll('[data-shot-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.screenshotIndex = Number(btn.getAttribute('data-shot-idx'));
           renderDetail(app.id);
         });
       });
-
       dv.querySelectorAll('[data-qr-app]').forEach((btn) => {
         btn.addEventListener('click', () => openQrModal(app));
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
+    // =========================================================================
+    // ABOUT ME, POLICIES, CONTACT & TIP VIEW
+    // =========================================================================
+    function renderAbout() {
+      showOnlyView('about');
+      const av = document.getElementById('aboutView');
+      const tab = state.aboutTab;
+
+      const tabContents = {
+        bio: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <h2 class="font-display text-xl font-semibold">${escapeHtml(SITE_CONFIG.about.headline)}</h2>
+            <p>${escapeHtml(SITE_CONFIG.about.bio)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);">
+                <div class="font-display text-xs font-semibold mb-1">Offline-First</div>
+                <p class="text-xs text-muted">Apps install cleanly as PWAs and stay fast even with patchy internet.</p>
+              </div>
+              <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);">
+                <div class="font-display text-xs font-semibold mb-1">Privacy Respecting</div>
+                <p class="text-xs text-muted">No accounts, no trackers, and no intrusive ads anywhere on the storefront.</p>
+              </div>
+              <div class="p-3.5 surface-subtle border border-soft" style="border-radius:var(--radius-sm);">
+                <div class="font-display text-xs font-semibold mb-1">Open Source</div>
+                <p class="text-xs text-muted">Most projects are published openly on GitHub under permissive licenses.</p>
+              </div>
+            </div>
+          </div>
+        `,
+        privacy: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <h2 class="font-display text-lg font-semibold">Privacy Policy</h2>
+            <p class="text-xs text-muted">Last updated: 2026-12-24 · Template — customize as needed.</p>
+            <p><strong>No accounts or personal tracking:</strong> ${escapeHtml(SITE_CONFIG.brandName)} does not require signups, collect personal profiles, or run third-party ad/analytics trackers.</p>
+            <p><strong>Local browser storage only:</strong> Your light/dark theme choice, dismissed notice banner, and local "Like" button states are stored strictly on your own device via <code class="font-mono text-xs">localStorage</code> and are never sent to any server.</p>
+            <p><strong>Static hosting:</strong> This site is hosted on GitHub Pages, which may collect basic standard server request logs under GitHub's own privacy policy.</p>
+            <p><strong>Individual apps:</strong> Each installed PWA lists its own source code and any extra storage behavior on its product page.</p>
+          </div>
+        `,
+        terms: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <h2 class="font-display text-lg font-semibold">User Agreement</h2>
+            <p class="text-xs text-muted">Last updated: 2026-12-24 · Template — customize as needed.</p>
+            <p>By visiting ${escapeHtml(SITE_CONFIG.brandName)} or installing any web app listed here, you agree to use the apps responsibly and in accordance with each app's stated license.</p>
+            <p>All apps are provided <strong>"as is"</strong> without warranty of any kind. Always verify important calculations or keep backups of any local data stored inside browser apps.</p>
+            <p>Free and Open Source apps remain governed by their respective repository licenses on GitHub.</p>
+          </div>
+        `,
+        mit: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <h2 class="font-display text-lg font-semibold">MIT License</h2>
+            <pre class="p-4 text-[11.5px] font-mono overflow-x-auto border border-soft leading-relaxed" style="background: var(--bg-base); border-radius: var(--radius-sm);">MIT License
+
+Copyright (c) 2026 ${escapeHtml(SITE_CONFIG.brandName)}
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</pre>
+          </div>
+        `
+      };
+
+      const mailHref = `mailto:${encodeURIComponent(SITE_CONFIG.contact.email)}?subject=${encodeURIComponent('Hello from BP Atelier')}`;
+      const smsHref = `sms:${encodeURIComponent(SITE_CONFIG.contact.phone)}`;
+      const waHref = `https://wa.me/${encodeURIComponent(SITE_CONFIG.contact.whatsappNumber)}`;
+
+      av.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <button id="aboutBackBtn" class="theme-btn theme-btn-secondary px-3.5 py-1.5 text-xs">← Back to Store</button>
+          <button id="aboutTipTopBtn" class="theme-btn theme-btn-primary px-4 py-2 text-xs">♥ Leave a Tip</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Main Info & Legal Tabs -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="theme-box p-5 sm:p-6">
+              <div class="flex flex-wrap gap-2 pb-4 mb-5 border-b border-soft" id="aboutTabs">
+                <button data-about-tab="bio" class="theme-chip ${tab === 'bio' ? 'active' : ''}">About Me</button>
+                <button data-about-tab="privacy" class="theme-chip ${tab === 'privacy' ? 'active' : ''}">Privacy Policy</button>
+                <button data-about-tab="terms" class="theme-chip ${tab === 'terms' ? 'active' : ''}">User Agreement</button>
+                <button data-about-tab="mit" class="theme-chip ${tab === 'mit' ? 'active' : ''}">MIT License</button>
+              </div>
+              ${tabContents[tab]}
+            </div>
+          </div>
+
+          <!-- Contact & Tip Sidebar -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="theme-box p-6">
+              <h2 class="font-display text-base font-semibold mb-1.5">Contact Me</h2>
+              <p class="text-xs text-muted mb-4">Have feedback, found a bug, or want to suggest a new web app? Reach out anytime.</p>
+
+              <div class="space-y-3 text-xs">
+                <div class="p-3 surface-subtle border border-soft" style="border-radius: var(--radius-sm);">
+                  <div class="text-muted text-[10.5px] font-semibold uppercase mb-1">Email</div>
+                  <div class="font-mono break-all mb-2">${escapeHtml(SITE_CONFIG.contact.email)}</div>
+                  <div class="flex gap-2">
+                    <a href="${mailHref}" class="theme-btn theme-btn-primary px-3 py-1.5 text-[11px] flex-1 no-underline">Write Email</a>
+                    <button id="copyEmailBtn" class="theme-btn theme-btn-secondary px-3 py-1.5 text-[11px]">Copy</button>
+                  </div>
+                </div>
+
+                <div class="p-3 surface-subtle border border-soft" style="border-radius: var(--radius-sm);">
+                  <div class="text-muted text-[10.5px] font-semibold uppercase mb-1">Phone / Message</div>
+                  <div class="font-mono break-all mb-2">${escapeHtml(SITE_CONFIG.contact.phone)}</div>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="${smsHref}" class="theme-btn theme-btn-secondary px-3 py-1.5 text-[11px] flex-1 no-underline">SMS</a>
+                    <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary px-3 py-1.5 text-[11px] flex-1 no-underline">WhatsApp ↗</a>
+                    <button id="copyPhoneBtn" class="theme-btn theme-btn-secondary px-2.5 py-1.5 text-[11px]">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="theme-box p-6 text-center">
+              <div class="font-display text-base font-semibold mb-1.5">Support My Work</div>
+              <p class="text-xs text-muted mb-4 leading-relaxed">Enjoying these free web apps? Send a quick tip via UPI, Buy Me a Coffee, or Ko-fi.</p>
+              <button id="aboutTipCardBtn" class="theme-btn theme-btn-primary w-full py-2.5 text-sm">♥ Tip / Buy Me a Coffee</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('aboutBackBtn').addEventListener('click', goHome);
+      document.getElementById('aboutTipTopBtn').addEventListener('click', openTipModal);
+      document.getElementById('aboutTipCardBtn').addEventListener('click', openTipModal);
+      document.getElementById('copyEmailBtn').addEventListener('click', () => copyText(SITE_CONFIG.contact.email, 'Email address copied!'));
+      document.getElementById('copyPhoneBtn').addEventListener('click', () => copyText(SITE_CONFIG.contact.phone, 'Phone number copied!'));
+      av.querySelectorAll('[data-about-tab]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.aboutTab = b.getAttribute('data-about-tab');
+          renderAbout();
+        });
+      });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openApp(appId) {
+      hideAllQuickSearch();
       state.screenshotIndex = 0;
       const url = new URL(window.location.href);
+      url.searchParams.delete('page');
       url.searchParams.set('app', appId);
       try { window.history.pushState({ appId }, '', url.toString()); } catch (_) {}
       renderDetail(appId);
     }
 
+    function openAbout(tab = 'bio') {
+      hideAllQuickSearch();
+      state.aboutTab = tab;
+      const url = new URL(window.location.href);
+      url.searchParams.delete('app');
+      url.searchParams.set('page', 'about');
+      try { window.history.pushState({ page: 'about' }, '', url.toString()); } catch (_) {}
+      renderAbout();
+    }
+
     function goHome() {
+      hideAllQuickSearch();
       state.currentAppId = null;
       const url = new URL(window.location.href);
       url.searchParams.delete('app');
+      url.searchParams.delete('page');
       try { window.history.pushState({}, '', url.toString()); } catch (_) {}
-      document.getElementById('detailView').classList.add('hidden');
-      document.getElementById('storeView').classList.remove('hidden');
+      showOnlyView('store');
       renderFeatured();
       renderGrid();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1478,6 +1717,28 @@
       const m = document.getElementById(id);
       m.classList.add('hidden');
       m.classList.remove('flex');
+    }
+
+    function openTipModal() {
+      const upiId = SITE_CONFIG.tips.upiId;
+      document.getElementById('tipUpiIdLabel').textContent = upiId;
+      document.getElementById('bmacLink').href = SITE_CONFIG.tips.buyMeACoffeeUrl;
+      document.getElementById('kofiLink').href = SITE_CONFIG.tips.kofiUrl;
+      document.getElementById('copyUpiBtn').onclick = () => copyText(upiId, 'UPI ID copied!');
+
+      const box = document.getElementById('tip-qr-container');
+      box.innerHTML = '';
+      const upiPayload = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(SITE_CONFIG.tips.upiPayeeName)}&cu=INR`;
+      try {
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(box, { text: upiPayload, width: 152, height: 152, colorDark: '#231630', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+        } else {
+          box.innerHTML = `<div class="p-3 text-xs font-mono text-muted">Copy UPI ID below to tip.</div>`;
+        }
+      } catch (_) {
+        box.innerHTML = `<div class="p-3 text-xs font-mono text-muted">Copy UPI ID below to tip.</div>`;
+      }
+      openModal('tipModal');
     }
 
     function renderOsInstructions() {
@@ -1518,14 +1779,7 @@
       box.innerHTML = '';
       try {
         if (typeof QRCode !== 'undefined') {
-          new QRCode(box, {
-            text: targetUrl,
-            width: 180,
-            height: 180,
-            colorDark: '#231630',
-            colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.M
-          });
+          new QRCode(box, { text: targetUrl, width: 180, height: 180, colorDark: '#231630', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
         } else {
           box.innerHTML = `<div class="p-4 text-xs font-mono">QR preview unavailable offline.<br/>Copy URL below!</div>`;
         }
@@ -1546,6 +1800,9 @@
         applyTheme();
       });
 
+      document.getElementById('aboutNavBtn').addEventListener('click', () => openAbout('bio'));
+      document.getElementById('footerAboutBtn').addEventListener('click', () => openAbout('bio'));
+      document.getElementById('footerTipBtn').addEventListener('click', openTipModal);
       document.getElementById('guideBtn').addEventListener('click', () => openInstallModal('Any Web App'));
       document.getElementById('footerGuideBtn').addEventListener('click', () => openInstallModal('Any Web App'));
       document.getElementById('ownerGuideBtn').addEventListener('click', () => openModal('ownerModal'));
@@ -1560,15 +1817,28 @@
         copyText(document.getElementById('appTemplateCode').textContent, 'App JSON template copied!');
       });
 
-      const handleSearch = (val) => {
-        state.search = val;
-        document.getElementById('searchInput').value = val;
-        document.getElementById('searchInputMobile').value = val;
-        if (state.currentAppId) goHome();
-        else renderGrid();
+      // Top Quick Search (Desktop & Mobile) — does NOT touch Browse Collection
+      const bindQuick = (inputId, dropdownId, clearId) => {
+        const inp = document.getElementById(inputId);
+        const clr = document.getElementById(clearId);
+        inp.addEventListener('input', (e) => renderQuickSearch(e.target.value, dropdownId, clearId));
+        inp.addEventListener('focus', (e) => {
+          if (e.target.value.trim()) renderQuickSearch(e.target.value, dropdownId, clearId);
+        });
+        clr.addEventListener('click', () => {
+          inp.value = '';
+          renderQuickSearch('', dropdownId, clearId);
+          inp.focus();
+        });
       };
-      document.getElementById('searchInput').addEventListener('input', (e) => handleSearch(e.target.value));
-      document.getElementById('searchInputMobile').addEventListener('input', (e) => handleSearch(e.target.value));
+      bindQuick('topSearchInput', 'topSearchResults', 'topSearchClear');
+      bindQuick('topSearchInputMobile', 'topSearchResultsMobile', 'topSearchClearMobile');
+
+      // Browse Collection Filter Search — ONLY updates Browse Collection grid
+      document.getElementById('collectionSearchInput').addEventListener('input', (e) => {
+        state.collectionSearch = e.target.value;
+        renderGrid();
+      });
 
       document.getElementById('fossOnlyBtn').addEventListener('click', (e) => {
         state.fossOnly = !state.fossOnly;
@@ -1591,10 +1861,9 @@
       const resetAll = () => {
         state.category = 'All';
         state.fossOnly = false;
-        state.search = '';
+        state.collectionSearch = '';
         state.sort = 'popular';
-        document.getElementById('searchInput').value = '';
-        document.getElementById('searchInputMobile').value = '';
+        document.getElementById('collectionSearchInput').value = '';
         document.getElementById('sortSelect').value = 'popular';
         document.getElementById('fossOnlyBtn').classList.remove('active');
         renderCategories();
@@ -1613,6 +1882,19 @@
       });
 
       document.addEventListener('click', (e) => {
+        // Close quick search dropdown when clicking outside
+        if (!e.target.closest('#topSearchWrapDesktop') && !e.target.closest('#topSearchWrapMobile')) {
+          hideAllQuickSearch();
+        }
+        const quickBtn = e.target.closest('[data-quick-open]');
+        if (quickBtn) {
+          document.getElementById('topSearchInput').value = '';
+          document.getElementById('topSearchInputMobile').value = '';
+          document.getElementById('topSearchClear').classList.add('hidden');
+          document.getElementById('topSearchClearMobile').classList.add('hidden');
+          openApp(quickBtn.getAttribute('data-quick-open'));
+          return;
+        }
         const catBtn = e.target.closest('[data-cat]');
         if (catBtn) {
           state.category = catBtn.getAttribute('data-cat');
@@ -1651,25 +1933,27 @@
         }
       });
 
-      ['installModal', 'qrModal', 'ownerModal'].forEach((id) => {
+      ['installModal', 'qrModal', 'ownerModal', 'tipModal'].forEach((id) => {
         document.getElementById(id).addEventListener('click', (e) => {
           if (e.target.id === id) closeModal(id);
         });
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          ['installModal', 'qrModal', 'ownerModal'].forEach(closeModal);
+          hideAllQuickSearch();
+          ['installModal', 'qrModal', 'ownerModal', 'tipModal'].forEach(closeModal);
         }
       });
 
       window.addEventListener('popstate', () => {
         const params = new URLSearchParams(window.location.search);
         const appId = params.get('app');
+        const page = params.get('page');
         if (appId && APPS_DATA.some((a) => a.id === appId)) renderDetail(appId);
+        else if (page === 'about') renderAbout();
         else {
           state.currentAppId = null;
-          document.getElementById('detailView').classList.add('hidden');
-          document.getElementById('storeView').classList.remove('hidden');
+          showOnlyView('store');
           renderFeatured();
           renderGrid();
         }
@@ -1684,9 +1968,19 @@
 
     const initParams = new URLSearchParams(window.location.search);
     const initApp = initParams.get('app');
-    if (initApp && APPS_DATA.some((a) => a.id === initApp)) {
-      renderDetail(initApp);
-    }
+    if (initApp && APPS_DATA.some((a) => a.id === initApp)) renderDetail(initApp);
+    else if (initParams.get('page') === 'about') renderAbout();
+
+    // Hide loading splash cleanly once layout & initial paint are ready
+    const hideLoader = () => {
+      requestAnimationFrame(() => {
+        document.getElementById('appLoader')?.classList.add('done');
+      });
+    };
+    if (document.readyState === 'complete') setTimeout(hideLoader, 160);
+    else window.addEventListener('load', () => setTimeout(hideLoader, 160));
+    // Safety fallback so loader never stays stuck
+    setTimeout(hideLoader, 1400);
   </script>
 </body>
 </html>
