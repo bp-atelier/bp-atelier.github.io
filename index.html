@@ -1080,9 +1080,9 @@
       return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    function getCanonicalAppUrl(app) { return `${SITE_CONFIG.baseUrl}/${app.id}/`; }
-    function getCanonicalStoreUrl(app) { return `${SITE_CONFIG.baseUrl}/?app=${encodeURIComponent(app.id)}`; }
-    function getRepoUrl(app) { return `https://github.com/${SITE_CONFIG.githubUsername}/${app.id}`; }
+    function getCanonicalAppUrl(app) { return app.appUrl || `${SITE_CONFIG.baseUrl}/${app.id}/`; }
+    function getCanonicalStoreUrl(app) { return app.qrUrl || `${SITE_CONFIG.baseUrl}/?app=${encodeURIComponent(app.id)}`; }
+    function getRepoUrl(app) { return app.repoUrl || `https://github.com/${SITE_CONFIG.githubUsername}/${app.id}`; }
     function getDisplayLikes(app) { return app.likes + (state.likedIds.has(app.id) ? 1 : 0); }
 
     function matchApps(query) {
@@ -1117,12 +1117,18 @@
 
     function renderAppIcon(app, sizeClass = 'w-14 h-14') {
       const isDark = state.theme === 'dark';
-      return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${isDark ? app.darkIconBg : app.lightIconBg};">${renderAppGlyph(app.iconType, isDark)}</div>`;
+      if (app.iconUrl && app.iconUrl.trim()) {
+        return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${isDark ? (app.darkIconBg || '#1e1629') : (app.lightIconBg || '#ffffff')};"><img src="${escapeHtml(app.iconUrl)}" alt="${escapeHtml(app.name)} icon" class="w-full h-full object-cover relative z-10" loading="lazy" /></div>`;
+      }
+      return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${isDark ? (app.darkIconBg || 'linear-gradient(135deg,#7d2444,#3d1d3c)') : (app.lightIconBg || 'linear-gradient(135deg,#f48cc0,#a98bff)')};">${renderAppGlyph(app.iconType, isDark)}</div>`;
     }
 
-    function renderAppBanner(app, labelOverride = null, bgOverride = null) {
+    function renderAppBanner(app, labelOverride = null, bgOverride = null, imageUrl = '') {
+      if (imageUrl && imageUrl.trim()) {
+        return `<div class="w-full h-full relative overflow-hidden bg-black/10"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(labelOverride || app.name)}" class="w-full h-full object-cover" loading="lazy" /></div>`;
+      }
       const isDark = state.theme === 'dark';
-      const bg = bgOverride || (isDark ? app.darkGrad : app.lightGrad);
+      const bg = bgOverride || (isDark ? (app.darkGrad || 'linear-gradient(135deg,#2d1222,#110d1b)') : (app.lightGrad || 'linear-gradient(135deg,#ffd6ea,#c6f0ff)'));
       const label = labelOverride || app.name;
       const pillBg = isDark ? 'rgba(18, 12, 26, 0.86)' : 'rgba(255, 255, 255, 0.9)';
       const pillColor = isDark ? '#f2dfb3' : '#4a3363';
@@ -1231,8 +1237,14 @@
     // RENDERERS
     // =========================================================================
     function renderFeatured() {
-      const featuredAll = APPS_DATA.filter((a) => a.featured);
-      const featured = featuredAll.slice(0, Math.max(1, SITE_CONFIG.featuredLimit || featuredAll.length));
+      let featuredAll = [];
+      if (Array.isArray(SITE_CONFIG.featuredIds) && SITE_CONFIG.featuredIds.length) {
+        featuredAll = SITE_CONFIG.featuredIds.map((id) => APPS_DATA.find((a) => a.id === id)).filter(Boolean);
+      } else {
+        featuredAll = APPS_DATA.filter((a) => a.featured);
+      }
+      const limit = Number(SITE_CONFIG.featuredLimit) || featuredAll.length || 1;
+      const featured = featuredAll.slice(0, Math.max(1, limit));
       if (!featured.length) return;
       state.featuredIndex = (state.featuredIndex + featured.length) % featured.length;
       const app = featured[state.featuredIndex];
@@ -1396,7 +1408,7 @@
           <div class="lg:col-span-8 space-y-6">
             <div class="theme-box overflow-hidden">
               <div class="h-64 sm:h-80 border-b border-soft">
-                ${renderAppBanner(app, shot.label, isDark ? shot.darkBg : shot.lightBg)}
+                ${renderAppBanner(app, shot.label, isDark ? shot.darkBg : shot.lightBg, shot.imageUrl || '')}
               </div>
               <div class="p-3.5 surface-subtle flex items-center gap-2 overflow-x-auto scrollbar-hide">
                 ${app.screenshots.map((s, idx) => `
@@ -1458,6 +1470,7 @@
               ` : ''}
               <div class="space-y-2.5 mb-4">
                 <button id="installPwaBtn" class="theme-btn theme-btn-primary w-full py-3 text-sm">↓ Install PWA</button>
+                ${app.isLive ? `<a href="${escapeHtml(appUrl)}" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary w-full py-2.5 text-xs no-underline">Launch Live App ↗</a>` : ''}
                 <div class="grid grid-cols-2 gap-2.5">
                   <button id="likeAppBtn" class="theme-btn theme-btn-secondary py-2 text-xs" style="${liked ? 'border-color: var(--heart-color); color: var(--heart-color);' : ''}">
                     ${liked ? '♥ Liked' : '♡ Like'} (${formatNum(getDisplayLikes(app))})
@@ -1960,27 +1973,73 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</pre>
       });
     }
 
-    // INIT
-    document.getElementById('siteBrandTitle').textContent = SITE_CONFIG.brandName;
-    renderCategories();
-    applyTheme();
-    bindEvents();
+    function applyCatalogObject(cat) {
+      if (!cat || typeof cat !== 'object') return;
+      if (cat.site && typeof cat.site === 'object') {
+        Object.assign(SITE_CONFIG, cat.site);
+        if (cat.site.about) SITE_CONFIG.about = { ...SITE_CONFIG.about, ...cat.site.about };
+        if (cat.site.contact) SITE_CONFIG.contact = { ...SITE_CONFIG.contact, ...cat.site.contact };
+        if (cat.site.tips) SITE_CONFIG.tips = { ...SITE_CONFIG.tips, ...cat.site.tips };
+        if (cat.site.legal) SITE_CONFIG.legal = { ...SITE_CONFIG.legal, ...cat.site.legal };
+        if (cat.site.previewBanner) SITE_CONFIG.previewBanner = cat.site.previewBanner;
+      }
+      if (Array.isArray(cat.apps)) {
+        APPS_DATA.length = 0;
+        cat.apps.forEach((a) => APPS_DATA.push(a));
+      }
+    }
 
-    const initParams = new URLSearchParams(window.location.search);
-    const initApp = initParams.get('app');
-    if (initApp && APPS_DATA.some((a) => a.id === initApp)) renderDetail(initApp);
-    else if (initParams.get('page') === 'about') renderAbout();
+    function applySiteBanner() {
+      const el = document.getElementById('previewBanner');
+      if (!el) return;
+      const b = SITE_CONFIG.previewBanner;
+      if (!b || b.enabled === false) {
+        el.classList.add('hidden');
+        return;
+      }
+      const hiddenKey = 'bp_atelier_hide_banner';
+      try { if (localStorage.getItem(hiddenKey) === '1') { el.classList.add('hidden'); return; } } catch (_) {}
+      el.classList.remove('hidden');
+      const badgeEl = el.querySelector('.theme-badge');
+      const spanEl = el.querySelector('span:not(.theme-badge)');
+      if (badgeEl && b.badge) badgeEl.textContent = b.badge;
+      if (spanEl && b.text) spanEl.textContent = b.text;
+    }
 
-    // Hide loading splash cleanly once layout & initial paint are ready
-    const hideLoader = () => {
-      requestAnimationFrame(() => {
-        document.getElementById('appLoader')?.classList.add('done');
-      });
-    };
-    if (document.readyState === 'complete') setTimeout(hideLoader, 160);
-    else window.addEventListener('load', () => setTimeout(hideLoader, 160));
-    // Safety fallback so loader never stays stuck
-    setTimeout(hideLoader, 1400);
+    async function bootStorefront() {
+      const hideLoader = () => {
+        requestAnimationFrame(() => document.getElementById('appLoader')?.classList.add('done'));
+      };
+      // Fetch live catalog.json (cache-busted by minute so publishes reflect fast)
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(`./catalog.json?v=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const liveCat = await res.json();
+            applyCatalogObject(liveCat);
+          }
+        } catch (_) {
+          // Gracefully fall back to embedded starter data
+        }
+      }
+
+      document.getElementById('siteBrandTitle').textContent = SITE_CONFIG.brandName;
+      document.title = `${SITE_CONFIG.brandName} — FOSS Web App & PWA Storefront`;
+      applySiteBanner();
+      renderCategories();
+      applyTheme();
+      bindEvents();
+
+      const initParams = new URLSearchParams(window.location.search);
+      const initApp = initParams.get('app');
+      if (initApp && APPS_DATA.some((a) => a.id === initApp)) renderDetail(initApp);
+      else if (initParams.get('page') === 'about') renderAbout();
+
+      setTimeout(hideLoader, 120);
+      setTimeout(hideLoader, 1200);
+    }
+
+    bootStorefront();
   </script>
 </body>
 </html>

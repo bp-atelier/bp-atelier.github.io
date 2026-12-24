@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-24",
+  "site": {
+    "brandName": "BP Atelier",
+    "githubUsername": "bp-atelier",
+    "baseUrl": "https://bp-atelier.github.io",
+    "featuredLimit": 3,
+    "featuredIds": [
+      "best-calculator",
+      "pixel-notes",
+      "pomodoro-quest"
+    ],
+    "previewBanner": {
+      "enabled": true,
+      "badge": "Preview",
+      "text": "Showing 1 draft app (best-calculator) plus 5 sample entries while your PWAs are in progress."
+    },
+    "about": {
+      "headline": "Independent Developer Building Free, Lightweight Web Apps",
+      "bio": "Replace this paragraph with your story: who you are, why you love building clean offline-first Progressive Web Apps, and what you are currently working on.",
+      "location": "Optional: Add your city or country"
+    },
+    "contact": {
+      "email": "your-email@example.com",
+      "phone": "+91-0000000000",
+      "whatsappNumber": "910000000000"
+    },
+    "tips": {
+      "upiId": "yourname@upi",
+      "upiPayeeName": "BP Atelier",
+      "buyMeACoffeeUrl": "https://buymeacoffee.com/yourhandle",
+      "kofiUrl": "https://ko-fi.com/yourhandle"
+    },
+    "legal": {
+      "privacyUpdated": "2026-12-24",
+      "termsUpdated": "2026-12-24",
+      "mitCopyright": "2026 BP Atelier"
+    }
+  },
+  "apps": [
+    {
+      "id": "best-calculator",
+      "name": "Best Calculator",
+      "tagline": "Your upcoming first web app: clean, offline-ready everyday math.",
+      "category": "Utilities",
+      "license": "FOSS (MIT)",
+      "isFoss": true,
+      "isSample": false,
+      "isLive": false,
+      "featured": true,
+      "version": "v0.1.0-draft",
+      "updatedAt": "2026-12-24",
+      "likes": 128,
+      "downloads": 640,
+      "trendScore": 95,
+      "popularScore": 94,
+      "appUrl": "https://bp-atelier.github.io/best-calculator/",
+      "repoUrl": "https://github.com/bp-atelier/best-calculator",
+      "qrUrl": "https://bp-atelier.github.io/?app=best-calculator",
+      "iconUrl": "",
+      "lightGrad": "linear-gradient(135deg, #ffd6ea 0%, #dcd0ff 52%, #c6f0ff 100%)",
+      "lightIconBg": "linear-gradient(135deg, #f48cc0 0%, #a98bff 100%)",
+      "darkGrad": "linear-gradient(135deg, #2d1222 0%, #1c132a 55%, #110d1b 100%)",
+      "darkIconBg": "linear-gradient(135deg, #7d2444 0%, #3d1d3c 100%)",
+      "iconType": "calc",
+      "tags": ["Offline PWA", "Zero Ads", "FOSS", "In Progress"],
+      "platforms": ["Android", "Linux", "Windows", "iOS"],
+      "size": "~45 KB",
+      "description": "This slot is reserved for the first web app you are currently building. Once you turn on GitHub Pages for its repository (bp-atelier/best-calculator), this product page will link directly to it and let visitors install it as a standalone app.",
+      "features": [
+        "Installs directly to phone home screen or Linux app launcher",
+        "Works completely offline after the first visit",
+        "Free and Open Source with no signups or tracking",
+        "Permanent link built for QR codes that will never break"
+      ],
+      "changelog": [
+        { "ver": "v0.1.0-draft", "date": "2026-12-24", "note": "Product page placeholder reserved before initial launch." }
+      ],
+      "screenshots": [
+        { "label": "Main Keypad View", "lightBg": "linear-gradient(135deg,#ffd6ea,#c6f0ff)", "darkBg": "linear-gradient(135deg,#2e1223,#120d1d)", "imageUrl": "" },
+        { "label": "History Tape Panel", "lightBg": "linear-gradient(135deg,#fff0c2,#ffd1e6)", "darkBg": "linear-gradient(135deg,#2c2013,#150f1d)", "imageUrl": "" },
+        { "label": "Light & Dark Modes", "lightBg": "linear-gradient(135deg,#d8f5ea,#dcd0ff)", "darkBg": "linear-gradient(135deg,#18242a,#1c1228)", "imageUrl": "" }
+      ]
+    },
+    {
+      "id": "pixel-notes",
+      "name": "Petal Notes",
+      "tagline": "Sample listing: fast local-first scratchpad with Markdown & tags.",
+      "category": "Productivity",
+      "license": "FOSS (MIT)",
+      "isFoss": true,
+      "isSample": true,
+      "isLive": false,
+      "featured": true,
+      "version": "v1.4.2",
+      "updatedAt": "2026-12-18",
+      "likes": 342,
+      "downloads": 2150,
+      "trendScore": 88,
+      "popularScore": 98,
+      "appUrl": "https://bp-atelier.github.io/pixel-notes/",
+      "repoUrl": "https://github.com/bp-atelier/pixel-notes",
+      "qrUrl": "https://bp-atelier.github.io/?app=pixel-notes",
+      "iconUrl": "",
+      "lightGrad": "linear-gradient(135deg, #fff0c2 0%, #ffd9e8 58%, #e4d4ff 100%)",
+      "lightIconBg": "linear-gradient(135deg, #f6b26b 0%, #f08cb8 100%)",
+      "darkGrad": "linear-gradient(135deg, #2b1d17 0%, #241428 55%, #120d19 100%)",
+      "darkIconBg": "linear-gradient(135deg, #8b6036 0%, #5b2640 100%)",
+      "iconType": "notes",
+      "tags": ["Markdown", "Local-First", "Sample"],
+      "platforms": ["Android", "Linux", "iOS"],
+      "size": "~62 KB",
+      "description": "A sample catalog entry demonstrating how a productivity PWA appears in your storefront. Keeps notes locally inside the browser with instant search and keyboard shortcuts.",
+      "features": [
+        "Instant full-text search across notes",
+        "Export any note as .md or .txt",
+        "Zero cloud dependency or login walls",
+        "Lightweight footprint for older phones"
+      ],
+      "changelog": [
+        { "ver": "v1.4.2", "date": "2026-12-18", "note": "Added quick tag pinning and soft paper theme tweak." },
+        { "ver": "v1.4.0", "date": "2026-11-30", "note": "Added Markdown live preview toggle." }
+      ],
+      "screenshots": [
+        { "label": "Split Markdown Editor", "lightBg": "linear-gradient(135deg,#fff0c2,#ffd6ea)", "darkBg": "linear-gradient(135deg,#2b1c15,#160f1e)", "imageUrl": "" },
+        { "label": "Tag Filter Drawer", "lightBg": "linear-gradient(135deg,#e4d4ff,#ffe1ef)", "darkBg": "linear-gradient(135deg,#241432,#120c19)", "imageUrl": "" }
+      ]
+    },
+    {
+      "id": "pomodoro-quest",
+      "name": "Moonlight Timer",
+      "tagline": "Sample listing: dreamy focus timer with gentle chime alerts.",
+      "category": "Productivity",
+      "license": "FOSS (GPL-3.0)",
+      "isFoss": true,
+      "isSample": true,
+      "isLive": false,
+      "featured": true,
+      "version": "v2.0.1",
+      "updatedAt": "2026-12-20",
+      "likes": 289,
+      "downloads": 1890,
+      "trendScore": 99,
+      "popularScore": 91,
+      "appUrl": "https://bp-atelier.github.io/pomodoro-quest/",
+      "repoUrl": "https://github.com/bp-atelier/pomodoro-quest",
+      "qrUrl": "https://bp-atelier.github.io/?app=pomodoro-quest",
+      "iconUrl": "",
+      "lightGrad": "linear-gradient(135deg, #dcd0ff 0%, #ffcfe8 55%, #ffefc7 100%)",
+      "lightIconBg": "linear-gradient(135deg, #a78bfa 0%, #f472b6 100%)",
+      "darkGrad": "linear-gradient(135deg, #211538 0%, #2f142a 55%, #110c18 100%)",
+      "darkIconBg": "linear-gradient(135deg, #52307a 0%, #83294d 100%)",
+      "iconType": "timer",
+      "tags": ["Focus Timer", "Sound FX", "Sample"],
+      "platforms": ["Android", "Linux", "Windows", "iOS"],
+      "size": "~58 KB",
+      "description": "A sample catalog entry showing a cozy focus timer with 25/5 cycles, short break reminders, and session streaks saved locally.",
+      "features": [
+        "Custom work/break intervals in one click",
+        "Optional soft chime notifications",
+        "Fullscreen desk clock mode for laptops",
+        "Works completely offline"
+      ],
+      "changelog": [
+        { "ver": "v2.0.1", "date": "2026-12-20", "note": "Improved battery efficiency on mobile screens." }
+      ],
+      "screenshots": [
+        { "label": "Focus Timer Ring", "lightBg": "linear-gradient(135deg,#dcd0ff,#ffcfe8)", "darkBg": "linear-gradient(135deg,#211538,#2b1326)", "imageUrl": "" },
+        { "label": "Daily Streak Grid", "lightBg": "linear-gradient(135deg,#c6f0ff,#dcd0ff)", "darkBg": "linear-gradient(135deg,#122030,#1a122a)", "imageUrl": "" }
+      ]
+    },
+    {
+      "id": "unit-forge",
+      "name": "Prism Converter",
+      "tagline": "Sample listing: pocket converter for length, data, temperature & more.",
+      "category": "Utilities",
+      "license": "FOSS (MIT)",
+      "isFoss": true,
+      "isSample": true,
+      "isLive": false,
+      "featured": false,
+      "version": "v1.1.0",
+      "updatedAt": "2026-11-12",
+      "likes": 164,
+      "downloads": 1320,
+      "trendScore": 72,
+      "popularScore": 82,
+      "appUrl": "https://bp-atelier.github.io/unit-forge/",
+      "repoUrl": "https://github.com/bp-atelier/unit-forge",
+      "qrUrl": "https://bp-atelier.github.io/?app=unit-forge",
+      "iconUrl": "",
+      "lightGrad": "linear-gradient(135deg, #c6f0ff 0%, #d8f5ea 52%, #e4d4ff 100%)",
+      "lightIconBg": "linear-gradient(135deg, #60b8f0 0%, #6ee7b7 100%)",
+      "darkGrad": "linear-gradient(135deg, #132231 0%, #16242a 55%, #110d1b 100%)",
+      "darkIconBg": "linear-gradient(135deg, #2b506e 0%, #2a5955 100%)",
+      "iconType": "unit",
+      "tags": ["Converter", "Offline PWA", "Sample"],
+      "platforms": ["Android", "Linux", "iOS"],
+      "size": "~38 KB",
+      "description": "A sample utility app designed for instant side-by-side unit conversions without ads, popups, or bloated downloads.",
+      "features": [
+        "12 everyday conversion categories",
+        "Instant typing with zero submit button",
+        "Pin favorite unit pairs at top",
+        "Copy formatted result with one tap"
+      ],
+      "changelog": [
+        { "ver": "v1.1.0", "date": "2026-11-12", "note": "Added binary/decimal storage unit mode." }
+      ],
+      "screenshots": [
+        { "label": "Dual Converter Panel", "lightBg": "linear-gradient(135deg,#c6f0ff,#e4d4ff)", "darkBg": "linear-gradient(135deg,#132231,#181228)", "imageUrl": "" },
+        { "label": "Pinned Favorites", "lightBg": "linear-gradient(135deg,#d8f5ea,#c6f0ff)", "darkBg": "linear-gradient(135deg,#162624,#121a2a)", "imageUrl": "" }
+      ]
+    },
+    {
+      "id": "synth-pad-8bit",
+      "name": "Velvet Chimes",
+      "tagline": "Sample listing: tiny ambient music box & pad maker in your browser.",
+      "category": "Media",
+      "license": "Freeware",
+      "isFoss": false,
+      "isSample": true,
+      "isLive": false,
+      "featured": false,
+      "version": "v0.9.5",
+      "updatedAt": "2026-12-05",
+      "likes": 215,
+      "downloads": 980,
+      "trendScore": 84,
+      "popularScore": 79,
+      "appUrl": "https://bp-atelier.github.io/synth-pad-8bit/",
+      "repoUrl": "",
+      "qrUrl": "https://bp-atelier.github.io/?app=synth-pad-8bit",
+      "iconUrl": "",
+      "lightGrad": "linear-gradient(135deg, #e7d9ff 0%, #c8f0f9 55%, #ffe0f0 100%)",
+      "lightIconBg": "linear-gradient(135deg, #b794f6 0%, #81e6d9 100%)",
+      "darkGrad": "linear-gradient(135deg, #251538 0%, #1a1930 55%, #0f0b17 100%)",
+      "darkIconBg": "linear-gradient(135deg, #5d3282 0%, #314468 100%)",
+      "iconType": "synth",
+      "tags": ["Audio", "Ambient", "Sample"],
+      "platforms": ["Android", "Linux", "Windows"],
+      "size": "~94 KB",
+      "description": "A sample non-FOSS (freeware) listing so you can see how the FOSS Only filter works inside the store catalog.",
+      "features": [
+        "Soft harmonic bell and pad sequencer",
+        "Tap tempo and mute channels",
+        "Touch-friendly pads for phones"
+      ],
+      "changelog": [
+        { "ver": "v0.9.5", "date": "2026-12-05", "note": "Added low-latency mobile audio unlock." }
+      ],
+      "screenshots": [
+        { "label": "Chime Grid View", "lightBg": "linear-gradient(135deg,#e7d9ff,#ffe0f0)", "darkBg": "linear-gradient(135deg,#26163a,#241126)", "imageUrl": "" },
+        { "label": "Mixer Controls", "lightBg": "linear-gradient(135deg,#c8f0f9,#e7d9ff)", "darkBg": "linear-gradient(135deg,#182436,#1d142c)", "imageUrl": "" }
+      ]
+    },
+    {
+      "id": "grid-runner",
+      "name": "Starlight Drift",
+      "tagline": "Sample listing: dreamy one-thumb sky glider built for quick breaks.",
+      "category": "Games",
+      "license": "FOSS (MIT)",
+      "isFoss": true,
+      "isSample": true,
+      "isLive": false,
+      "featured": false,
+      "version": "v1.2.3",
+      "updatedAt": "2026-12-11",
+      "likes": 410,
+      "downloads": 3040,
+      "trendScore": 93,
+      "popularScore": 96,
+      "appUrl": "https://bp-atelier.github.io/grid-runner/",
+      "repoUrl": "https://github.com/bp-atelier/grid-runner",
+      "qrUrl": "https://bp-atelier.github.io/?app=grid-runner",
+      "iconUrl": "",
+      "lightGrad": "linear-gradient(135deg, #ffd1e0 0%, #ffe6c9 55%, #d6ccff 100%)",
+      "lightIconBg": "linear-gradient(135deg, #fb7fa6 0%, #f6ad7b 100%)",
+      "darkGrad": "linear-gradient(135deg, #331320 0%, #271522 55%, #120c18 100%)",
+      "darkIconBg": "linear-gradient(135deg, #912641 0%, #6b3b2e 100%)",
+      "iconType": "game",
+      "tags": ["Casual", "Touch", "Offline PWA", "Sample"],
+      "platforms": ["Android", "iOS", "Linux"],
+      "size": "~70 KB",
+      "description": "A sample casual game demonstrating how games appear alongside utilities with full Store-style badges and offline play.",
+      "features": [
+        "Smooth 60fps lightweight canvas engine",
+        "Local high-score board",
+        "Swipe or arrow-key controls"
+      ],
+      "changelog": [
+        { "ver": "v1.2.3", "date": "2026-12-11", "note": "Balanced gentle speed ramp and particle trails." }
+      ],
+      "screenshots": [
+        { "label": "Sky Glide Arena", "lightBg": "linear-gradient(135deg,#ffd1e0,#d6ccff)", "darkBg": "linear-gradient(135deg,#331320,#1c1228)", "imageUrl": "" },
+        { "label": "High Scores", "lightBg": "linear-gradient(135deg,#ffe6c9,#ffd1e0)", "darkBg": "linear-gradient(135deg,#2a1a16,#1b1020)", "imageUrl": "" }
+      ]
+    }
+  ]
+}
