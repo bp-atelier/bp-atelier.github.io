@@ -747,6 +747,11 @@
         upiPayeeName: 'BP Atelier',
         buyMeACoffeeUrl: 'https://buymeacoffee.com/yourhandle',
         kofiUrl: 'https://ko-fi.com/yourhandle',
+      },
+      legal: {
+        privacyUpdated: '2026-12-24',
+        termsUpdated: '2026-12-24',
+        mitCopyright: '2026 BP Atelier',
       }
     };
 
@@ -1080,16 +1085,32 @@
       return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    function getCanonicalAppUrl(app) { return app.appUrl || `${SITE_CONFIG.baseUrl}/${app.id}/`; }
-    function getCanonicalStoreUrl(app) { return app.qrUrl || `${SITE_CONFIG.baseUrl}/?app=${encodeURIComponent(app.id)}`; }
-    function getRepoUrl(app) { return app.repoUrl || `https://github.com/${SITE_CONFIG.githubUsername}/${app.id}`; }
-    function getDisplayLikes(app) { return app.likes + (state.likedIds.has(app.id) ? 1 : 0); }
+    /**
+     * Allows only http(s) and relative URLs so dynamic catalog links cannot
+     * inject javascript: or malformed schemes.
+     */
+    function safeUrl(raw, fallback = '#') {
+      const val = String(raw || '').trim();
+      if (!val) return fallback;
+      if (val.startsWith('./') || val.startsWith('/') || val.startsWith('#')) return val;
+      try {
+        const u = new URL(val);
+        if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+      } catch (_) {}
+      return fallback;
+    }
+
+
+    function getCanonicalAppUrl(app) { return safeUrl(app.appUrl || `${SITE_CONFIG.baseUrl}/${encodeURIComponent(app.id)}/`, `${SITE_CONFIG.baseUrl}/`); }
+    function getCanonicalStoreUrl(app) { return safeUrl(app.qrUrl || `${SITE_CONFIG.baseUrl}/?app=${encodeURIComponent(app.id)}`, `${SITE_CONFIG.baseUrl}/`); }
+    function getRepoUrl(app) { return safeUrl(app.repoUrl || `https://github.com/${encodeURIComponent(SITE_CONFIG.githubUsername)}/${encodeURIComponent(app.id)}`, `https://github.com/${encodeURIComponent(SITE_CONFIG.githubUsername)}`); }
+    function getDisplayLikes(app) { return Number(app.likes || 0) + (state.likedIds.has(app.id) ? 1 : 0); }
 
     function matchApps(query) {
       const q = query.trim().toLowerCase();
       if (!q) return [];
       return APPS_DATA.filter((app) => {
-        const hay = `${app.name} ${app.tagline} ${app.category} ${app.tags.join(' ')} ${app.license}`.toLowerCase();
+        const hay = `${app.name || ''} ${app.tagline || ''} ${app.category || ''} ${(Array.isArray(app.tags) ? app.tags : []).join(' ')} ${app.license || ''}`.toLowerCase();
         return hay.includes(q);
       });
     }
@@ -1118,14 +1139,14 @@
     function renderAppIcon(app, sizeClass = 'w-14 h-14') {
       const isDark = state.theme === 'dark';
       if (app.iconUrl && app.iconUrl.trim()) {
-        return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${isDark ? (app.darkIconBg || '#1e1629') : (app.lightIconBg || '#ffffff')};"><img src="${escapeHtml(app.iconUrl)}" alt="${escapeHtml(app.name)} icon" class="w-full h-full object-cover relative z-10" loading="lazy" /></div>`;
+        return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${isDark ? (app.darkIconBg || '#1e1629') : (app.lightIconBg || '#ffffff')};"><img src="${escapeHtml(safeUrl(app.iconUrl, ''))}" alt="${escapeHtml(app.name)} icon" class="w-full h-full object-cover relative z-10" loading="lazy" /></div>`;
       }
       return `<div class="${sizeClass} app-icon-frame shrink-0" style="background: ${isDark ? (app.darkIconBg || 'linear-gradient(135deg,#7d2444,#3d1d3c)') : (app.lightIconBg || 'linear-gradient(135deg,#f48cc0,#a98bff)')};">${renderAppGlyph(app.iconType, isDark)}</div>`;
     }
 
     function renderAppBanner(app, labelOverride = null, bgOverride = null, imageUrl = '') {
       if (imageUrl && imageUrl.trim()) {
-        return `<div class="w-full h-full relative overflow-hidden bg-black/10"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(labelOverride || app.name)}" class="w-full h-full object-cover" loading="lazy" /></div>`;
+        return `<div class="w-full h-full relative overflow-hidden bg-black/10"><img src="${escapeHtml(safeUrl(imageUrl, ''))}" alt="${escapeHtml(labelOverride || app.name)}" class="w-full h-full object-cover" loading="lazy" /></div>`;
       }
       const isDark = state.theme === 'dark';
       const bg = bgOverride || (isDark ? (app.darkGrad || 'linear-gradient(135deg,#2d1222,#110d1b)') : (app.lightGrad || 'linear-gradient(135deg,#ffd6ea,#c6f0ff)'));
@@ -1211,18 +1232,18 @@
         if (state.category !== 'All' && app.category !== state.category) return false;
         if (state.fossOnly && !app.isFoss) return false;
         if (q) {
-          const hay = `${app.name} ${app.tagline} ${app.category} ${app.tags.join(' ')} ${app.license}`.toLowerCase();
+          const hay = `${app.name || ''} ${app.tagline || ''} ${app.category || ''} ${(Array.isArray(app.tags) ? app.tags : []).join(' ')} ${app.license || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       list = [...list];
-      if (state.sort === 'popular') list.sort((a, b) => b.popularScore - a.popularScore);
-      else if (state.sort === 'trending') list.sort((a, b) => b.trendScore - a.trendScore);
+      if (state.sort === 'popular') list.sort((a, b) => Number(b.popularScore || 0) - Number(a.popularScore || 0));
+      else if (state.sort === 'trending') list.sort((a, b) => Number(b.trendScore || 0) - Number(a.trendScore || 0));
       else if (state.sort === 'liked') list.sort((a, b) => getDisplayLikes(b) - getDisplayLikes(a));
       else if (state.sort === 'downloaded') list.sort((a, b) => b.downloads - a.downloads);
-      else if (state.sort === 'newest') list.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+      else if (state.sort === 'newest') list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
       else if (state.sort === 'random') {
         list.sort((a, b) => {
           const ha = Math.sin((a.id.charCodeAt(0) + 1) * 999 * state.shuffleSeed);
@@ -1245,7 +1266,12 @@
       }
       const limit = Number(SITE_CONFIG.featuredLimit) || featuredAll.length || 1;
       const featured = featuredAll.slice(0, Math.max(1, limit));
-      if (!featured.length) return;
+      const stageWrap = document.getElementById('featuredStage')?.parentElement;
+      if (!featured.length) {
+        if (stageWrap) stageWrap.classList.add('hidden');
+        return;
+      }
+      if (stageWrap) stageWrap.classList.remove('hidden');
       state.featuredIndex = (state.featuredIndex + featured.length) % featured.length;
       const app = featured[state.featuredIndex];
 
@@ -1266,7 +1292,7 @@
               <h3 class="font-display text-2xl sm:text-3xl font-semibold leading-tight mb-2.5 cursor-pointer hover:opacity-80" data-open-app="${app.id}">${escapeHtml(app.name)}</h3>
               <p class="text-sm text-muted leading-relaxed mb-4">${escapeHtml(app.tagline)}</p>
               <div class="flex flex-wrap gap-1.5">
-                ${app.tags.slice(0, 4).map((t) => `<span class="text-[11px] font-medium px-2.5 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(t)}</span>`).join('')}
+                ${(Array.isArray(app.tags) ? app.tags : []).slice(0, 4).map((t) => `<span class="text-[11px] font-medium px-2.5 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(t)}</span>`).join('')}
               </div>
             </div>
             <div>
@@ -1276,11 +1302,11 @@
                   <div class="text-[11px] text-muted">Likes</div>
                 </div>
                 <div class="p-2.5 border border-soft surface-subtle" style="border-radius:var(--radius-sm);">
-                  <div class="font-semibold text-sm">↓ ${formatNum(app.downloads)}</div>
+                  <div class="font-semibold text-sm">↓ ${formatNum(Number(app.downloads || 0))}</div>
                   <div class="text-[11px] text-muted">Installs</div>
                 </div>
                 <div class="p-2.5 border border-soft surface-subtle" style="border-radius:var(--radius-sm);">
-                  <div class="font-semibold text-sm font-mono">${escapeHtml(app.version.replace('-draft', ''))}</div>
+                  <div class="font-semibold text-sm font-mono">${escapeHtml(String(app.version || 'v1.0.0').replace('-draft', ''))}</div>
                   <div class="text-[11px] text-muted">Version</div>
                 </div>
               </div>
@@ -1339,7 +1365,7 @@
               </div>
               <div class="absolute bottom-2.5 right-3 z-10 text-[10.5px] font-mono px-2.5 py-1"
                    style="border-radius:var(--radius-pill); background:rgba(20,14,28,0.82); color:#f7f2fb; border:1px solid rgba(255,255,255,0.22);">
-                ${escapeHtml(app.version.replace('-draft', ''))}
+                ${escapeHtml(String(app.version || 'v1.0.0').replace('-draft', ''))}
               </div>
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between gap-3 relative z-10">
@@ -1352,12 +1378,12 @@
               </div>
               <div>
                 <div class="flex flex-wrap gap-1.5 mb-3">
-                  ${app.tags.slice(0, 3).map((t) => `<span class="text-[10.5px] font-medium px-2 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(t)}</span>`).join('')}
+                  ${(Array.isArray(app.tags) ? app.tags : []).slice(0, 3).map((t) => `<span class="text-[10.5px] font-medium px-2 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(t)}</span>`).join('')}
                 </div>
                 <div class="flex items-center justify-between pt-3 border-t border-soft text-xs">
                   <div class="flex items-center gap-3 text-muted font-medium">
                     <span class="${liked ? 'font-bold' : ''}" style="${liked ? 'color: var(--heart-color);' : ''}">♥ ${formatNum(getDisplayLikes(app))}</span>
-                    <span>↓ ${formatNum(app.downloads)}</span>
+                    <span>↓ ${formatNum(Number(app.downloads || 0))}</span>
                   </div>
                   <span class="font-display text-xs font-semibold" style="color: var(--accent);">Open →</span>
                 </div>
@@ -1381,14 +1407,18 @@
       state.currentAppId = app.id;
       const isDark = state.theme === 'dark';
       const liked = state.likedIds.has(app.id);
-      const shot = app.screenshots[state.screenshotIndex] || app.screenshots[0];
+      const shots = Array.isArray(app.screenshots) && app.screenshots.length
+        ? app.screenshots
+        : [{ label: app.name || 'Preview', lightBg: app.lightGrad || 'linear-gradient(135deg,#ffd6ea,#c6f0ff)', darkBg: app.darkGrad || 'linear-gradient(135deg,#2e1223,#120d1d)', imageUrl: '' }];
+      const shot = shots[state.screenshotIndex] || shots[0];
+      const features = Array.isArray(app.features) ? app.features : [];
+      const changelog = Array.isArray(app.changelog) ? app.changelog : [];
+      const platforms = Array.isArray(app.platforms) ? app.platforms : [];
       const storeUrl = getCanonicalStoreUrl(app);
       const appUrl = getCanonicalAppUrl(app);
       const repoUrl = getRepoUrl(app);
 
-      showOnlyView('detail');
       const dv = document.getElementById('detailView');
-
       dv.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div class="flex items-center gap-2 text-xs text-muted font-medium">
@@ -1411,7 +1441,7 @@
                 ${renderAppBanner(app, shot.label, isDark ? shot.darkBg : shot.lightBg, shot.imageUrl || '')}
               </div>
               <div class="p-3.5 surface-subtle flex items-center gap-2 overflow-x-auto scrollbar-hide">
-                ${app.screenshots.map((s, idx) => `
+                ${shots.map((s, idx) => `
                   <button data-shot-idx="${idx}"
                     class="theme-btn px-3.5 py-1.5 text-xs shrink-0 ${idx === state.screenshotIndex ? 'theme-btn-primary' : 'theme-btn-secondary'}">
                     ${escapeHtml(s.label)}
@@ -1422,10 +1452,10 @@
 
             <div class="theme-box p-6">
               <h2 class="font-display text-base font-semibold mb-3">About This Web App</h2>
-              <p class="text-sm leading-relaxed mb-5">${escapeHtml(app.description)}</p>
+              <p class="text-sm leading-relaxed mb-5">${escapeHtml(app.description || 'No description added yet.')}</p>
               <h3 class="font-display text-xs uppercase tracking-wider mb-2.5 text-muted">Key Highlights</h3>
               <ul class="space-y-2.5 text-sm">
-                ${app.features.map((f) => `
+                ${(features.length ? features : ['No highlights added yet.']).map((f) => `
                   <li class="flex items-start gap-2.5">
                     <span class="font-bold mt-0.5" style="color: var(--accent);">✦</span>
                     <span>${escapeHtml(f)}</span>
@@ -1437,7 +1467,7 @@
             <div class="theme-box p-6">
               <h2 class="font-display text-base font-semibold mb-3">Release Notes</h2>
               <div class="space-y-3">
-                ${app.changelog.map((c) => `
+                ${(changelog.length ? changelog : [{ ver: app.version || 'v1.0.0', date: app.updatedAt || '', note: 'No release notes yet.' }]).map((c) => `
                   <div class="p-3.5 surface-subtle border border-soft flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-radius:var(--radius-sm);">
                     <div>
                       <span class="font-mono text-xs font-semibold mr-2" style="color: var(--accent);">${escapeHtml(c.ver)}</span>
@@ -1478,20 +1508,20 @@
                   <button class="theme-btn theme-btn-secondary py-2 text-xs" data-qr-app="${app.id}">QR Code</button>
                 </div>
                 ${app.isFoss ? `
-                  <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary w-full py-2 text-xs no-underline">View Source on GitHub ↗</a>
+                  <a href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer" class="theme-btn theme-btn-secondary w-full py-2 text-xs no-underline">View Source on GitHub ↗</a>
                 ` : ''}
               </div>
               <div class="divide-y divide-current/10 text-xs font-mono border-t border-soft pt-2">
                 <div class="py-2 flex justify-between gap-2"><span class="text-muted">Version</span><span>${escapeHtml(app.version)}</span></div>
                 <div class="py-2 flex justify-between gap-2"><span class="text-muted">License</span><span>${escapeHtml(app.license)}</span></div>
-                <div class="py-2 flex justify-between gap-2"><span class="text-muted">Downloads</span><span>${app.downloads.toLocaleString()}</span></div>
+                <div class="py-2 flex justify-between gap-2"><span class="text-muted">Downloads</span><span>${Number(app.downloads || 0).toLocaleString()}</span></div>
                 <div class="py-2 flex justify-between gap-2"><span class="text-muted">Est. Size</span><span>${escapeHtml(app.size)}</span></div>
                 <div class="py-2 flex justify-between gap-2"><span class="text-muted">Updated</span><span>${escapeHtml(app.updatedAt)}</span></div>
               </div>
               <div class="mt-3 pt-3 border-t border-soft">
                 <div class="text-[11px] font-display font-semibold uppercase text-muted mb-2">Runs On</div>
                 <div class="flex flex-wrap gap-1.5">
-                  ${app.platforms.map((p) => `<span class="text-[11px] font-medium px-2.5 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(p)}</span>`).join('')}
+                  ${platforms.map((p) => `<span class="text-[11px] font-medium px-2.5 py-0.5 border border-soft surface-subtle" style="border-radius:var(--radius-pill);">${escapeHtml(p)}</span>`).join('')}
                 </div>
               </div>
             </div>
@@ -1506,6 +1536,7 @@
         </div>
       `;
 
+      showOnlyView('detail');
       document.getElementById('backToStoreBtn').addEventListener('click', goHome);
       document.getElementById('copyShareUrlBtn').addEventListener('click', () => copyText(storeUrl, 'Product link copied!'));
       document.getElementById('likeAppBtn').addEventListener('click', () => {
@@ -1569,7 +1600,7 @@
         privacy: `
           <div class="space-y-3 text-sm leading-relaxed">
             <h2 class="font-display text-lg font-semibold">Privacy Policy</h2>
-            <p class="text-xs text-muted">Last updated: 2026-12-24 · Template — customize as needed.</p>
+            <p class="text-xs text-muted">Last updated: ${escapeHtml((SITE_CONFIG.legal && SITE_CONFIG.legal.privacyUpdated) || '2026-12-24')} · Template — customize as needed.</p>
             <p><strong>No accounts or personal tracking:</strong> ${escapeHtml(SITE_CONFIG.brandName)} does not require signups, collect personal profiles, or run third-party ad/analytics trackers.</p>
             <p><strong>Local browser storage only:</strong> Your light/dark theme choice, dismissed notice banner, and local "Like" button states are stored strictly on your own device via <code class="font-mono text-xs">localStorage</code> and are never sent to any server.</p>
             <p><strong>Static hosting:</strong> This site is hosted on GitHub Pages, which may collect basic standard server request logs under GitHub's own privacy policy.</p>
@@ -1579,7 +1610,7 @@
         terms: `
           <div class="space-y-3 text-sm leading-relaxed">
             <h2 class="font-display text-lg font-semibold">User Agreement</h2>
-            <p class="text-xs text-muted">Last updated: 2026-12-24 · Template — customize as needed.</p>
+            <p class="text-xs text-muted">Last updated: ${escapeHtml((SITE_CONFIG.legal && SITE_CONFIG.legal.termsUpdated) || '2026-12-24')} · Template — customize as needed.</p>
             <p>By visiting ${escapeHtml(SITE_CONFIG.brandName)} or installing any web app listed here, you agree to use the apps responsibly and in accordance with each app's stated license.</p>
             <p>All apps are provided <strong>"as is"</strong> without warranty of any kind. Always verify important calculations or keep backups of any local data stored inside browser apps.</p>
             <p>Free and Open Source apps remain governed by their respective repository licenses on GitHub.</p>
@@ -1590,7 +1621,7 @@
             <h2 class="font-display text-lg font-semibold">MIT License</h2>
             <pre class="p-4 text-[11.5px] font-mono overflow-x-auto border border-soft leading-relaxed" style="background: var(--bg-base); border-radius: var(--radius-sm);">MIT License
 
-Copyright (c) 2026 ${escapeHtml(SITE_CONFIG.brandName)}
+Copyright (c) ${escapeHtml((SITE_CONFIG.legal && SITE_CONFIG.legal.mitCopyright) || ("2026 " + SITE_CONFIG.brandName))}
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1735,8 +1766,8 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</pre>
     function openTipModal() {
       const upiId = SITE_CONFIG.tips.upiId;
       document.getElementById('tipUpiIdLabel').textContent = upiId;
-      document.getElementById('bmacLink').href = SITE_CONFIG.tips.buyMeACoffeeUrl;
-      document.getElementById('kofiLink').href = SITE_CONFIG.tips.kofiUrl;
+      document.getElementById('bmacLink').href = safeUrl(SITE_CONFIG.tips.buyMeACoffeeUrl, 'https://buymeacoffee.com/');
+      document.getElementById('kofiLink').href = safeUrl(SITE_CONFIG.tips.kofiUrl, 'https://ko-fi.com/');
       document.getElementById('copyUpiBtn').onclick = () => copyText(upiId, 'UPI ID copied!');
 
       const box = document.getElementById('tip-qr-container');
