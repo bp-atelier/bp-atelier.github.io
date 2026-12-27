@@ -711,52 +711,71 @@
       margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-md);
       background: var(--bg-chip); font-size: 0.9rem; color: var(--ink-secondary);
     }
-    /* Support / Send a Tip modal (matching GitaZ) */
-    .tip-kicker {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px;
+    /* Support / Send a Tip modal (matching GitaZ, fitted without scrollbar) */
+    .modal-box.tip-modal {
+      width: min(520px, 100%);
+      max-height: calc(100dvh - 24px);
+      padding: clamp(16px, 2.6vw, 24px);
     }
-    .tip-qr-section { display: flex; justify-content: center; margin: 16px 0; }
+    .modal-box.tip-modal .modal-title {
+      margin: 0 36px 4px 0;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      line-height: 1.2;
+    }
+    .modal-box.tip-modal .modal-sub {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .tip-kicker {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--ink-muted); margin-bottom: 2px;
+    }
+    .tip-qr-section { display: flex; justify-content: center; margin: 10px 0; }
     .tip-qr-card {
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      padding: 16px; border-radius: var(--radius-md);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 10px 14px; border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle); background: var(--bg-chip);
-      width: 100%; max-width: 244px;
+      width: 100%; max-width: 210px;
     }
     .tip-qr-image {
-      width: 184px; height: 184px; object-fit: contain;
-      border-radius: 12px; background: #fff; padding: 8px; display: block;
+      width: clamp(128px, 22vh, 164px); height: clamp(128px, 22vh, 164px); object-fit: contain;
+      border-radius: 10px; background: #fff; padding: 6px; display: block;
     }
-    .tip-qr-caption { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-muted); text-align: center; }
+    .tip-qr-caption { font-size: 0.7rem; letter-spacing: 0.03em; color: var(--ink-muted); text-align: center; }
     .tip-details-card {
       display: flex; flex-direction: column; border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle); background: var(--bg-chip); overflow: hidden;
     }
     .tip-detail-row {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 11px 14px; border-top: 1px solid var(--border-subtle);
+      gap: 10px; padding: 7px 12px; border-top: 1px solid var(--border-subtle);
     }
     .tip-detail-row:first-child { border-top: none; }
     .tip-detail-label {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--ink-muted); flex-shrink: 0;
     }
     .tip-detail-value {
-      font-size: 0.88rem; font-weight: 600; color: var(--ink-primary);
+      font-size: 0.84rem; font-weight: 600; color: var(--ink-primary);
       text-align: right; word-break: break-all;
     }
-    .tip-upi-copy { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-    .tip-upi-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+    .tip-upi-copy { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .tip-upi-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
     .tip-copy-btn {
-      display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px;
       border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
       background: var(--bg-glass-strong); color: var(--ink-primary);
-      font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      font-size: 0.7rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .tip-copy-btn:hover, .tip-copy-btn.copied { background: var(--accent-2); color: #fff; border-color: transparent; }
-    .tip-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
-    .tip-thanks-note { margin: 14px 0 0; text-align: center; font-size: 0.84rem; color: var(--ink-secondary); }
+    .tip-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .tip-actions .btn { min-height: 40px; padding: 0 12px; font-size: 0.86rem; }
+    @media (max-width: 420px) {
+      .tip-actions { grid-template-columns: 1fr; }
+    }
+    .tip-thanks-note { margin: 8px 0 0; text-align: center; font-size: 0.78rem; color: var(--ink-secondary); }
     .qr-modal-stage {
       width: 196px; height: 196px; margin: 12px auto 18px; padding: 12px;
       background: #fff; border-radius: 20px; display: grid; place-items: center;
@@ -795,7 +814,6 @@
         <span>BP Atelier</span>
       </button>
       <div class="nav-links">
-        <button type="button" class="nav-link" id="navExploreBtn">Explore</button>
         <button type="button" class="nav-link" id="navSupportBtn">Support</button>
         <button type="button" class="nav-link" id="navAboutBtn">About</button>
         <button type="button" class="nav-link" id="navContactBtn">Contact</button>
@@ -814,7 +832,6 @@
   </header>
 
   <div class="mobile-nav-strip" aria-label="Mobile quick links">
-    <button type="button" class="toggle-btn" id="mExploreBtn">Explore</button>
     <button type="button" class="toggle-btn" id="mSupportBtn">Support</button>
     <button type="button" class="toggle-btn" id="mAboutBtn">About</button>
     <button type="button" class="toggle-btn" id="mContactBtn">Contact</button>
@@ -1354,7 +1371,7 @@
         document.getElementById('themeIcon').textContent = state.theme === 'light' ? '🌙' : '☀️';
         document.getElementById('themeLabel').textContent = state.theme === 'light' ? t('themeDark') : t('themeLight');
         document.getElementById('langLabel').textContent = t('langSwitch');
-        [['navExploreBtn','mExploreBtn','explore'],['navSupportBtn','mSupportBtn','support'],['navAboutBtn','mAboutBtn','about'],['navContactBtn','mContactBtn','contact']].forEach(([a,b,k]) => {
+        [['navSupportBtn','mSupportBtn','support'],['navAboutBtn','mAboutBtn','about'],['navContactBtn','mContactBtn','contact']].forEach(([a,b,k]) => {
           document.getElementById(a).textContent = t(k);
           document.getElementById(b).textContent = t(k);
         });
@@ -1757,9 +1774,10 @@
          CENTER POP-UP MODALS
          ============================================================ */
       function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
-      function openModal(html, onBind) {
+      function openModal(html, onBind, boxClass = '') {
         const root = document.getElementById('modalRoot');
-        root.innerHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal-box" role="dialog" aria-modal="true"><button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>${html}</div></div>`;
+        const cls = boxClass ? `modal-box ${boxClass}` : 'modal-box';
+        root.innerHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="${cls}" role="dialog" aria-modal="true"><button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>${html}</div></div>`;
         document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
         document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target.id === 'modalBackdrop') closeModal(); });
         if (onBind) onBind();
@@ -1825,7 +1843,7 @@
               lbl.textContent = t('tipCopy');
             }, 1800);
           });
-        });
+        }, 'tip-modal');
       }
 
       function showAboutModal() {
@@ -1859,7 +1877,7 @@
       }
 
       function showQrShareModal(app) {
-        const shareUrl = app.githubUrl || app.launchUrl || `https://bp-atelier.github.io/${app.slug}/`;
+        const shareUrl = app.launchUrl || app.githubUrl || `https://bp-atelier.github.io/${app.slug}/`;
         const encoded = encodeURIComponent(shareUrl);
         const titleEnc = encodeURIComponent(`${loc(app.name)} — BP Atelier`);
         openModal(`
@@ -1873,8 +1891,7 @@
           <div class="share-grid">
             <a class="btn btn-ghost btn-sm" href="mailto:?subject=${titleEnc}&body=${encoded}">📧 Email</a>
             <a class="btn btn-ghost btn-sm" href="https://wa.me/?text=${titleEnc}%20${encoded}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-            <a class="btn btn-ghost btn-sm" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
-            ${navigator.share ? `<button type="button" class="btn btn-ghost btn-sm" id="nativeShareBtn">↗ ${t('shareNative')}</button>` : ''}
+            <button type="button" class="btn btn-ghost btn-sm" id="nativeShareBtn">↗ ${t('shareNative')}</button>
           </div>
         `, () => {
           const box = document.getElementById('modalQrStage');
@@ -1885,7 +1902,13 @@
           } catch (e) { box.textContent = 'QR'; }
           document.getElementById('copyShareUrlBtn').addEventListener('click', () => copyText(shareUrl, t('copiedToast')));
           const ns = document.getElementById('nativeShareBtn');
-          if (ns) ns.addEventListener('click', () => navigator.share({ title: loc(app.name), url: shareUrl }).catch(() => {}));
+          if (ns) ns.addEventListener('click', () => {
+            if (navigator.share) {
+              navigator.share({ title: loc(app.name), url: shareUrl }).catch(() => {});
+            } else {
+              copyText(shareUrl, t('copiedToast'));
+            }
+          });
         });
       }
 
@@ -2059,7 +2082,7 @@
         if (miniQr) {
           try {
             if (typeof QRCode !== 'undefined') {
-              new QRCode(miniQr, { text: app.githubUrl || app.launchUrl, width: 50, height: 50, colorDark: '#231b2e', colorLight: '#ffffff' });
+              new QRCode(miniQr, { text: app.launchUrl || app.githubUrl, width: 50, height: 50, colorDark: '#231b2e', colorLight: '#ffffff' });
             } else { miniQr.textContent = 'QR'; }
           } catch (e) { miniQr.textContent = 'QR'; }
         }
@@ -2104,10 +2127,6 @@
 
       /* Global Nav Events */
       document.getElementById('navHomeBtn').addEventListener('click', () => navigate('#/'));
-      ['navExploreBtn','mExploreBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => {
-        if (state.route.view !== 'home') { navigate('#/'); setTimeout(() => { const el = document.getElementById('catalog'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 140); }
-        else document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
-      }));
       ['navSupportBtn','mSupportBtn'].forEach(id => document.getElementById(id).addEventListener('click', showSupportModal));
       ['navAboutBtn','mAboutBtn'].forEach(id => document.getElementById(id).addEventListener('click', showAboutModal));
       ['navContactBtn','mContactBtn'].forEach(id => document.getElementById(id).addEventListener('click', showContactModal));
