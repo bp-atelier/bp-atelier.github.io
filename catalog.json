@@ -2,8 +2,12 @@
   "site": {
     "brand": "BP Atelier",
     "owner": "BP Atelier",
-    "upiId": "7742059898@ptsbi",
-    "coffeeUrl": "",
+    "payeeName": "Bishal Poonia",
+    "upiId": "7742059898@PTYES",
+    "upiQrImage": "assets/upi-qr.png",
+    "paymentNote": "Tip for BP Atelier",
+    "supportedApps": "GPay · PhonePe · Paytm · BHIM",
+    "coffeeUrl": "https://buymeacoffee.com/beeshoepew",
     "githubUrl": "https://github.com/bp-atelier",
     "heroEyebrow": {
       "en": "Free • Open Source • Zero Tracking",
@@ -102,65 +106,6 @@
             "hi": "Good app."
           },
           "author": "BP"
-        }
-      ]
-    },
-    {
-      "slug": "sample-pwa",
-      "name": {
-        "en": "Sample PWA",
-        "hi": "सैंपल PWA"
-      },
-      "version": "v1.0.0",
-      "releaseDate": "2026-12-20",
-      "lastUpdated": "2026-12-25",
-      "fileSize": "410 KB",
-      "badge": {
-        "en": "Starter",
-        "hi": "स्टार्टर"
-      },
-      "launchUrl": "https://bp-atelier.github.io/sample-pwa/",
-      "githubUrl": "https://github.com/bp-atelier/sample-pwa",
-      "tags": [
-        "Template",
-        "Open Source",
-        "Offline-First"
-      ],
-      "shortDesc": {
-        "en": "A clean starter template demonstrating the permanent BP Atelier URL structure, offline manifest, and install flow.",
-        "hi": "BP Atelier के स्थायी URL, ऑफ़लाइन मैनिफ़ेस्ट और इंस्टॉल प्रक्रिया को दिखाने वाला स्टार्टर टेम्पलेट।"
-      },
-      "longDesc": {
-        "en": [
-          "Use Sample PWA to verify app.json syncing and live product pages before shipping a new app."
-        ],
-        "hi": [
-          "नया ऐप लॉन्च करने से पहले app.json सिंक और लाइव पेज जाँचने के लिए उपयोग करें।"
-        ]
-      },
-      "images": [
-        "assets/hero.jpg",
-        "assets/deer-diary.jpg",
-        "assets/luma-palette.jpg",
-        "assets/orbit-focus.jpg"
-      ],
-      "releaseNotes": [
-        {
-          "version": "v1.0.0",
-          "date": "2026-12-25",
-          "notes": {
-            "en": "Initial live storefront launch.",
-            "hi": "प्रारंभिक लाइव स्टोरफ्रंट लॉन्च।"
-          }
-        }
-      ],
-      "reviews": [
-        {
-          "text": {
-            "en": "Clean, calm, and ready to host real PWAs.",
-            "hi": "साफ़, शांत और असली PWA होस्ट करने के लिए तैयार।"
-          },
-          "author": "BP Atelier"
         }
       ]
     }

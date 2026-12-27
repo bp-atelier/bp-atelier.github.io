@@ -711,6 +711,52 @@
       margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-md);
       background: var(--bg-chip); font-size: 0.9rem; color: var(--ink-secondary);
     }
+    /* Support / Send a Tip modal (matching GitaZ) */
+    .tip-kicker {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px;
+    }
+    .tip-qr-section { display: flex; justify-content: center; margin: 16px 0; }
+    .tip-qr-card {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 16px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle); background: var(--bg-chip);
+      width: 100%; max-width: 244px;
+    }
+    .tip-qr-image {
+      width: 184px; height: 184px; object-fit: contain;
+      border-radius: 12px; background: #fff; padding: 8px; display: block;
+    }
+    .tip-qr-caption { font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-muted); text-align: center; }
+    .tip-details-card {
+      display: flex; flex-direction: column; border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle); background: var(--bg-chip); overflow: hidden;
+    }
+    .tip-detail-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 11px 14px; border-top: 1px solid var(--border-subtle);
+    }
+    .tip-detail-row:first-child { border-top: none; }
+    .tip-detail-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ink-muted); flex-shrink: 0;
+    }
+    .tip-detail-value {
+      font-size: 0.88rem; font-weight: 600; color: var(--ink-primary);
+      text-align: right; word-break: break-all;
+    }
+    .tip-upi-copy { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .tip-upi-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+    .tip-copy-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px;
+      border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
+      background: var(--bg-glass-strong); color: var(--ink-primary);
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .tip-copy-btn:hover, .tip-copy-btn.copied { background: var(--accent-2); color: #fff; border-color: transparent; }
+    .tip-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+    .tip-thanks-note { margin: 14px 0 0; text-align: center; font-size: 0.84rem; color: var(--ink-secondary); }
     .qr-modal-stage {
       width: 196px; height: 196px; margin: 12px auto 18px; padding: 12px;
       background: #fff; border-radius: 20px; display: grid; place-items: center;
@@ -806,8 +852,12 @@
         site: {
           brand: 'BP Atelier',
           owner: 'BP Atelier',
-          upiId: 'bpatelier@upi',
-          coffeeUrl: 'https://buymeacoffee.com/',
+          payeeName: 'Bishal Poonia',
+          upiId: '7742059898@PTYES',
+          upiQrImage: 'assets/upi-qr.png',
+          paymentNote: 'Tip for BP Atelier',
+          supportedApps: 'GPay · PhonePe · Paytm · BHIM',
+          coffeeUrl: 'https://buymeacoffee.com/beeshoepew',
           githubUrl: 'https://github.com/bp-atelier',
           heroEyebrow: { en: 'Free • Open Source • Zero Tracking', hi: 'मुफ़्त • ओपन सोर्स • बिना ट्रैकिंग' },
           heroTitle: { en: 'Crafted Web Apps That Feel Light as Air', hi: 'हल्के, सुंदर और आज़ाद वेब ऐप्स का संसार' },
@@ -944,29 +994,6 @@
             ]
           },
           {
-            slug: 'sample-pwa',
-            name: { en: 'Sample PWA', hi: 'सैंपल PWA' },
-            version: 'v1.0.0',
-            releaseDate: '2026-12-20',
-            lastUpdated: '2026-12-24',
-            fileSize: '410 KB',
-            badge: { en: 'Starter', hi: 'स्टार्टर' },
-            launchUrl: 'https://bp-atelier.github.io/sample-pwa/',
-            githubUrl: 'https://github.com/bp-atelier/sample-pwa',
-            tags: ['Template', 'Starter', 'Open Source', 'Offline-First'],
-            shortDesc: {
-              en: 'Clean starter template demonstrating permanent BP Atelier URLs, offline manifest, and install flow.',
-              hi: 'BP Atelier के स्थायी URL, ऑफ़लाइन मैनिफ़ेस्ट और इंस्टॉल प्रक्रिया को दिखाने वाला स्टार्टर टेम्पलेट।'
-            },
-            longDesc: {
-              en: ['Use Sample PWA to verify app.json syncing and live product pages before shipping a new app.'],
-              hi: ['नया ऐप लॉन्च करने से पहले app.json सिंक और लाइव पेज जाँचने के लिए उपयोग करें।']
-            },
-            images: [HERO_ART, DEER_ART],
-            releaseNotes: [{ version: 'v1.0.0', date: '2026-12-24', notes: { en: 'Updated for v3 bilingual storefront.', hi: 'v3 द्विभाषी स्टोरफ्रंट के लिए अपडेट किया गया।' } }],
-            reviews: [{ text: { en: 'Super clean blueprint for shipping PWAs fast.', hi: 'तेज़ी से PWA बनाने का बेहद साफ टेम्पलेट।' }, author: 'BP Atelier' }]
-          },
-          {
             slug: 'paper-breath',
             name: { en: 'Paper Breath', hi: 'पेपर ब्रीथ' },
             version: 'v1.0.4',
@@ -1093,7 +1120,7 @@
           explore: 'Explore', support: 'Support', about: 'About', contact: 'Contact',
           themeDark: 'Dark', themeLight: 'Light', langSwitch: 'हिन्दी',
           ctaExplore: 'Explore Apps', ctaSupport: 'Support My Work',
-          virtues: ['100% Free & MIT', 'Offline-Ready PWAs', 'No Login or Ads', 'Dual Themes'],
+          virtues: ['100% Free & MIT', 'Offline-Ready PWAs', 'No Login or Ads', 'Pro Privacy'],
           searchPlaceholder: 'Search apps by name or description...',
           sortUpdated: 'Latest Update', sortNewest: 'Newest Release', sortReviews: 'Most Reviews', sortAZ: 'Name A–Z',
           randomBtn: 'Random', allTags: 'All',
@@ -1116,7 +1143,11 @@
           detailedDescTitle: 'About this App',
           reviewsEyebrow: 'Floating Notes', reviewsTitle: 'What Users Say',
           copiedToast: 'Copied to clipboard!',
-          supportTitle: 'Support My Work', tipUpi: 'Copy UPI ID', tipCoffee: 'Buy Me a Coffee',
+          supportTitle: 'Send a Tip', tipKicker: 'With Gratitude',
+          tipPayeeName: 'Payee Name', tipNote: 'Note', tipCopy: 'Copy', tipCopied: 'Copied',
+          tipOpenUpi: 'Open UPI App', tipUpi: 'Copy UPI ID', tipCoffee: 'Buy Me a Coffee',
+          tipThanks: 'Thank you sincerely for your kindness and support.',
+          tipCopiedToast: 'UPI ID copied',
           aboutTitle: 'About BP Atelier', githubBtn: 'Visit GitHub Repository',
           privacyLabel: 'Privacy Policy', refundLabel: 'Refund Policy', termsLabel: 'MIT License & Terms',
           contactTitle: 'Contact Me',
@@ -1130,7 +1161,7 @@
           explore: 'एक्सप्लोर', support: 'सहयोग', about: 'परिचय', contact: 'संपर्क',
           themeDark: 'डार्क', themeLight: 'लाइट', langSwitch: 'English',
           ctaExplore: 'ऐप्स देखें', ctaSupport: 'मेरे काम को सहयोग दें',
-          virtues: ['100% मुफ़्त और MIT', 'ऑफ़लाइन-रेडी PWA', 'बिना लॉगिन या विज्ञापन', 'दोनों थीम्स'],
+          virtues: ['100% मुफ़्त और MIT', 'ऑफ़लाइन-रेडी PWA', 'बिना लॉगिन या विज्ञापन', 'प्रो प्राइवेसी'],
           searchPlaceholder: 'नाम या विवरण से ऐप खोजें...',
           sortUpdated: 'नवीनतम अपडेट', sortNewest: 'नया रिलीज़', sortReviews: 'सर्वाधिक समीक्षाएँ', sortAZ: 'नाम A–Z',
           randomBtn: 'रैंडम', allTags: 'सभी',
@@ -1153,7 +1184,11 @@
           detailedDescTitle: 'इस ऐप के बारे में',
           reviewsEyebrow: 'तैरते विचार', reviewsTitle: 'लोग क्या कहते हैं',
           copiedToast: 'कॉपी हो गया!',
-          supportTitle: 'मेरे काम को सहयोग दें', tipUpi: 'UPI ID कॉपी करें', tipCoffee: 'Buy Me a Coffee',
+          supportTitle: 'सहयोग करें', tipKicker: 'कृतज्ञता सहित',
+          tipPayeeName: 'प्राप्तकर्ता', tipNote: 'नोट', tipCopy: 'कॉपी', tipCopied: 'कॉपी हुआ',
+          tipOpenUpi: 'UPI ऐप खोलें', tipUpi: 'UPI ID कॉपी करें', tipCoffee: 'Buy Me a Coffee',
+          tipThanks: 'आपकी उदारता और सहयोग के लिए हार्दिक धन्यवाद।',
+          tipCopiedToast: 'UPI ID कॉपी हो गई',
           aboutTitle: 'BP Atelier के बारे में', githubBtn: 'GitHub रिपॉज़िटरी देखें',
           privacyLabel: 'प्राइवेसी पॉलिसी', refundLabel: 'रिफ़ंड पॉलिसी', termsLabel: 'MIT लाइसेंस और शर्तें',
           contactTitle: 'मुझसे संपर्क करें',
@@ -1505,8 +1540,7 @@
               <h1 class="hero-title">${esc(loc(site.heroTitle))}</h1>
               <p class="hero-subtitle">${esc(loc(site.heroSubtitle))}</p>
               <div class="hero-cta-row">
-                <button type="button" class="btn btn-primary" id="heroExploreBtn">${t('ctaExplore')} ↓</button>
-                <button type="button" class="btn btn-ghost" id="heroSupportBtn">♡ ${t('ctaSupport')}</button>
+                <button type="button" class="btn btn-primary" id="heroSupportBtn">♡ ${t('ctaSupport')}</button>
               </div>
               <div class="hero-ribbons">
                 ${t('virtues').map((v, i) => `
@@ -1733,20 +1767,64 @@
 
       function showSupportModal() {
         const s = state.catalog.site;
+        const payeeName = s.payeeName || 'Bishal Poonia';
+        const upiId = s.upiId || '7742059898@PTYES';
+        const paymentNote = s.paymentNote || 'Tip for BP Atelier';
+        const supportedApps = s.supportedApps || 'GPay · PhonePe · Paytm · BHIM';
+        const qrImg = s.upiQrImage || 'assets/upi-qr.png';
+        const coffeeUrl = s.coffeeUrl || 'https://buymeacoffee.com/beeshoepew';
+        const upiDeepLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&tn=${encodeURIComponent(paymentNote)}&cu=INR`;
+
         openModal(`
-          <h2 class="modal-title">♡ ${t('supportTitle')}</h2>
+          <div class="tip-kicker">${esc(t('tipKicker'))}</div>
+          <h2 class="modal-title">${esc(t('supportTitle'))}</h2>
           <p class="modal-sub">${esc(loc(s.supportBody))}</p>
-          <div class="legal-block" style="text-align:center;">
-            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted); font-weight:700;">UPI ID</div>
-            <div style="font-family:var(--font-display); font-size:1.3rem; color:var(--ink-primary); margin:4px 0 12px;">${esc(s.upiId)}</div>
-            <button type="button" class="btn btn-primary btn-sm" id="copyUpiBtn">${t('tipUpi')}</button>
+
+          <div class="tip-qr-section">
+            <div class="tip-qr-card">
+              <img src="${esc(qrImg)}" alt="UPI QR code for ${esc(payeeName)}" class="tip-qr-image" />
+              <span class="tip-qr-caption">${esc(supportedApps)}</span>
+            </div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
-            <a class="btn btn-ghost" style="flex:1;" href="${safeUrl(s.coffeeUrl)}" target="_blank" rel="noopener noreferrer">☕ ${t('tipCoffee')}</a>
-            <a class="btn btn-ghost" style="flex:1;" href="${safeUrl(s.githubUrl)}" target="_blank" rel="noopener noreferrer">◈ GitHub</a>
+
+          <div class="tip-details-card">
+            <div class="tip-detail-row">
+              <span class="tip-detail-label">${esc(t('tipPayeeName'))}</span>
+              <span class="tip-detail-value">${esc(payeeName)}</span>
+            </div>
+            <div class="tip-detail-row">
+              <span class="tip-detail-label">UPI ID</span>
+              <div class="tip-upi-copy">
+                <span class="tip-detail-value tip-upi-id">${esc(upiId)}</span>
+                <button type="button" class="tip-copy-btn" id="copyUpiBtn" aria-label="${esc(t('tipUpi'))}">
+                  <span id="copyUpiLabel">${esc(t('tipCopy'))}</span>
+                </button>
+              </div>
+            </div>
+            <div class="tip-detail-row">
+              <span class="tip-detail-label">${esc(t('tipNote'))}</span>
+              <span class="tip-detail-value">${esc(paymentNote)}</span>
+            </div>
           </div>
+
+          <div class="tip-actions">
+            <a class="btn btn-primary" href="${esc(upiDeepLink)}">📱 ${esc(t('tipOpenUpi'))}</a>
+            <a class="btn btn-ghost" href="${safeUrl(coffeeUrl)}" target="_blank" rel="noopener noreferrer">☕ ${esc(t('tipCoffee'))} ↗</a>
+          </div>
+
+          <p class="tip-thanks-note">${esc(t('tipThanks'))}</p>
         `, () => {
-          document.getElementById('copyUpiBtn').addEventListener('click', () => copyText(s.upiId, t('copiedToast')));
+          const btn = document.getElementById('copyUpiBtn');
+          const lbl = document.getElementById('copyUpiLabel');
+          btn.addEventListener('click', () => {
+            copyText(upiId, t('tipCopiedToast'));
+            btn.classList.add('copied');
+            lbl.textContent = '✓ ' + t('tipCopied');
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              lbl.textContent = t('tipCopy');
+            }, 1800);
+          });
         });
       }
 
@@ -1924,9 +2002,6 @@
       }
 
       function bindHomeEvents() {
-        document.getElementById('heroExploreBtn').addEventListener('click', () => {
-          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
-        });
         document.getElementById('heroSupportBtn').addEventListener('click', showSupportModal);
 
         // ZERO-FLASH search input
