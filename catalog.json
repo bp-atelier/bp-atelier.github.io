@@ -2,16 +2,16 @@
   "site": {
     "brand": "BP Atelier",
     "owner": "BP Atelier",
-    "upiId": "bpatelier@upi",
-    "coffeeUrl": "https://buymeacoffee.com/",
+    "upiId": "7742059898@ptsbi",
+    "coffeeUrl": "",
     "githubUrl": "https://github.com/bp-atelier",
     "heroEyebrow": {
       "en": "Free • Open Source • Zero Tracking",
       "hi": "मुफ़्त • ओपन सोर्स • बिना ट्रैकिंग"
     },
     "heroTitle": {
-      "en": "Crafted Web Apps That Feel Light as Air",
-      "hi": "हल्के, सुंदर और आज़ाद वेब ऐप्स का संसार"
+      "en": "Good apps.",
+      "hi": "मस्त एप्स।"
     },
     "heroSubtitle": {
       "en": "Handcrafted Progressive Web Apps that run right in your browser, install cleanly on any device, and never ask for logins, ads, or subscriptions.",
@@ -22,15 +22,15 @@
       "hi": "यहाँ हर वेब ऐप हमेशा मुफ़्त, विज्ञापन-मुक्त और MIT लाइसेंस के अंतर्गत है। अगर कोई ऐप आपके काम आए, तो छोटा सहयोग इस एटेलियर को रोशन रखता है।"
     },
     "aboutBody": {
-      "en": "BP Atelier is an independent space for calm, privacy-first, open-source software built to live locally on your device—no cloud accounts, no data harvesting, no clutter.",
-      "hi": "BP Atelier शांत, प्राइवेसी-फर्स्ट और ओपन-सोर्स सॉफ़्टवेयर का एक स्वतंत्र ठिकाना है—सीधे आपके डिवाइस पर चलने वाले ऐप, बिना किसी अकाउंट या ट्रैकिंग के।"
+      "en": "Hi! I make tiny apps with no sign-ups. PWAs runs in your browser, keeps your stuff on your device. No ads or data tracking.",
+      "hi": "नमस्ते! मैं बिना साइनअप वाले छोटे-मोटे एप्स बनता हूँ। ये पी.डब्ल्यू.ए. ब्राउज़र में चलते हैं। आपके फ़ोन की चीज़ें सिर्फ आपके ही पास रहेंगी। ना कोई ऐड आएंगे और ना कोई ट्रैकिंग होगी। "
     },
     "privacyPolicy": {
       "en": "All BP Atelier apps are local-first and store data only on your device unless you manually export a backup. No cookies, trackers, or analytics are used.",
       "hi": "BP Atelier के सभी ऐप्स लोकल-फर्स्ट हैं और आपका डेटा केवल आपके डिवाइस पर सुरक्षित रखते हैं। कोई ट्रैकर या एनालिटिक्स उपयोग नहीं किया जाता।"
     },
     "refundPolicy": {
-      "en": "All apps are 100% free. Voluntary tips via UPI or Buy Me a Coffee are non-refundable gifts of appreciation.",
+      "en": "All apps are 100% free. Voluntary tips via UPI are non-refundable gifts of appreciation.",
       "hi": "सभी ऐप्स 100% मुफ़्त हैं। स्वैच्छिक टिप्स गैर-वापसी योग्य हैं।"
     },
     "termsText": {
@@ -42,10 +42,10 @@
       "hi": "किसी नए ऐप का विचार हो, कोई बग दिखा हो, या बस नमस्ते कहना हो—नीचे किसी भी माध्यम से संपर्क करें।"
     },
     "contact": {
-      "email": "hello@bp-atelier.example",
-      "phone": "+91 90000 00000",
-      "whatsapp": "https://wa.me/919000000000",
-      "instagram": "https://instagram.com/",
+      "email": "BeeShoePew@gmail.com",
+      "phone": "+917877918201",
+      "whatsapp": "https://wa.me/message/PUQWY3BRUMILM1",
+      "instagram": "https://www.instagram.com/beeshoepew/",
       "socials": [
         {
           "label": "GitHub",
@@ -55,6 +55,56 @@
     }
   },
   "apps": [
+    {
+      "slug": "gitaz",
+      "name": {
+        "en": "GitaZ",
+        "hi": "गीताZ"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-27",
+      "lastUpdated": "2026-12-27",
+      "fileSize": "1< MB",
+      "badge": {
+        "en": "New",
+        "hi": "New"
+      },
+      "launchUrl": "http://bp-atelier.github.io/GitaZ",
+      "githubUrl": "https://github.com/bp-atelier/GitaZ",
+      "tags": [
+        "Offline-First",
+        "Religious",
+        "Book"
+      ],
+      "shortDesc": {
+        "en": "Srimad Bhagawad Gita",
+        "hi": "श्रीमद भगवद गीता"
+      },
+      "longDesc": {
+        "en": [],
+        "hi": []
+      },
+      "images": [],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-27",
+          "notes": {
+            "en": "Added new languages",
+            "hi": "नए भाषाओ को जोड़ा "
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Good app.",
+            "hi": "Good app."
+          },
+          "author": "BP"
+        }
+      ]
+    },
     {
       "slug": "sample-pwa",
       "name": {
