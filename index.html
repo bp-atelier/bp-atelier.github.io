@@ -1294,7 +1294,7 @@
       function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
       const state = {
-        catalog: lsGet(STORAGE_KEYS.catalog, null) || JSON.parse(JSON.stringify(DEFAULT_CATALOG)),
+        catalog: JSON.parse(JSON.stringify(DEFAULT_CATALOG)),
         theme: lsGet(STORAGE_KEYS.theme, 'light'),
         lang: lsGet(STORAGE_KEYS.lang, 'en'),
         search: '',
@@ -1969,23 +1969,26 @@
         openModal(`<div id="installPlaceholder"></div>`, renderInstallInner);
       }
 
+      /* LIVE CATALOG SYNC */
+      function loadLiveCatalog() {
+        fetch('./catalog.json', { cache: 'no-store' })
+          .then(r => (r.ok ? r.json() : null))
+          .then(data => {
+            if (data && data.site && Array.isArray(data.apps)) {
+              state.catalog = data;
+              renderView();
+            }
+          })
+          .catch(() => {});
+      }
+
       /* NAVIGATION & FULL VIEW RENDER */
       function navigate(hash) {
         window.location.hash = hash;
         state.route = parseRoute();
         state.galleryIdx = 0;
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        // Live GitHub Pages boot: load catalog.json if present, fallback to built-in catalog
-      fetch('./catalog.json', { cache: 'no-store' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(data => {
-          if (data && data.site && Array.isArray(data.apps)) {
-            state.catalog = data;
-            renderView();
-          }
-        })
-        .catch(() => {});
-      renderView();
+        renderView();
       }
 
       function renderView() {
@@ -2127,6 +2130,7 @@
       });
 
       renderView();
+      loadLiveCatalog();
     })();
   </script>
 </body>
