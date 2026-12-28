@@ -71,8 +71,8 @@
       },
       "version": "v1.0.0",
       "releaseDate": "2026-12-27",
-      "lastUpdated": "2026-12-27",
-      "fileSize": ">1 MB",
+      "lastUpdated": "2026-12-28",
+      "fileSize": "1< MB",
       "badge": {
         "en": "New",
         "hi": "New"
@@ -89,38 +89,33 @@
         "hi": "श्रीमद भगवद गीता"
       },
       "longDesc": {
-        "en": [],
-        "hi": []
+        "en": [
+          "Radhe Radhe",
+          "<img src=\"https://github.com/bp-atelier/GitaZ/blob/main/storefront/credits.png\" alt=\"credits\">"
+        ],
+        "hi": [
+          "राधे राधे",
+          "<img src=\"https://github.com/bp-atelier/GitaZ/blob/main/storefront/credits.png\" alt=\"credits\">"
+        ]
       },
-      "images": [],
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/01-preview.png",
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/02.-chapters.png",
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/03-languages.png"
+      ],
       "releaseNotes": [
         {
-          "version": "v1.0.0",
-          "date": "2026-12-27",
+          "version": "v1.0.1",
+          "date": "2026-12-28",
           "notes": {
-            "en": "Added new languages",
-            "hi": "नए भाषाओ को जोड़ा "
+            "en": "Storefront ready.",
+            "hi": "स्टोरफ्रंट के लिए तैयार "
           }
         }
       ],
-      "reviews": [
-        {
-          "text": {
-            "en": "Works without internet and remembers my liked verse.",
-            "hi": "बिना इंटरनेट के चले और मेरे पसंदीदा श्लोक याद रखे। "
-          },
-          "author": "BP"
-        },
-        {
-          "text": {
-            "en": "Multiple themes are nice.",
-            "hi": "अनेक थीम मुझे अच्छे लगे। "
-          },
-          "author": "Also BP"
-        }
-      ],
+      "reviews": [],
       "hidden": false,
-      "syncedFrom": ""
+      "syncedFrom": "bp-atelier/GitaZ"
     }
   ]
 }
