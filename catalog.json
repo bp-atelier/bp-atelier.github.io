@@ -71,8 +71,8 @@
       },
       "version": "v1.0.1",
       "releaseDate": "2026-12-27",
-      "lastUpdated": "2026-12-28",
-      "fileSize": ">1 MB",
+      "lastUpdated": "2026-12-27",
+      "fileSize": "400 KB",
       "badge": {
         "en": "New",
         "hi": "New"
@@ -90,10 +90,10 @@
       },
       "longDesc": {
         "en": [
-          "Radhe Radhe"
+          "Radhe Radhe, Jai Shri Krishna."
         ],
         "hi": [
-          "राधे राधे"
+          "राधे राधे, जय श्री कृष्णा"
         ]
       },
       "images": [
@@ -106,18 +106,33 @@
           "version": "v1.0.1",
           "date": "2026-12-28",
           "notes": {
-            "en": "Storefront ready.",
-            "hi": "स्टोरफ्रंट के लिए तैयार "
+            "en": "Storefront changes",
+            "hi": "स्टोरफ्रंट वाले बदलाव। "
+          }
+        },
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-27",
+          "notes": {
+            "en": "Added new languages",
+            "hi": "नए भाषाओ को जोड़ा "
           }
         }
       ],
       "reviews": [
         {
           "text": {
-            "en": "Nice verses to share as a story.",
-            "hi": "स्टोरी में शेयर करने के लिए अच्छे श्लोक हैं। "
+            "en": "Story ke liye acche hein",
+            "hi": "Story ke liye acche hein"
           },
           "author": "BP"
+        },
+        {
+          "text": {
+            "en": "Nice Themes",
+            "hi": "Nice Themes"
+          },
+          "author": "Also BP"
         }
       ],
       "hidden": false,
