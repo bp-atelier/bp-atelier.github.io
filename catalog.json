@@ -90,12 +90,15 @@
       },
       "longDesc": {
         "en": [
-          "Radhe Radhe, Jai Shri Krishna."
+          "Radhe Radhe, Jai Shri Krishna.",
+          "Special thanks to",
+          "![Credits](https://github.com/bp-atelier/GitaZ/blob/main/storefront/credits.png)"
         ],
         "hi": [
           "राधे राधे, जय श्री कृष्णा"
         ]
       },
+      "thumbnail": "",
       "images": [
         "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/01-preview.png",
         "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/02.-chapters.png",
