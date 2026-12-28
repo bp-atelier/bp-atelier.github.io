@@ -71,13 +71,13 @@
       },
       "version": "v1.0.1",
       "releaseDate": "2026-12-27",
-      "lastUpdated": "2026-12-27",
-      "fileSize": "400 KB",
+      "lastUpdated": "2026-12-28",
+      "fileSize": "25.5 MB",
       "badge": {
         "en": "New",
         "hi": "New"
       },
-      "launchUrl": "http://bp-atelier.github.io/GitaZ",
+      "launchUrl": "https://bp-atelier.github.io/GitaZ/",
       "githubUrl": "https://github.com/bp-atelier/GitaZ",
       "tags": [
         "Offline-First",
