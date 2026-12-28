@@ -140,6 +140,99 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/GitaZ"
+    },
+    {
+      "slug": "deer-diary",
+      "name": {
+        "en": "Deer Diary",
+        "hi": "डियर डायरी"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-28",
+      "lastUpdated": "2026-12-28",
+      "fileSize": "510 KB",
+      "badge": {
+        "en": "Official Full Release",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/deer-diary/",
+      "githubUrl": "https://github.com/bp-atelier/deer-diary",
+      "tags": [
+        "Offline-First",
+        "Utility",
+        "Lifestyle",
+        "Productivity",
+        "Journaling",
+        "Minimalist"
+      ],
+      "shortDesc": {
+        "en": "A quiet diary that never asks you to log in.",
+        "hi": "यह ऐप क्या करता है।"
+      },
+      "longDesc": {
+        "en": [
+          "# Deer Diary",
+          "**A quiet diary that never asks you to log in.**",
+          "Most journal apps treat your private thoughts like a growth funnel. First comes the account wall, then the free-trial popup, then a streak counter scolding you because you skipped Tuesday, and somewhere in the background a server quietly holding onto the most honest paragraphs you write. Deer Diary skips all of that—it opens straight to a warm sheet of paper, saves every line on your own device, and closes when you're done.",
+          "---",
+          "## Why It Hits Different",
+          "Opening Deer Diary feels less like launching an app and more like pulling a quiet notebook out of a coat pocket. There is no sidebar shouting for attention, no AI button hovering over your shoulder trying to rewrite your feelings, and no red badge waiting to guilt-trip you.",
+          "The page itself glows softly at the top—sage and warm blush on **Meadow Light** parchment, misty sage and twilight lavender on **Moonlit Moss** forest-slate after dark. Your words render in classic literary serif (`Iowan Old Style`, `Palatino Linotype`, `Georgia`) while the interface stays rounded and soft-spoken, floating in a single glass pill at the bottom of your thumb's reach. Type two sentences, pocket your phone, and 300 milliseconds later it's already saved locally inside your browser. No \"Save\" button to forget. No spinner pretending to talk to the cloud.",
+          "---",
+          "## What's Inside",
+          "- **Open straight to today's blank page:** No onboarding carousel or dashboard detour—you land directly inside a serif writing card with an optional title, a calm footer count, and a live `Saved locally` / `Saving…` / `Saved` status dot.\n- **Multiple notes on the same day:** A morning coffee reflection and a ten-minute park-bench thought don't need to be crammed together. Tap **New entry** and each note turns into its own quick-switch pill above the page.\n- **Jump anywhere in time:** Step backward or forward one day at a time, tap the date label itself to summon your device's native date picker, or hit the **Today** pill to snap straight back to the present.\n- **Calendar dots + instant search:** Open the **Entries** tab to flip on a clean month calendar marked with quiet sage dots on every day you wrote. Tap any date to filter it, or type any word—or a `YYYY-MM-DD` date—to pull up matching moments as you type.\n- **Side-by-side backup import review:** Export a full JSON snapshot, a readable Markdown archive (`.md`), or plain text (`.txt`) anytime. Better yet, when you import a JSON backup that overlaps with what's already on your device, Deer Diary opens a **Review backup import** diff window showing **On this device** next to **In backup file**—so you pick **Keep local**, **Use backup**, or **Keep both** per entry instead of blindly overwriting your memories.\n- **Day and night palettes built to match real rooms:** Switch in one tap between **Meadow Light** (warm `#F6F2E9` parchment and soft sage) and **Moonlit Moss** (deep `#151A17` forest-slate with lavender accents), or let **System** mode follow your phone's clock automatically.\n- **Readable on your terms:** Pick between three serif reading scales (**Compact** 15.5px, **Comfortable** 17.5px, **Relaxed** 20px), three date styles (**Long**, **Short**, **ISO**), and toggle the word and character count off if you just want empty margin around your sentences.\n- **Local storage snapshot without the creepiness:** Check how many entries, total words, and kilobytes your diary takes up right in Settings—alongside a built-in install card when you're ready to pin it to your home screen.",
+          "### Little Details You'll Notice",
+          "- **Zero flash on boot:** An inline pre-hydration script reads your theme and font scale before React mounts, so opening the diary at midnight never blinds you with a white flash.\n- **Saves even when you bail mid-sentence:** Changes auto-save 300ms after you pause typing *and* flush immediately when you switch tabs, hide the app, close the page, or press the Android/browser Back button.\n- **Polite updates & safety rails:** A quiet floating `Update ready` pill lets you choose **Refresh** or **Later** instead of reloading mid-thought, and every delete asks for confirmation first.\n- **Respectful motion & native feel:** Honors `prefers-reduced-motion: reduce`, styles thin rounded sage scrollbars, handles notch/home-bar safe areas, and includes an inline **Install App** guide for both Android/Chromium and iOS Safari (`Share → Add to Home Screen`).",
+          "---",
+          "## Zero-Friction Trust Bar",
+          "> **No account. No cloud. No trackers. Just your browser's own vault.**\n>\n> - **100% local IndexedDB storage** (`deer-diary-db`) — your writing never leaves your device unless you tap Export.\n> - **Works offline after first load** — cached locally by a Workbox service worker (`~73 KB` gzipped core app, under `400 KB` precached total).\n> - **Zero sign-up, zero ads, zero analytics SDKs** — no cookies chasing you, no remote database holding your archive hostage.\n> - **Plain, portable exports** — take everything out anytime as `.json`, `.md`, or `.txt`.\n> - **Installs cleanly to your home screen** — runs standalone with portrait-friendly safe-area spacing.",
+          "---",
+          "## Made For Moments Like This",
+          "- **On a shaky train with zero signal:** You just had a sharp realization between two stations. You tap the icon, write a crisp paragraph before the tunnel ends, and watch the little dot turn `Saved` without touching a single bar of LTE.\n- **At 11:45 PM when your brain won't switch off:** One tap flips the whole page into Moonlit Moss—no harsh glare, no feed trying to pull you into \"just one more scroll,\" just warm ivory serif lines waiting to hold the noise until morning.\n- **Moving phones without praying a cloud sync didn't eat a year:** You export one tiny `.json` file, open it on your new device, and even if you kept writing on both for a day, the conflict reviewer lays both versions side by side so nothing gets silently clobbered.",
+          "---",
+          "## Screenshot Walkthrough",
+          "![Active daily entry in Meadow Light with multiple entry chips and local autosave status](https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/01-hero.png)",
+          "**Open, write, breathe:** Classic serif prose on warm parchment, quick-switch chips for multiple notes on the same day, and automatic local saving with zero toolbar clutter.",
+          "![Entries archive with the interactive month calendar and sage dot markers open](https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/02-core-flow.png)\n**See your rhythm at a glance:** Toggle the month calendar inside Entries to spot every day marked with a quiet sage dot, then tap any date to filter straight to those notes.",
+          "![Review backup import modal comparing local and backup entries side by side](https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/03-standout-feature.png)\n**Import backups without holding your breath:** When a JSON backup collides with a local note, compare both versions side by side and pick *Keep local*, *Use backup*, or *Keep both*.",
+          "![Moonlit Moss dark theme active on the daily writing canvas](https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/04-theme-or-customization.png)\n**Built for midnight thoughts:** One tap flips the diary into Moonlit Moss—deep forest-slate, misty sage accents, and twilight lavender highlights that stay gentle in a dark room.",
+          "![Settings view displaying export formats, live local storage metrics, privacy guarantee, and install option](https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/05-payoff.png)\n**Your archive, in plain sight:** Export to JSON, Markdown, or TXT anytime, check your exact entry count and local kilobyte footprint, and install the app offline in one tap.",
+          "![Instant keyword search filtering entries inside Moonlit Moss dark mode](https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/06-instant-search.png)\n**Find that one sentence months later:** Live search scans titles, entry text, and `YYYY-MM-DD` dates instantaneously—all on your device, with zero server queries."
+        ],
+        "hi": [
+          "ऐप के बारे में पहला पैराग्राफ।"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/05-payoff.png",
+        "https://raw.githubusercontent.com/bp-atelier/deer-diary/main/storefront/06-instant-search.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-28",
+          "notes": {
+            "en": "Official release!",
+            "hi": ""
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Simple and fast!",
+            "hi": "सरल और तेज़!"
+          },
+          "author": "Reader"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/deer-diary"
     }
   ]
 }
