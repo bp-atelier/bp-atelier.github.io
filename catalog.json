@@ -69,10 +69,10 @@
         "en": "GitaZ",
         "hi": "गीताZ"
       },
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "releaseDate": "2026-12-27",
       "lastUpdated": "2026-12-28",
-      "fileSize": "1< MB",
+      "fileSize": ">1 MB",
       "badge": {
         "en": "New",
         "hi": "New"
@@ -90,12 +90,10 @@
       },
       "longDesc": {
         "en": [
-          "Radhe Radhe",
-          "<img src=\"https://github.com/bp-atelier/GitaZ/blob/main/storefront/credits.png\" alt=\"credits\">"
+          "Radhe Radhe"
         ],
         "hi": [
-          "राधे राधे",
-          "<img src=\"https://github.com/bp-atelier/GitaZ/blob/main/storefront/credits.png\" alt=\"credits\">"
+          "राधे राधे"
         ]
       },
       "images": [
@@ -113,7 +111,15 @@
           }
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "text": {
+            "en": "Nice verses to share as a story.",
+            "hi": "स्टोरी में शेयर करने के लिए अच्छे श्लोक हैं। "
+          },
+          "author": "BP"
+        }
+      ],
       "hidden": false,
       "syncedFrom": "bp-atelier/GitaZ"
     }
