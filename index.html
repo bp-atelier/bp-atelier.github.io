@@ -508,14 +508,26 @@
 
     .gallery-stage { padding: 4px; border-radius: calc(var(--radius-xl) + 2px); background: var(--gloss-ring); box-shadow: var(--shadow-float); }
     .gallery-main {
-      position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-xl);
-      overflow: hidden; background: var(--bg-chip); touch-action: pan-y; user-select: none;
+      position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-xl);
+      overflow: hidden; background: rgba(235, 228, 245, 0.72); touch-action: pan-y; user-select: none;
+      display: grid; place-items: center;
     }
-    .gallery-main img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+    [data-theme="dark"] .gallery-main { background: rgba(10, 7, 15, 0.85); }
+    .gallery-backdrop-img {
+      position: absolute; inset: -12%; width: 124%; height: 124%;
+      object-fit: cover; filter: blur(26px) saturate(1.15) brightness(0.92);
+      opacity: 0.42; pointer-events: none; z-index: 0;
+      transition: opacity 0.24s ease;
+    }
+    [data-theme="dark"] .gallery-backdrop-img { opacity: 0.34; filter: blur(28px) saturate(0.9) brightness(0.62); }
+    .gallery-main img.gallery-main-img {
+      position: relative; z-index: 2;
+      max-width: 100%; max-height: 100%; width: 100%; height: 100%;
+      object-fit: contain; display: block;
       transition: opacity 0.24s ease, transform 0.32s ease;
     }
-    .gallery-main img.is-swapping { opacity: 0.25; transform: scale(0.985); }
+    .gallery-main img.is-swapping { opacity: 0.2; transform: scale(0.985); }
+    .gallery-main .card-gloss-sheen { z-index: 3; }
     .gal-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
       width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55);
@@ -539,11 +551,12 @@
     }
     .gallery-thumbs::-webkit-scrollbar { display: none; }
     .thumb-btn {
-      width: 80px; height: 58px; padding: 0; border-radius: 13px; overflow: hidden;
+      width: 96px; height: 54px; padding: 0; border-radius: 11px; overflow: hidden;
       border: 2px solid transparent; background: var(--bg-chip); cursor: pointer; opacity: 0.62;
       transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease; flex-shrink: 0;
     }
-    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: contain; display: block; background: rgba(20,14,28,0.06); }
+    [data-theme="dark"] .thumb-btn img { background: rgba(0,0,0,0.28); }
     .thumb-btn.active { opacity: 1; border-color: var(--accent-1); transform: translateY(-2px); box-shadow: var(--shadow-card); }
     .thumb-scroll-btn {
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-subtle);
@@ -650,15 +663,56 @@
     .release-entry { padding: 12px 0; border-top: 1px dashed var(--border-subtle); }
     .release-entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-weight: 700; margin-bottom: 4px; }
 
-    /* Detailed description */
-    .detailed-desc { margin: 44px 0; max-width: 820px; }
+    /* Detailed description (Steam-style rich Markdown) */
+    .detailed-desc { margin: 44px 0; max-width: 860px; }
     .detailed-desc h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 18px; }
-    .detailed-desc p { font-size: 1.04rem; color: var(--ink-secondary); margin: 0 0 18px; }
-    .detail-showcase-img {
-      width: 100%; border-radius: var(--radius-xl); overflow: hidden;
-      padding: 3px; background: var(--gloss-ring); box-shadow: var(--shadow-card); margin: 22px 0;
+    .detailed-desc h3 { font-family: var(--font-display); font-size: clamp(1.22rem, 2.2vw, 1.55rem); margin: 28px 0 10px; color: var(--ink-primary); }
+    .detailed-desc h4 { font-family: var(--font-display); font-size: clamp(1.06rem, 1.8vw, 1.25rem); margin: 22px 0 8px; color: var(--ink-primary); }
+    .detailed-desc p { font-size: 1.04rem; color: var(--ink-secondary); margin: 0 0 16px; line-height: 1.68; }
+    .detailed-desc strong { color: var(--ink-primary); font-weight: 700; }
+    .detailed-desc em { font-style: italic; }
+    .detailed-desc a { color: var(--ink-primary); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent-2); text-underline-offset: 3px; }
+    .detailed-desc a:hover { color: #db4c93; }
+    [data-theme="dark"] .detailed-desc a { text-decoration-color: var(--accent-4); }
+    [data-theme="dark"] .detailed-desc a:hover { color: var(--accent-4); }
+    .detailed-desc ul, .detailed-desc ol { margin: 0 0 18px; padding-left: 24px; color: var(--ink-secondary); font-size: 1.02rem; }
+    .detailed-desc li { margin: 6px 0; line-height: 1.6; }
+    .detailed-desc code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
+      padding: 2px 7px; border-radius: 7px; background: var(--bg-chip);
+      border: 1px solid var(--border-subtle); color: var(--ink-primary);
     }
-    .detail-showcase-img img { width: 100%; height: auto; display: block; border-radius: calc(var(--radius-xl) - 2px); }
+    .detailed-desc .desc-quote {
+      margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--accent-1);
+      background: var(--bg-elevated); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--ink-secondary); font-style: italic;
+    }
+    .detailed-desc .desc-hr {
+      border: none; border-top: 1px dashed var(--border-subtle); margin: 26px 0;
+    }
+    .detail-showcase-figure {
+      margin: 22px auto; display: flex; flex-direction: column; align-items: center; max-width: 100%;
+    }
+    .detail-showcase-img {
+      width: fit-content; max-width: 100%; border-radius: var(--radius-xl); overflow: hidden;
+      padding: 3px; background: var(--gloss-ring); box-shadow: var(--shadow-card);
+    }
+    .detail-showcase-img img {
+      display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto;
+      border-radius: calc(var(--radius-xl) - 2px); object-fit: contain;
+    }
+    .detail-img-caption {
+      margin-top: 8px; font-size: 0.86rem; color: var(--ink-muted); text-align: center; max-width: 640px;
+    }
+    .desc-img-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; align-items: start; margin: 22px 0;
+    }
+    .desc-img-row .detail-showcase-figure { margin: 0 auto; }
+    .desc-inline-img {
+      max-width: 100%; max-height: 60vh; width: auto; height: auto;
+      border-radius: var(--radius-md); vertical-align: middle; margin: 4px 0;
+    }
 
     /* Floating Reviews */
     .floating-reviews-section { margin: 64px 0 20px; }
@@ -1344,6 +1398,139 @@
         } catch (e) {}
         return '#';
       }
+
+      /* Safe Steam-style Markdown renderer (escapes all HTML first) */
+      function formatInlineMd(raw) {
+        const tokens = [];
+        const stash = (html) => { tokens.push(html); return `\u0000${tokens.length - 1}\u0000`; };
+        let s = esc(raw);
+        // Inline code
+        s = s.replace(/`([^`\n]+)`/g, (_, code) => stash(`<code>${code}</code>`));
+        // Inline images ![alt](url)
+        s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
+          const clean = safeUrl(url.replace(/&amp;/g, '&'));
+          if (clean === '#') return '';
+          return stash(`<img class="desc-inline-img" src="${esc(clean)}" alt="${alt}" loading="lazy" />`);
+        });
+        // Links [text](url)
+        s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+          const clean = safeUrl(url.replace(/&amp;/g, '&'));
+          if (clean === '#') return label;
+          return stash(`<a href="${esc(clean)}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+        });
+        // Bold + Italic, Bold, Italic, Strikethrough
+        s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+        s = s.replace(/___([^_]+)___/g, '<strong><em>$1</em></strong>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+        s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=$|[\s.,;:!?)\]])/g, '$1<em>$2</em>');
+        s = s.replace(/(^|[\s(])_([^_\n]+)_(?=$|[\s.,;:!?)\]])/g, '$1<em>$2</em>');
+        s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+        // Restore stashed HTML tokens
+        s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => tokens[Number(i)] || '');
+        return s;
+      }
+
+      function renderImageFigure(alt, url) {
+        const clean = safeUrl(url);
+        if (clean === '#') return '';
+        const cap = alt && alt.trim() ? `<figcaption class="detail-img-caption">${esc(alt.trim())}</figcaption>` : '';
+        return `<figure class="detail-showcase-figure"><div class="detail-showcase-img"><img src="${esc(clean)}" alt="${esc(alt || '')}" loading="lazy" /></div>${cap}</figure>`;
+      }
+
+      function renderRichDesc(content) {
+        const text = Array.isArray(content) ? content.join('\n\n') : String(content || '');
+        const lines = text.replace(/\r\n/g, '\n').split('\n');
+        const out = [];
+        let i = 0;
+        const imgLineRe = /^\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*$/;
+        const ulRe = /^\s*[-*•]\s+(.+)$/;
+        const olRe = /^\s*\d+\.\s+(.+)$/;
+        const hRe = /^\s*(#{1,4})\s+(.+)$/;
+        const hrRe = /^\s*(?:---+|___+|\*\*\*+)\s*$/;
+        const quoteRe = /^\s*>\s?(.*)$/;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          if (!line.trim()) { i++; continue; }
+
+          // Horizontal rule
+          if (hrRe.test(line)) { out.push('<hr class="desc-hr" />'); i++; continue; }
+
+          // Headings (# to #### -> h3/h4 so page h2 remains dominant)
+          const hm = line.match(hRe);
+          if (hm) {
+            const tag = hm[1].length <= 2 ? 'h3' : 'h4';
+            out.push(`<${tag}>${formatInlineMd(hm[2].trim())}</${tag}>`);
+            i++; continue;
+          }
+
+          // Consecutive standalone image/GIF lines (1 = centered figure, 2+ = side-by-side grid)
+          if (imgLineRe.test(line)) {
+            const figs = [];
+            while (i < lines.length && imgLineRe.test(lines[i])) {
+              const m = lines[i].match(imgLineRe);
+              const fig = renderImageFigure(m[1], m[2]);
+              if (fig) figs.push(fig);
+              i++;
+            }
+            if (figs.length === 1) out.push(figs[0]);
+            else if (figs.length > 1) out.push(`<div class="desc-img-row">${figs.join('')}</div>`);
+            continue;
+          }
+
+          // Blockquote
+          if (quoteRe.test(line)) {
+            const qLines = [];
+            while (i < lines.length && quoteRe.test(lines[i])) {
+              qLines.push(lines[i].match(quoteRe)[1]);
+              i++;
+            }
+            out.push(`<blockquote class="desc-quote">${qLines.map(formatInlineMd).join('<br />')}</blockquote>`);
+            continue;
+          }
+
+          // Unordered list
+          if (ulRe.test(line)) {
+            const items = [];
+            while (i < lines.length && ulRe.test(lines[i])) {
+              items.push(`<li>${formatInlineMd(lines[i].match(ulRe)[1])}</li>`);
+              i++;
+            }
+            out.push(`<ul>${items.join('')}</ul>`);
+            continue;
+          }
+
+          // Ordered list
+          if (olRe.test(line)) {
+            const items = [];
+            while (i < lines.length && olRe.test(lines[i])) {
+              items.push(`<li>${formatInlineMd(lines[i].match(olRe)[1])}</li>`);
+              i++;
+            }
+            out.push(`<ol>${items.join('')}</ol>`);
+            continue;
+          }
+
+          // Regular paragraph
+          const pLines = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !hRe.test(lines[i]) &&
+            !hrRe.test(lines[i]) &&
+            !imgLineRe.test(lines[i]) &&
+            !quoteRe.test(lines[i]) &&
+            !ulRe.test(lines[i]) &&
+            !olRe.test(lines[i])
+          ) {
+            pLines.push(formatInlineMd(lines[i]));
+            i++;
+          }
+          if (pLines.length) out.push(`<p>${pLines.join('<br />')}</p>`);
+        }
+        return out.join('\n');
+      }
       function toast(msg) {
         const r = document.getElementById('toastRegion');
         const el = document.createElement('div');
@@ -1475,7 +1662,7 @@
           <article class="pwa-card-shell" data-open-slug="${esc(app.slug)}" tabindex="0" role="button" aria-label="${esc(loc(app.name))}">
             <div class="pwa-card">
               <div class="card-media">
-                <img src="${safeUrl((app.images && app.images[0]) || HERO_ART)}" alt="${esc(loc(app.name))}" loading="lazy" />
+                <img src="${safeUrl(app.thumbnail || (app.images && app.images[0]) || HERO_ART)}" alt="${esc(loc(app.name))}" loading="lazy" />
                 <div class="card-gloss-sheen"></div>
                 ${app.badge ? `<span class="card-badge">${esc(loc(app.badge))}</span>` : ''}
               </div>
@@ -1635,7 +1822,8 @@
               <div>
                 <div class="gallery-stage">
                   <div class="gallery-main" id="galleryMain">
-                    <img id="galleryMainImg" src="${safeUrl(images[state.galleryIdx])}" alt="${esc(loc(app.name))}" />
+                    <img id="galleryBackdropImg" class="gallery-backdrop-img" src="${safeUrl(images[state.galleryIdx])}" alt="" aria-hidden="true" />
+                    <img id="galleryMainImg" class="gallery-main-img" src="${safeUrl(images[state.galleryIdx])}" alt="${esc(loc(app.name))}" />
                     <div class="card-gloss-sheen"></div>
                     ${images.length > 1 ? `
                       <button type="button" class="gal-arrow gal-prev" id="galPrevBtn" aria-label="Previous image">‹</button>
@@ -1721,13 +1909,10 @@
             </section>
             ` : ''}
 
-            ${(loc(app.longDesc) && loc(app.longDesc).length) ? `
+            ${(loc(app.longDesc) && (Array.isArray(loc(app.longDesc)) ? loc(app.longDesc).length : String(loc(app.longDesc)).trim())) ? `
             <section class="detailed-desc">
               <h2>${t('detailedDescTitle')}</h2>
-              ${loc(app.longDesc).map((para, idx) => `
-                <p>${esc(para)}</p>
-                ${idx === 0 && images[1] ? `<div class="detail-showcase-img"><img src="${safeUrl(images[1])}" alt="" loading="lazy" /></div>` : ''}
-              `).join('')}
+              ${renderRichDesc(loc(app.longDesc))}
             </section>
             ` : ''}
 
@@ -1759,13 +1944,17 @@
         state.galleryIdx = wrapped;
 
         const imgEl = document.getElementById('galleryMainImg');
+        const bgEl = document.getElementById('galleryBackdropImg');
         const counterEl = document.getElementById('galCounter');
         const thumbsEl = document.getElementById('galleryThumbs');
 
         if (imgEl) {
           imgEl.classList.add('is-swapping');
+          if (bgEl) bgEl.style.opacity = '0.15';
           setTimeout(() => {
-            imgEl.src = safeUrl(images[wrapped]);
+            const nextSrc = safeUrl(images[wrapped]);
+            imgEl.src = nextSrc;
+            if (bgEl) { bgEl.src = nextSrc; bgEl.style.opacity = ''; }
             imgEl.classList.remove('is-swapping');
           }, 95);
         }
