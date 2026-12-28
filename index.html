@@ -1379,16 +1379,20 @@
         document.getElementById('footerSub').textContent = t('footerSub');
       }
 
+      function visibleApps() {
+        return state.catalog.apps.filter(a => !a.hidden);
+      }
+
       function collectAllTags() {
         const counts = {};
-        state.catalog.apps.forEach(a => (a.tags || []).forEach(tg => {
+        visibleApps().forEach(a => (a.tags || []).forEach(tg => {
           const k = tg.trim(); if (k) counts[k] = (counts[k] || 0) + 1;
         }));
         return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       }
 
       function getFilteredApps() {
-        let list = state.catalog.apps.slice();
+        let list = visibleApps().slice();
         const q = state.search.trim().toLowerCase();
         if (q) {
           list = list.filter(app => [app.name.en, app.name.hi, app.shortDesc.en, app.shortDesc.hi, (app.tags||[]).join(' ')].join(' ').toLowerCase().includes(q));
@@ -1596,7 +1600,7 @@
 
               <div class="tag-bar" id="tagBar" role="group" aria-label="Filter by tags">
                 <button type="button" class="tag-pill ${state.selectedTags.length === 0 ? 'active' : ''}" data-tag="__all">
-                  ${t('allTags')} <span class="tag-count">${state.catalog.apps.length}</span>
+                  ${t('allTags')} <span class="tag-count">${visibleApps().length}</span>
                 </button>
                 ${allTags.map(([tag, count]) => `
                   <button type="button" class="tag-pill ${state.selectedTags.includes(tag) ? 'active' : ''}" data-tag="${esc(tag)}">
@@ -1697,13 +1701,14 @@
               </div>
             </section>
 
+            ${(app.releaseNotes && app.releaseNotes.length) ? `
             <section class="release-accordion">
               <button type="button" class="accordion-trigger" id="releaseToggleBtn" aria-expanded="${state.releaseOpen}">
                 <span>✦ ${t('releaseNotesTitle')}</span>
                 <span id="releasePlusIcon" aria-hidden="true">${state.releaseOpen ? '−' : '+'}</span>
               </button>
               <div class="accordion-body" id="releaseBody" style="display:${state.releaseOpen ? 'flex' : 'none'};">
-                ${(app.releaseNotes || []).map(rn => `
+                ${app.releaseNotes.map(rn => `
                   <div class="release-entry">
                     <div class="release-entry-head">
                       <span>${esc(rn.version)}</span>
@@ -1714,14 +1719,17 @@
                 `).join('')}
               </div>
             </section>
+            ` : ''}
 
+            ${(loc(app.longDesc) && loc(app.longDesc).length) ? `
             <section class="detailed-desc">
               <h2>${t('detailedDescTitle')}</h2>
-              ${(loc(app.longDesc) || []).map((para, idx) => `
+              ${loc(app.longDesc).map((para, idx) => `
                 <p>${esc(para)}</p>
                 ${idx === 0 && images[1] ? `<div class="detail-showcase-img"><img src="${safeUrl(images[1])}" alt="" loading="lazy" /></div>` : ''}
               `).join('')}
             </section>
+            ` : ''}
 
             ${(app.reviews && app.reviews.length) ? `
               <section class="floating-reviews-section">
@@ -2117,11 +2125,12 @@
         document.getElementById('openInstallModalBtn').addEventListener('click', showInstallModal);
         document.getElementById('openQrShareBtn').addEventListener('click', () => showQrShareModal(app));
 
-        document.getElementById('releaseToggleBtn').addEventListener('click', () => {
+        const relToggle = document.getElementById('releaseToggleBtn');
+        if (relToggle) relToggle.addEventListener('click', () => {
           state.releaseOpen = !state.releaseOpen;
           document.getElementById('releaseBody').style.display = state.releaseOpen ? 'flex' : 'none';
           document.getElementById('releasePlusIcon').textContent = state.releaseOpen ? '−' : '+';
-          document.getElementById('releaseToggleBtn').setAttribute('aria-expanded', state.releaseOpen);
+          relToggle.setAttribute('aria-expanded', state.releaseOpen);
         });
       }
 
