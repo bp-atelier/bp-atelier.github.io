@@ -258,6 +258,112 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/deer-diary"
+    },
+    {
+      "slug": "pip-n-scale",
+      "name": {
+        "en": "Pip & Scale",
+        "hi": "पिप और स्केल"
+      },
+      "version": "v1.0.1",
+      "releaseDate": "2026-12-25",
+      "lastUpdated": "2026-12-29",
+      "fileSize": "671 KB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/measurement-converter/",
+      "githubUrl": "https://github.com/bp-atelier/measurement-converter",
+      "tags": [
+        "Offline-First",
+        "Utility",
+        "Measurement",
+        "Productivity",
+        "Education"
+      ],
+      "shortDesc": {
+        "en": "A cozy measurement converter with 42 categories, real-world comparisons, a tactile thermometer, and a guess game.",
+        "hi": "42 श्रेणियों, वास्तविक दुनिया के उदाहरणों, छूने योग्य थर्मामीटर और एक अनुमान लगाने वाले गेम के साथ, एक बेहतरीन मेज़रमेंट कनवर्टर।"
+      },
+      "longDesc": {
+        "en": [
+          "# Pip & Scale",
+          "**Unit conversions that actually feel nice to touch.**",
+          "You only wanted to know how many ounces are in 180 grams. Instead, you got three cookie pop-ups, an auto-playing video ad, and a calculator stuck in 2004. Open Pip & Scale and you're converting on the very first tap—no search engine, no banners, no waiting on a cell signal.",
+          "## Why It Hits Different",
+          "Most converters dump a plain gray number on screen and call it a day. Pip & Scale makes numbers click in your head. Type a value and watch the output roll softly into place with a faint shimmer, right above a \"Feels like\" badge that translates abstract math into things you can actually picture—grapes, sticks of butter, acoustic guitars, French baguettes, even the occasional capybara.",
+          "Drag the ruler slider to explore numbers by feel instead of retyping. Flip to Temperature and the gauge shifts from icy blue to mint to oven-hot coral as you slide. Turn on **Make a Guess**, blur out the answer, and test your instincts—nail it within 5% and confetti falls right across the card. It sounds ridiculously charming for a utility app, because it is.",
+          "## What's Inside",
+          "- **42 Categories Across 5 Domains:** Jump from everyday essentials (Weight, Length, Volume, Area, Temperature, Time) to Engineering & Physics, Digital & Computing, Electricity/Light/Chem, and Practical & Lifestyle—all searchable from a single quick modal.\n- **Real-World \"Feels Like\" Comparisons:** Instant gut-check context for Weight, Length, Volume, and Temperature so `22 °C` immediately reads as cozy room temperature and `4.5 g` feels like roughly a grape.\n- **Adaptive Tactile Ruler & Thermometer:** Scrub through values with dynamic tick marks, or drag the color-shifting `-40 °C` to `220 °C` thermometer gauge with proportional milestones in your active unit.\n- **3 Specialized Converters Built Right In:** Switch smoothly to **Number Bases & Roman Numerals** (Binary, Octal, Decimal, Hex, Roman), **Cooking & Baking** (ingredient-specific weight-to-volume ratios), and **Shoe Sizes** (Men's & Women's across US, UK, EU, IN, and foot cm).\n- **166 Currencies, Completely Offline:** Reference rates are bundled right inside the app (static snapshot dated 2026-12-25) so checking rough travel math works on an airplane with zero roaming data.\n- **Multi-Unit Live Grid:** Scroll just below the card to see every other unit in the category update simultaneously—tap any tile to promote it to your main target.\n- **Recipe Scale Multipliers (`×0.5`, `×2`, `×3`):** Halve, double, or triple Weight and Volume amounts in a single tap without touching the keyboard.\n- **Make a Guess Mode:** Hide the answer behind a blurred `???`, enter your estimate, and build a streak saved locally on your device—with tiered feedback and an 18-piece confetti burst when you hit spot on.",
+          "### Little Details You'll Notice",
+          "- **Smart Swap (`⇄`) swaps values too:** Flipping `100 USD → INR` rotates the button and turns the converted amount into your new input, so going back and forth never means retyping.\n- **Two carefully tuned themes:** Switch anytime between **Pastel Light** (airy lavender canvas with blush, sky, and mint glows) and **Serene Dim Dark** (soft charcoal-slate with moonlight contrast).\n- **Offline synthesized sound effects:** Tiny wooden ticks, swap whooshes, and gentle guess chimes are generated live via the Web Audio API—zero MP3 downloads required.\n- **Recent Pairs & instant polish:** Your last 5 conversions stay one tap away in a chip bar, dialogs close with `Escape`, and `prefers-reduced-motion` is respected throughout.",
+          "## Zero-Friction Trust Bar",
+          "> **100% client-side · Works offline · Zero tracking**\n> - No accounts, no login walls, no ads, no third-party analytics.\n> - Installs straight to your home screen as a lightweight PWA (`dist` precached via service worker).\n> - Preferences, recent pairs, and guess streaks stay strictly in your browser's `localStorage`.",
+          "## Made For Moments Like This",
+          "- **Mid-recipe with flour on your knuckles:** Type `120 g`, tap `×2` to double the batch, switch to **Cooking & Baking**, and skip doing mental fractions over a hot stove.\n- **Staring at a European oven dial:** Slide the thermometer to `180 °C`, see `356 °F` instantly, and watch the bar shift to baking warmth—even in a basement kitchen with zero signal.\n- **Settling a group-chat bet:** Flip on **Make a Guess**, hide `10 kg → ??? lb`, hand your phone to a friend, and watch confetti burst when they miraculously guess `22.05`.",
+          "## Screenshot Walkthrough",
+          "![Active weight conversion showing 4.5 g to 0.1587 oz with Feels like grape comparison, scale multipliers, and tactile ruler](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/01-hero.png)\n**Numbers you can picture:** Instant rolling conversions paired with a \"Feels like\" comparison, recipe multipliers, and a tactile ruler slider.",
+          "![Temperature conversion showing 180 °C to 356 °F with warm thermometer gauge and proportional milestone ticks](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/02-core-flow.png)\n**A thermometer you can drag:** Slide between `-40 °C` and `220 °C` with proportional ticks and live milestone labels in your chosen unit.",
+          "![Make a Guess mode active on 10 kg to lb with blurred ??? output and streak badge](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/03-standout-feature.png)\n**Turn quick math into a micro-game:** Hide the answer behind `???` and test your instincts against the clock—no timer pressure, just a streak counter.",
+          "![Serene Dim Dark theme showing 22 °C to 71.6 °F with cozy room temperature badge and lime thermometer pill](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/04-theme-or-customization.png)\n**Easy on midnight eyes:** Flip to Serene Dim Dark for velvety charcoal surfaces and gentle moonlight contrast.",
+          "![Make a Guess spot-on reveal showing 22.0462 lb, Bingo exact match message, Streak 1, and confetti burst](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/05-payoff.png)\n**Rewarding down to the decimal:** Nail a guess within 5% and watch the confetti drop as your streak climbs.",
+          "![All Categories modal showing 42 measurement categories organized across Everyday Essentials, Engineering & Physics, and Digital & Computing](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/06-categories.png)\n**42 categories, zero clutter:** Search across everyday, engineering, digital, electrical, and lifestyle units without leaving the page."
+        ],
+        "hi": [
+          "# पाइप एंड स्केल (Pip & Scale)",
+          "**ऐसे इकाई परिवर्तन जो स्पर्श करने में सुखद महसूस होते हैं।**",
+          "आपके पास सिर्फ यह जानना था कि 180 ग्राम में कितने औंस होते हैं। इसके बजाय, आपको तीन कुकी पॉप-अप्स, एक अपने आप चलता हुआ विज्ञापन वीडियो, और 2004 के कैलकुलेटर जैसे फंसाया हुआ कैलकुलेटर मिल गया। पाइप एंड स्केल खोलें और पहली ही टैप पर आप कन्वर्टिंग में हैं—कोई सर्च इंजन नहीं, कोई बैनर नहीं, और न ही मोबाइल सिग्नल पर इंतजार।",
+          "## यह सब कुछ अलग कैसे बनाता है?",
+          "अधिकांश कन्वर्टर स्क्रीन पर एक साधारण ग्रे संख्या डाल देते हैं और काम खत्म कर देते हैं। पाइप एंड स्केल संख्याओं को आपके दिमाग में 'क्लिक' होने का अनुभव कराता है। एक मान टाइप करें और देखें कि आउटपुट एक धुंधली चमक के साथ सुस्वास लेते हुए स्थिति में आ जाता है, ठीक एक \"लगता है?\" बैज के ऊपर जो अमूर्त गणित को आपको वास्तविक रूप से समझाई देने वाली चीजों में बदल देता है—अंगूर, बटर की छड़ें, अकोस्टिक गिटार, फ्रांसीसी बैगेट्स, और यहां तक कि कभी-कभी कैपिबारा।",
+          "स्केलर स्लाइडर को खींचकर महसूस के साथ नंबर्स को एक्सप्लोर करें, फिर से टाइप नहीं करना पड़ेगा। तापमान पर जाते हैं और गेज नीले (बर्फ) से मिंट तक और फिर ओवन की जलती हुई कर्नेल रंग में बदलता जाता है जैसे आप स्लाइड करते हैं। **Make a Guess** को चालू करें, उत्तर को धुंधला करके उसे छिपा दें और अपनी अंतर्दृष्टी पर परीक्षा लें—5% के भीतर ठिकाना लगा दें और कांफेटी सीधा कार्ड पर गिर पड़ती है। एक यूटिलिटी ऐप के लिए यह कहने लायक लगता है कि यह बहुत ही मजेदार लगता है, क्योंकि वह यही है।",
+          "## इसके अंदर क्या शामिल है?",
+          "- **5 डोमेन्स में 42 श्रेणियाँ:** हरदिवसीय आवश्यकताओं (वजन, लंबाई, आयतन, क्षेत्र, तापमान, समय) से इंजीनियरिंग और भौतिकी, डिजिटल और कंप्यूटिंग, विद्युत/रोशनी/रासायनिक, और व्यावहारिक और जीवनशैली तक कूदें—सब एक ही तेज़ मोडल (modal) से सर्च किया जा सकता है।\n- **वास्तविक दुनिया की \"लगता है?\" तुलनाएं:** वजन, लंबाई, आयतन और तापमान के लिए तुरंत अंतर्दृष्टी संदर्भ को देने के लिए ताकि `22 °C` तुरंत एक आरामदायक कमरे के तापमान की तरह दिखाई दे और `4.5 g` लगभग एक अंगूर जैसा महसूस हो।\n- **अनुकूलनशील स्पर्श-आधारित रूलेटर और थर्मोमीटर:** मानों को खींचकर जाँचें जो गतिशील टिक मार्क्स के साथ बदलते हैं, या `-40 °C` से `220 °C` तक का रंग-परिवर्तन थर्मोमीटर गेज को खींचें अपने सक्रिय यूनिट में मीलियां अनुपातिक रूप से।\n- **3 विशेष कन्वर्टर जो सीधे अंदर बने हैं:** आसानी से स्विच करें **Number Bases & Roman Numerals** (बिनाश, ओक्टेल्स, दशमलव, हेक्स, रोमन), **Cooking & Baking** (इन्ग्रिएडिएंट-विशिष्ट वजन-से-आयतन अनुपात) के लिए, और **Shoe Sizes** (पुरुषों और महिलाओं के US, UK, EU, IN, और फूट सेमी मीटर में)।\n- **166 मुद्राएं, पूरी तरह ऑफलाइन:** रेटरेफ़ एरोस सीधे ऐप के अंदर पैक किए गए हैं (स्थिर स्नैपशॉट dated 2026-12-25) ताकि हवाई जहाज पर रूमिंग डेटा के बिना भी खराब यात्रा गणित काम करता है।\n- **मल्टी-यूनिट लाइव ग्रिड:** कार्ड से ठीक नीचे स्क्रॉल करें और देखें कि कैटेगरी में दूसरा हर यूनिट एक साथ अपडेट हो रहा है—कोई टाइल को अपने मुख्य लक्ष्य बनाने के लिए क्लिक करें।\n- **पकाने के लिए स्केल गुणन (`×0.5`, `×2`, `×3`):** कीबोर्ड छूने के बिना सिर्फ एक टैप से वजन और आयतन राशियों को आधा, दोगुना या तिगुना करें।\n- **Make a Guess Mode:** उत्तर को धुंधला `???` के पीछे छिपाएं, अपनी अनुमानित राशि दर्ज करें और अपने डिवाइस पर स्थानीय रूप से सेव किए गए स्ट्रिक बनाएं—स्तरित फीडबैक और जब आप ठीक मारां 18-पीस कांफेटी बर्स्ट के साथ।",
+          "### ऐसे छोटे तपशील जो आपको दिखेंगे",
+          "- **स्मार्ट स्विप (`⇄`) वस्तुओं को भी बदलता है:** `100 USD → INR` को फ्लिप करने पर बटन घूम जाता है और कन्वर्टेड राशि आपकी नई इनपुट बन जाती है, इसलिए आगे-पीछे जाने का मतलब हमेशा रीटाइप नहीं होता।\n- **दो ध्यान से समायोजित थीम:** किसी भी समय **Pastel Light** (हल्की लैवेंडर कैनवास के साथ रोमांच, आसमान और मिंट की चमक) और **Serene Dim Dark** (सॉफ्ट चारकोल-स्लेट का रंग मूसिकन कॉन्ट्रास्ट के साथ) के बीच स्विच करें।\n- **ऑफलाइन सजीव ऑडियो इफेक्ट्स:** छोटे लकड़ी के टिक्स, वुश और हल्के अनुमान चिंगा वेब ऑडियो एपीआई के माध्यम से लाइव जेनरेट किए जाते हैं—कोई MP3 डाउनलोड की आवश्यकता नहीं है।\n- **हालिया जोड़े और तुरंत पॉलिश:** आपकी पिछली 5 कन्वर्सेशन एक टैप के दूरी पर एक चिप बार में रहती हैं, डायलॉग `Escape` के साथ बंद होते हैं, और सारा `prefers-reduced-motion` सम्मान दिया जाता है।",
+          "## शून्य-रोकड़ विश्वास बार (Trust Bar)",
+          "> **100% ग्राहक पक्ष · ऑफलाइन काम करता है · शून्य ट्रैकिंग**\n> - कोई खाते नहीं, कोई लॉगिन दीवार, कोई विज्ञापन, और न ही तीसरी पार्टी का विश्लेषण।\n> - सीधे अपने होम स्क्रीन पर हल्का PWA के रूप में इंस्टॉल होता है (`dist` प्री-कैशेड सर्विस वर्कर द्वारा)।\n> - पसंदें, हालिया जोड़े और अनुमान स्ट्रिक आपकी ब्राउज़र की `localStorage` में सख्ती से रहते हैं।",
+          "## ऐसे ही क्षणों के लिए बनाया गया है",
+          "- **फ्लॉवर अपने नाखूनों पर मध्य-पकवान:** `120 g` टाइप करें, `×2` पर क्लिक करें ताकि बैच दोबारा हो जाए, **Cooking & Baking** में स्विच करें, और गर्म स्टोव पर माइनेटल फ्रैक्शन करने को छोड़ दें।\n- **यूरोपीय ओवन डायल पर चिंतन:** थर्मोमीटर को `180 °C` तक खींचें, `356 °F` को तुरंत देखें और बार को बेकिंग गर्मजोशी के लिए बदलते रहने को देखें—सिग्नल शून्य होने वाले भीम-चमर में भी।\n- **ग्रुप-चैट बेट खत्म करना:** **Make a Guess** को फ्लिप करें, `10 kg → ??? lb` को धुंधला करें, अपने फोन को एक दोस्त को दें, और जब वे जादुई रूप से `22.05` अनुमान लगाते हैं तो कांफेटी बर्स्ट देखें।",
+          "## स्क्रीनशॉट वाकथ्रू",
+          "![एक्टिव वेट कन्वर्जन दिखाता है 4.5 g को 0.1587 औंस के साथ Feels like grape तुलना, स्केल मल्टीप्लायर्स और टैक्टाइल रूलर](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/01-hero.png)\n**आप जो संख्याएं ख्याल कर सकते हैं:** तुरंत रोलिंग कन्वर्सेशन जोड़े एक \"लगता है?\" तुलना के साथ, रेसिपी मल्टीप्लायर्स, और एक टैक्टाइल रूलर स्लाइडर।",
+          "![तापमान कन्वर्जन दिखाता है 180 °C को 356 °F के साथ गर्म थर्मोमीटर गेज और अनुपातिक मीलियां टिक](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/02-core-flow.png)\n**एक थर्मोमीटर जिसे आप खींच सकते हैं:** `-40 °C` और `220 °C` के बीच स्लाइड करें जहाँ अनुपातिक टिक और लाइव मीलियां लेबल अपने चुनी गई यूनिट में।",
+          "![Make a Guess मोड 10 kg से lb पर एक्टिव है धुंधला `???` आउटपुट के साथ स्ट्रिक बैज](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/03-standout-feature.png)\n**तेज़ गणित को एक माइक्रो-गेम में बदलें:** उत्तर को छिपाएं `???` के पीछे और अपनी अंतर्दृष्टी पर टेस्ट करें—कोई टाइमर दबाव, बस स्ट्रिक काउंटर।",
+          "![Serene Dim Dark थीम 22 °C को 71.6 °F दिखाता है आरामदायक कमरे के तापमान बैज और नींबू रंग थर्मोमीटर पिल के साथ](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/04-theme-or-customization.png)\n**रात की आंखों के लिए आसान:** रात के समय के लिए Serene Dim Dark फ्लिप करें सिल्क चारकोल सतह और मुलायम मूनलाइट कॉन्ट्रास्ट के साथ।",
+          "![Make a Guess बिल्कुल सही रीवल 22.0462 lb, Bingo exact match संदेश, Streak 1, और कांफेटी बर्स्ट](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/05-payoff.png)\n**दशमलव तक पुरस्कार:** एक अनुमान लगभग 5% के अंदर नॉइल करें और देखें कि कांफेटी ड्रॉप हो रहा है क्योंकि आपका स्ट्रिक बढ़ता है।",
+          "![सभी कैटेगरी मोडल दिखाता है 42 मेजरमेंट कैटेगरी जो Everyday Essentials, Engineering & Physics, और Digital & Computing में संगठित होते हैं](https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/06-categories.png)\n**42 श्रेणियाँ, शून्य क्लटर:** पेज छोड़ने के बिना हरदिवसीय, इंजीनियरिंग, डिजिटल, विद्युत और जीवनशैली यूनिट्स में सर्च करें।"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/05-payoff.png",
+        "https://raw.githubusercontent.com/bp-atelier/measurement-converter/main/storefront/06-categories.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.1",
+          "date": "2026-12-29",
+          "notes": {
+            "en": "Official release.",
+            "hi": ""
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Finally found a unit converter that doesn't bury me in ads. It works offline across 42 categories, even compares weights to grapes and cats, and has a little Make a Guess mode with confetti.",
+            "hi": "आखिरकार मुझे एक ऐसा यूनिट कन्वर्टर मिल गया जो विज्ञापनों से परेशान नहीं करता। यह 42 श्रेणियों में ऑफलाइन काम करता है, यहां तक ​​कि अंगूर और बिल्लियों से वजन की तुलना भी करता है, और इसमें रंगीन कागज के टुकड़ों के साथ एक छोटा सा 'अनुमान लगाओ' मोड भी है।"
+          },
+          "author": "Suman"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/measurement-converter"
     }
   ]
 }
