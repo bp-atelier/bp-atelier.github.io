@@ -472,6 +472,106 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/shor"
+    },
+    {
+      "slug": "morse-flash",
+      "name": {
+        "en": "Morse Flash",
+        "hi": "Morse Flash"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-27",
+      "lastUpdated": "2026-12-29",
+      "fileSize": "526 KB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/Morse-Flash/",
+      "githubUrl": "https://github.com/bp-atelier/Morse-Flash",
+      "tags": [
+        "Offline-First",
+        "Utilities",
+        "Morse Code",
+        "Flashlight",
+        "PWA",
+        "Emergency"
+      ],
+      "shortDesc": {
+        "en": "Offline Morse code transmitter synced across flashlight, screen strobe, audio, and haptics—zero ads, zero login.",
+        "hi": "ऑफ़लाइन मोर्स कोड ट्रांसमीटर: फ्लैशलाइट, स्क्रीन स्ट्रोब, साउंड और वाइब्रेशन के साथ—बिना ऐड और बिना लॉगिन।"
+      },
+      "longDesc": {
+        "en": [
+          "# Morse Flash — Turn any phone into a Morse transmitter",
+          "Most flashlight apps just turn a light on and off, and most Morse code apps bury a basic converter under ads, pop-ups, and bloated menus. **Morse Flash** skips the junk: type a message, hit Transmit, and fire off ITU-standard Morse across your camera LED, screen strobe, speaker, and vibration motor—all locked to a single precision clock.",
+          "## Why It Hits Different",
+          "You press the big gold Transmit button and immediately feel the rhythm. Instead of sloppy browser timers that drift after two seconds, a Web Audio lookahead clock keeps every dot, dash, light pulse, sine-wave beep, and haptic buzz dead-tight. It feels less like a webpage and more like a pocket field instrument—with three built-in looks that shift from Dim Gothic dark, to crisp Pastel Gloss light, to a pitch-black Night Ops red-shift mode that won't wreck your night vision.",
+          "## What's Inside",
+          "- **Four Outputs, One Clock:** Toggle **Light** (hardware camera LED torch), **Screen** (full-screen strobe in White, Amber, or Red), **Sound** (clean sine-wave tone), and **Vibrate** (Off / Crisp / Strong) independently—mix them however you need.\n- **Live Signal Controls (5–30 WPM):** Slide speed from slow beginner learning (`5 WPM`) up to brisk (`30 WPM`) using standard PARIS timing, even mid-transmission. Dial in **Volume** (`0–100%`) and **Pitch** (`300–1000 Hz`) on the fly.\n- **Manual Telegraph Key:** Switch to the **Telegraph Key** tab, press and hold (or use Space/Enter), and tap out Morse yourself. It auto-decodes dots and dashes into plain text in real time and lets you send the decoded message straight back to the transmitter.\n- **Tap-to-Preview Reference Guide:** Browse **Signals** (`SOS`, `CQ`, `MAYDAY`, `HELP`, `K`, `R`, `QSL`, `73`), **A–Z**, **0–9**, and **Symbols**. Tap any tile to immediately flash and hear that character.\n- **Quick Presets & Secret Blink Links:** One-tap starter chips (`SOS`, `HELP`, `BRB`, `FOOD`, `COME HERE`, `BATTERY LOW`, `GG`), plus up to 50 custom presets saved locally on your phone. Hit **Share Secret Blink** to generate a zero-backend `#m=...` link that opens masked in **Decode Challenge** mode so a friend has to watch the blinks and guess the message.",
+          "### Little Details You'll Notice",
+          "- **Flash-Free Theme Boot:** Your last theme (`Light`, `Dark`, or `Night Ops`) applies before the first paint—no blinding white flash when opening it in the dark.\n- **Live Safety Guardrail:** Turn on **Repeat** above `15 WPM` and the app surfaces a quiet safety reminder for photosensitive eyes and warming camera LEDs.\n- **Karakoe-Style Preview:** Every character and dot/dash lights up in sync with a live progress bar and elapsed timer, so you can read the rhythm as it transmits.\n- **Auto-Stop on Background:** Minimize the app or switch tabs and it immediately kills the torch, strobe, tone, and vibration—no runaway battery drain.",
+          "## Built for Zero Friction",
+          "- **100% Offline-First:** Installs straight to your home screen as a PWA and works without cell signal.\n- **No Login, No Ads, No Tracking:** Zero accounts, zero analytics, zero external fonts or scripts.\n- **Local-Only Data:** Your settings and saved presets stay in your browser storage—never sent anywhere.\n- **Lightweight & Deterministic:** Built on standard ITU Morse and PARIS timing (`1200 / WPM ms` per dot).",
+          "## Made For Moments Like This",
+          "1. **Camping or power-cut night:** Flip into **Night Ops** red-shift mode, tap `SOS` or `HELP`, and trigger Repeat without blinding everyone in the tent.\n2. **Signaling across a noisy room:** Turn off Sound, flick on Screen Strobe (Amber or White), and flash `COME HERE` or `FOOD` to a friend across the crowd.\n3. **Sending a nerdy inside joke:** Type a hidden message, hit **Share Secret Blink**, and drop the link in a group chat to watch your friends try to crack it in Decode Challenge mode.",
+          "## Screenshot Walkthrough",
+          "![Transmit screen in Dark theme with active SOS Morse preview, output toggles, and live signal controls](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/01-hero.png)",
+          "![Reference Guide showing tap-to-preview emergency signals including SOS, CQ, MAYDAY, and HELP](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/02-core-flow.png)",
+          "![Manual Telegraph Key tab decoding live taps into plain text with current dot-dash buffer](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/03-standout-feature.png)",
+          "![Light theme showing full Signal Controls, Vibration intensity, Strobe Color, Quick Presets, and Share Secret Blink](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/04-theme-or-customization.png)",
+          "![Night Ops red-shift theme with masked Decode Challenge mode from a shared Secret Blink link](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/05-payoff.png)"
+        ],
+        "hi": [
+          "# Morse Flash — किसी भी फ़ोन को बनाओ असली मोर्स ट्रांसमीटर",
+          "ज़्यादातर फ्लैशलाइट ऐप बस लाइट ऑन-ऑफ़ करते हैं, और ज़्यादातर मोर्स कोड ऐप में ऐड्स, पॉप-अप्स और फालतू मेन्यू का ढेर होता है। **Morse Flash** सीधा मुद्दे पर आता है: मैसेज टाइप करो, Transmit दबाओ, और कैमरा LED, स्क्रीन स्ट्रोब, साउंड और वाइब्रेशन—सब कुछ एक सटीक टाइमिंग के साथ सिंक होकर चलने लगता है।",
+          "## ये बाक़ी ऐप्स से अलग क्यों लगता है",
+          "बड़ा गोल्ड Transmit बटन दबाते ही रिदम हाथ में महसूस होता है। सस्ते ब्राउज़र टाइमर दो सेकंड बाद आगे-पीछे हो जाते हैं, लेकिन इसमें Web Audio lookahead क्लॉक हर डॉट, डैश, लाइट फ्लैश, बीप और वाइब्रेशन को बिल्कुल टाइट सिंक रखती है। ऊपर से तीन थीम्स मिलती हैं—डार्क (Dim Gothic), लाइट (Pastel Gloss), और रात के लिए एकदम डार्क **Night Ops** रेड-शिफ़्ट मोड, जो अंधेरे में आँखें नहीं चौंधियाता।",
+          "## अंदर क्या-क्या है",
+          "- **चार आउटपुट, एक क्लॉक:** **Light** (कैमरा LED टॉर्च), **Screen** (White, Amber या Red फुल-स्क्रीन स्ट्रोब), **Sound** (साफ़ sine-wave टोन), और **Vibrate** (Off / Crisp / Strong) को अपनी ज़रूरत के हिसाब से अलग-अलग ऑन/ऑफ़ करो।\n- **लाइव सिग्नल सेटिंग्स (5–30 WPM):** ट्रांसमिशन के बीच में ही स्पीड स्लो (`5 WPM`) से फ़ास्ट (`30 WPM`) करो। **Volume** (`0–100%`) और **Pitch** (`300–1000 Hz`) भी तुरंत एडजस्ट होते हैं।\n- **मैनुअल Telegraph Key:** **Telegraph Key** टैब खोलो, की को दबाकर रखो (या Space/Enter दबाओ) और ख़ुद मोर्स टैप करो। ये लाइव डॉट-डैश को टेक्स्ट में डिकोड करता है और एक टैप में वापस ट्रांसमीटर में भेज देता है।\n- **टैप करके सुनने वाला Guide:** **Signals** (`SOS`, `CQ`, `MAYDAY`, `HELP`, `K`, `R`, `QSL`, `73`), **A–Z**, **0–9**, और **Symbols** ब्राउज़ करो। किसी भी टाइल पर टैप करो—वो तुरंत फ्लैश और साउंड के साथ प्ले हो जाएगी।\n- **Quick Presets और Secret Blink लिंक:** वन-टैप चिप्स (`SOS`, `HELP`, `BRB`, `FOOD`, `COME HERE`, `BATTERY LOW`, `GG`), साथ में अपने 50 कस्टम प्रीसेट्स फ़ोन में सेव करो। **Share Secret Blink** से बिना किसी सर्वर वाला `#m=...` लिंक बनता है, जो **Decode Challenge** मोड में छिपकर खुलता है—दोस्त फ्लैश देखकर मैसेज गेस करेंगे!",
+          "### छोटे डिटेल्स जो नोटिस होंगे",
+          "- **बिना फ्लैश के थीम लोड:** आपकी पिछली थीम (`Light`, `Dark`, या `Night Ops`) स्क्रीन पेंट होने से पहले सेट होती है—रात में ऐप खोलो तो अचानक सफ़ेद स्क्रीन नहीं चुभती।\n- **लाइव सेफ़्टी अलर्ट:** `15 WPM` से ऊपर **Repeat** ऑन करने पर ऐप ख़ुद आँखों और गरम होती LED के लिए एक छोटा रिमाइंडर दिखाता है।\n- **सिंक प्रिव्यू और प्रोग्रेस बार:** हर अक्षर और डॉट/डैश चलते समय हाइलाइट होता है, नीचे लाइव टाइमर भी चलता है।\n- **बैकग्राउंड में ऑटो-स्टॉप:** टैब बदलो या ऐप मिनिमाइज़ करो—टॉर्च, स्ट्रोब, साउंड और वाइब्रेशन तुरंत बंद हो जाते हैं।",
+          "## ज़ीरो झंझट, पूरा भरोसा",
+          "- **100% ऑफ़लाइन काम करता है:** होम स्क्रीन पर PWA की तरह इंस्टॉल करो और बिना नेटवर्क चलाओ।\n- **कोई लॉगिन, ऐड या ट्रैकिंग नहीं:** न अकाउंट चाहिए, न कोई एनालिटिक्स, न बाहर की कोई स्क्रिप्ट या फ़ॉन्ट।\n- **डेटा सिर्फ़ आपके फ़ोन में:** सेटिंग्स और प्रीसेट्स सिर्फ़ ब्राउज़र की लोकल स्टोरेज में रहते हैं।\n- **सटीक ITU स्टैंडर्ड:** असली PARIS टाइमिंग (`1200 / WPM ms` प्रति डॉट)।",
+          "## किन मोमेंट्स के लिए बना है",
+          "1. **कैंपिंग या लाइट जाने पर:** **Night Ops** रेड-शिफ़्ट मोड ऑन करो, `SOS` या `HELP` टैप करो और बिना आँखें चौंधियाए सिग्नल दो।\n2. **शोर-शराबे वाली जगह में:** साउंड बंद करो, Amber या White **Screen Strobe** ऑन करो और भीड़ के उस पार दोस्त को `COME HERE` या `FOOD` फ्लैश करो।\n3. **ग्रुप चैट में मज़ेदार सीक्रेट:** कोई मैसेज लिखो, **Share Secret Blink** दबाओ और लिंक भेज दो—देखो कौन सही डिकोड करता है!",
+          "## स्क्रीनशॉट्स की झलक",
+          "![डार्क थीम में एक्टिव SOS प्रिव्यू, आउटपुट टॉगल्स और सिग्नल कंट्रोल्स के साथ मुख्य स्क्रीन](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/01-hero.png)",
+          "![रेफ़रेंस गाइड जिसमें SOS, CQ, MAYDAY और HELP जैसे सिग्नल एक टैप में प्ले होते हैं](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/02-core-flow.png)",
+          "![मैनुअल Telegraph Key टैब जो आपके टैप्स को तुरंत टेक्स्ट में डिकोड करता है](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/03-standout-feature.png)",
+          "![लाइट थीम में पूरी सिग्नल सेटिंग्स, वाइब्रेशन, स्ट्रोब कलर, क्विक प्रीसेट्स और शेयर सीक्रेट ब्लिंक](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/04-theme-or-customization.png)",
+          "![Night Ops रेड-शिफ़्ट थीम में मास्क्ड Decode Challenge मोड](https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/05-payoff.png)"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/Morse-Flash/main/storefront/05-payoff.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-27",
+          "notes": {
+            "en": "Initial public launch with synchronized LED/screen/audio/haptic transmission, manual telegraph key decoder, reference guide, 3 themes, and shareable Secret Blink links.",
+            "hi": "पहला पब्लिक लॉन्च: LED/स्क्रीन/साउंड/वाइब्रेशन सिंक ट्रांसमिशन, मैनुअल टेलीग्राफ़ की डिकोडर, रेफ़रेंस गाइड, 3 थीम्स और शेयर करने वाले Secret Blink लिंक के साथ।"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Cleanest Morse app I've tried. No ads, tight timing, and the Secret Blink challenge links are unexpectedly fun.",
+            "hi": "एकदम साफ़-सुथरा मोर्स ऐप है—कोई ऐड नहीं, टाइमिंग कमाल की है, और Secret Blink चैलेंज लिंक दोस्तों के साथ काफ़ी मज़ेदार हैं।"
+          },
+          "author": "BP Atelier"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/Morse-Flash"
     }
   ]
 }
