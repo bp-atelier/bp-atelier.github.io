@@ -364,6 +364,108 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/measurement-converter"
+    },
+    {
+      "slug": "shor",
+      "name": {
+        "en": "Shor",
+        "hi": "शोर"
+      },
+      "version": "v1.0.1",
+      "releaseDate": "2026-12-27",
+      "lastUpdated": "2026-12-29",
+      "fileSize": "433 KB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/shor/",
+      "githubUrl": "https://github.com/bp-atelier/shor",
+      "tags": [
+        "Offline-First",
+        "Utility",
+        "Tools",
+        "Health & Wellness"
+      ],
+      "shortDesc": {
+        "en": "A calm, offline dBA noise meter with live sparklines, FFT spectrum mode, calibration, alerts, and Hindi/English UI—no ads or sign-up.",
+        "hi": "एक शांत, ऑफ़लाइन dBA नॉइज़ मीटर, जिसमें लाइव स्पार्कलाइन्स, FFT स्पेक्ट्रम मोड, कैलिब्रेशन, अलर्ट और हिंदी/अंग्रेज़ी UI की सुविधा है—इसमें कोई विज्ञापन या साइन-अप नहीं है।"
+      },
+      "longDesc": {
+        "en": [
+          "# Shor — Check the noise without waking the ad farm",
+          "Most sound meter apps make you sit through a banner ad, dismiss a pro-upgrade popup, and wonder why a decibel checker wants internet access and an account. **Shor** opens straight to a calm, honest radial gauge, taps your mic only while you're measuring, and keeps every byte of audio inside your device's memory.",
+          "---",
+          "### Why It Hits Different",
+          "Tap **Start Measuring** and the 270° dial comes alive immediately—no splash screen, no login wall, no \"rate us\" ambush. Sound is filtered through a lightweight IEC A-weighting cascade with fast-attack, slow-release smoothing, so sudden claps or mixer spikes register right away without turning the readout into jittery slot-machine numbers.",
+          "As the room shifts, the entire gauge, live status dot, and scrolling 60-bar sparkline quietly shift through four human-readable zones: **Quiet** (emerald), **Moderate** (steel blue), **Loud** (warm amber), and **Harmful** (coral red). Cross your chosen alert threshold and the card border pulses red with a subtle vibration buzz—you notice it from across the desk without staring at the screen.",
+          "---",
+          "### What's Inside",
+          "- **Instant dBA gauge with plain-English context:** Shows live estimated dBA alongside real-world anchors—*\"Quiet room / Library\"*, *\"Normal conversation\"*, *\"Heavy traffic / Mixer\"*, or *\"Very loud / Harmful\"*—plus short guidance tips so numbers actually mean something.\n- **Live MIN / AVG / PEAK session tracking:** Settles disputes and tracks room drift over time with rock-steady `tabular-nums` alignment that never shifts left and right as digits change.\n- **Scrolling 60-bar history sparkline:** Faint reference lines at 45, 70, and 85 dBA let you watch a quiet room spike and settle at a glance.\n- **Hidden live FFT spectrum mode:** Flip one switch in Settings (*\"Show live frequency spectrum\"*) to swap the sparkline for a crisp 48-bar live frequency visualizer.\n- **One-tap English & Hindi (हिंदी) UI:** Built with Devanagari font support (`Noto Sans Devanagari`) so every label, zone tip, and snapshot placeholder feels native in both languages.\n- **Light & Dark themes that match the room:** Switch between crisp daylight paper (`#F6F7FB`) and quiet obsidian dark (`#0E1015`)—complete with dynamic browser theme-color syncing.\n- **Saved Snapshots stored locally:** Freeze a session's average, minimum, peak, and zone with a custom label like *\"Ceiling fan (speed 3)\"* or *\"Evening balcony traffic\"*. Holds up to 100 entries on-device with one-tap delete or clear-all.\n- **Mic calibration offset (`-20` to `+20 dB`):** Phone mics vary wildly by model. Shor admits it up front and gives you a manual slider to align against a quiet room (~30 dB) or reference meter.\n- **Custom visual & haptic alerts (`50` to `100 dBA`):** Pick your personal cutoff; when crossed while listening, Shor pulses the frame red and sends a debounced vibration nudge every 3 seconds.",
+          "#### Little Details You'll Notice",
+          "- **Raw microphone pipeline:** Explicitly disables `echoCancellation`, `noiseSuppression`, and `autoGainControl` so your browser doesn't quietly \"clean up\" the very noise you're trying to measure.\n- **Automatic Screen Wake Lock:** Keeps your phone screen awake while you're actively measuring and releases the lock the moment you pause or switch tabs.\n- **Safe hardware release:** Hide the tab or lock your phone and Shor automatically pauses the measurement, disconnects the `AudioContext`, and releases your microphone track.\n- **Bilingual care & honest disclaimers:** Even the Settings and About sheets tell you clearly when vibration isn't supported on a browser and why phone mics aren't lab-calibrated SPL hardware.",
+          "---",
+          "> **Zero-Friction Trust Bar**\n>\n> - **100% client-side audio:** Sound is analyzed live in memory and never recorded, saved, or uploaded anywhere.\n> - **Offline-first PWA:** Precached assets run smoothly even with airplane mode on after your first visit.\n> - **No account, no ads, no trackers:** Zero analytics scripts, zero login walls, zero popups.\n> - **Local data ownership:** Settings and up to 100 snapshots live strictly in your browser's `localStorage`.\n> - **Open-source (FOSS):** Inspect every line on [GitHub](https://github.com/bp-atelier/shor). Built by BP Atelier.",
+          "---",
+          "### Made For Moments Like This",
+          "- **The \"is my fan actually getting louder?\" test:** Save a snapshot at speed 1, speed 3, and speed 5. Compare the real numbers in your history list instead of guessing.\n- **Checking a noisy balcony or street-facing flat before signing the lease:** Stand by the open window for ten seconds during rush hour, save *\"Balcony 6 PM\"*, and you have receipts you can actually remember later.\n- **Parents, teachers, and shared-flat roommates:** Switch on Hindi or English, set the alert threshold to 80 dBA, and let the subtle red border pulse do the gentle *\"hey, maybe turn it down a notch\"* work for you.",
+          "---",
+          "### Screenshot Walkthrough",
+          "![Shor live light-mode gauge measuring normal conversation at 46 dBA with color-coded sparkline](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/01-hero.png)\n*Open it, tap once, and get a calm, readable room check with live MIN/AVG/PEAK stats and a scrolling history bar.*",
+          "![Shor crossing the 80 dBA alert threshold with red border pulse and harmful zone warning](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/02-core-flow.png)\n*Cross your alert limit and the gauge, tip, and pulsing red frame warn you immediately—plus a gentle vibration nudge on supported phones.*",
+          "![Shor running in Hindi mode with the live 48-bar FFT frequency spectrum enabled](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/03-standout-feature.png)\n*Flip to Hindi (हिंदी) in one tap and swap the sparkline for a live 48-bar frequency spectrum visualizer.*",
+          "![Shor Dark Mode displaying the Settings modal with calibration offset, alerts, haptics, and spectrum toggles](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/04-theme-or-customization.png)\n*Dial in mic calibration (`-20` to `+20 dB`), set your alert ceiling, or toggle haptics and Pro spectrum view in quiet Dark Mode.*",
+          "![Shor Saved Snapshots history list displaying labeled kitchen mixer, balcony traffic, ceiling fan, and bedroom readings](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/05-payoff.png)\n*Save labeled moments directly on your device—color-coded by zone with timestamps, MIN/PEAK context, and zero cloud sync.*"
+        ],
+        "hi": [
+          "# शोर — विज्ञापनों के बिना, आसपास की आवाज़ नापने का सीधा तरीका",
+          "ज़्यादातर साउंड मीटर ऐप्स खोलते ही बैनर ऐड, प्रो-प्लान का पॉपअप और इंटरनेट/अकाउंट की माँग सामने आ जाती है — और मन में यह सवाल भी रहता है कि कहीं यह चुपचाप माइक से रिकॉर्डिंग तो नहीं कर रहा। **शोर** सीधे एक शांत, साफ़ डायल पर खुलता है, माइक केवल तभी इस्तेमाल करता है जब आप माप रहे होते हैं, और आवाज़ का हर हिस्सा आपके फ़ोन की मेमोरी तक ही सीमित रहता है।",
+          "---",
+          "### इसे इस्तेमाल करने का एहसास ही अलग है",
+          "**मापना शुरू करें** पर टैप करते ही 270° का डायल तुरंत हरकत में आ जाता है — न कोई स्प्लैश स्क्रीन, न लॉगिन की दीवार, न \"हमें रेट करें\" वाला झंझट। आवाज़ को हल्के IEC A-वेटिंग फ़िल्टर और फ़ास्ट-अटैक, स्लो-रिलीज़ स्मूथिंग से गुज़ारा जाता है, ताकि ताली या मिक्सर जैसा तेज़ झटका तुरंत पकड़ में आए, लेकिन नंबर लॉटरी मशीन की तरह इधर-उधर न उछलें।",
+          "जैसे-जैसे कमरे का माहौल बदलता है, पूरा डायल, लाइव स्टेटस डॉट और नीचे चलती 60 बार वाली स्पार्कलाइन चार साफ़ रंगों में ढल जाती है: **शांत** (हरा), **सामान्य** (नीला), **तेज़** (पीला/एम्बर) और **नुकसानदायक** (लाल)। जैसे ही आवाज़ आपकी तय सीमा पार करती है, कार्ड का बॉर्डर लाल रंग में धड़कता है और फ़ोन हल्का वाइब्रेट करता है — स्क्रीन को घूरते रहने की ज़रूरत नहीं।",
+          "---",
+          "### अंदर क्या-क्या है",
+          "- **सीधा dBA डायल और आम भाषा में मतलब:** सिर्फ़ नंबर नहीं, बल्कि साथ में साफ़ संदर्भ भी — *\"शांत कमरा / पुस्तकालय\"*, *\"सामान्य बातचीत\"*, *\"भारी ट्रैफ़िक / मिक्सर\"*, या *\"बहुत तेज़ / नुकसानदायक\"* — ताकि पहली नज़र में बात समझ आ जाए।\n- **लाइव MIN / AVG / PEAK रिकॉर्ड:** समय के साथ आवाज़ कितनी बदली, यह साफ़ `tabular-nums` अंकों में दिखता है — नंबर बदलते वक़्त अपनी जगह से बिल्कुल नहीं हिलते।\n- **60 बार वाली लाइव स्पार्कलाइन:** 45, 70 और 85 dBA की हल्की रेफ़रेंस लाइनों से एक नज़र में दिखता है कि कमरा कब शांत था और कब शोर बढ़ा।\n- **छिपा हुआ लाइव FFT स्पेक्ट्रम मोड:** सेटिंग्स में *\"लाइव फ़्रीक्वेंसी स्पेक्ट्रम दिखाएँ\"* चालू करें और स्पार्कलाइन की जगह 48 बार वाला लाइव फ़्रीक्वेंसी विज़ुअलाइज़र देखें।\n- **एक टैप में हिंदी और अंग्रेज़ी:** `Noto Sans Devanagari` के साथ पूरा इंटरफ़ेस — लेबल, टिप्स और प्लेसहोल्डर — दोनों भाषाओं में सहज दिखता है।\n- **कमरे के हिसाब से लाइट और डार्क मोड:** दिन की रोशनी के लिए साफ़ लाइट थीम (`#F6F7FB`) और रात के लिए आँखों को सुकून देने वाली डार्क थीम (`#0E1015`) — ब्राउज़र का थीम-कलर भी अपने-आप बदलता है।\n- **लोकल रिकॉर्ड सहेजें (Saved Snapshots):** किसी भी सत्र का औसत, न्यूनतम, अधिकतम और ज़ोन अपने मनचाहे नाम के साथ सेव करें — जैसे *\"पंखा स्पीड 3\"* या *\"शाम की बालकनी का ट्रैफ़िक\"*। फ़ोन पर 100 तक रिकॉर्ड रखे जा सकते हैं; चाहें तो एक-एक करके या एक साथ हटा दें।\n- **माइक कैलिब्रेशन ऑफ़सेट (`-20` से `+20 dB`):** हर फ़ोन का माइक अलग होता है। शोर यह बात साफ़ मानता है और सेटिंग्स में एक स्लाइडर देता है ताकि आप शांत कमरे (~30 dB) या किसी रेफ़रेंस मीटर से मिलान कर सकें।\n- **कस्टम विज़ुअल और वाइब्रेशन अलर्ट (`50` से `100 dBA`):** अपनी सीमा तय करें; उसके पार जाते ही कार्ड का बॉर्डर लाल चमकता है और सपोर्टेड डिवाइस पर हर 3 सेकंड में हल्का वाइब्रेशन मिलता है।",
+          "#### बारीक चीज़ें जो इस्तेमाल में दिखती हैं",
+          "- **रॉ माइक्रोफ़ोन पाइपलाइन:** `echoCancellation`, `noiseSuppression` और `autoGainControl` को जानबूझकर बंद रखा गया है, ताकि ब्राउज़र उसी शोर को \"सुधार\" न दे जिसे आप नापना चाहते हैं।\n- **अपने-आप स्क्रीन वेक लॉक:** माप चलते समय फ़ोन की स्क्रीन बंद नहीं होती, और रोकते ही लॉक हट जाता है।\n- **माइक का सुरक्षित रिलीज़:** टैब छिपते या फ़ोन लॉक होते ही माप अपने-आप रुक जाता है, `AudioContext` बंद होता है और माइक रिलीज़ कर दिया जाता है।\n- **साफ़ और ईमानदार जानकारी:** जिस ब्राउज़र में वाइब्रेशन सपोर्ट नहीं होता, वहाँ सेटिंग्स में साफ़ लिखा दिखता है; और About सेक्शन में स्पष्ट बताया गया है कि फ़ोन का माइक लैब-कैलिब्रेटेड SPL मीटर नहीं है।",
+          "---",
+          "> **भरोसे की सीधी बात**\n>\n> - **100% डिवाइस पर प्रोसेसिंग:** आवाज़ सिर्फ़ मेमोरी में लाइव जाँची जाती है — कभी रिकॉर्ड, सेव या अपलोड नहीं होती।\n> - **ऑफ़लाइन-फ़र्स्ट PWA:** पहली बार खुलने के बाद फ़्लाइट मोड में भी आराम से चलता है।\n> - **न अकाउंट, न विज्ञापन, न ट्रैकर:** कोई एनालिटिक्स स्क्रिप्ट नहीं, कोई लॉगिन दीवार नहीं, कोई पॉपअप नहीं।\n> - **डेटा आपका है:** सेटिंग्स और 100 तक सेव किए गए रिकॉर्ड केवल आपके ब्राउज़र के `localStorage` में रहते हैं।\n> - **ओपन-सोर्स (FOSS):** पूरा कोड [GitHub](https://github.com/bp-atelier/shor) पर खुला है। BP Atelier द्वारा निर्मित।",
+          "---",
+          "### रोज़मर्रा के काम आने वाले पल",
+          "- **\"क्या मेरा पंखा सच में ज़्यादा आवाज़ करने लगा है?\"** स्पीड 1, 3 और 5 पर एक-एक रिकॉर्ड सेव कर लें। अंदाज़ा लगाने के बजाय सीधे नंबरों की तुलना करें।\n- **किराए पर फ़्लैट लेने से पहले बालकनी की जाँच:** शाम के ट्रैफ़िक में खुली खिड़की के पास दस सेकंड खड़े होकर *\"बालकनी शाम 6 बजे\"* सेव कर लें — बाद में फ़ैसला लेते समय असली डेटा हाथ में रहेगा।\n- **परिवार, टीचर्स और रूममेट्स के लिए:** हिंदी या अंग्रेज़ी चुनें, अलर्ट सीमा 80 dBA पर रखें, और *\"थोड़ा धीरे बोलिए\"* कहने का काम लाल धड़कते बॉर्डर पर छोड़ दें।",
+          "---",
+          "### स्क्रीनशॉट झलक",
+          "![लाइट मोड में 46 dBA पर सामान्य बातचीत की माप और रंग-कोडित स्पार्कलाइन](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/01-hero.png)\n*खोलिए, एक टैप कीजिए — MIN/AVG/PEAK आँकड़ों और चलती स्पार्कलाइन के साथ कमरे की आवाज़ तुरंत सामने।*",
+          "![80 dBA की अलर्ट सीमा पार होने पर लाल बॉर्डर पल्स और चेतावनी](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/02-core-flow.png)\n*तय सीमा पार होते ही डायल, सलाह और लाल चमकता बॉर्डर आपको तुरंत आगाह कर देते हैं — सपोर्टेड फ़ोन पर हल्के वाइब्रेशन के साथ।*",
+          "![हिंदी इंटरफ़ेस के साथ 48 बार वाला लाइव FFT फ़्रीक्वेंसी स्पेक्ट्रम](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/03-standout-feature.png)\n*एक टैप में पूरा ऐप हिंदी में बदलें और स्पार्कलाइन की जगह लाइव 48 बार वाला फ़्रीक्वेंसी स्पेक्ट्रम देखें।*",
+          "![डार्क मोड में सेटिंग्स मोडल — कैलिब्रेशन, अलर्ट सीमा, वाइब्रेशन और स्पेक्ट्रम विकल्प](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/04-theme-or-customization.png)\n*शांत डार्क मोड में माइक कैलिब्रेशन (`-20` से `+20 dB`), अलर्ट सीमा, वाइब्रेशन और प्रो स्पेक्ट्रम मोड सेट करें।*",
+          "![डार्क मोड में सेव किए गए रिकॉर्ड — मिक्सर, बालकनी ट्रैफ़िक, पंखा और रात का कमरा](https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/05-payoff.png)\n*नाम और समय के साथ अपने ज़रूरी रिकॉर्ड सीधे फ़ोन पर सेव रखें — बिना किसी क्लाउड सिंक के।*"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/cover.png",
+      "images": [],
+      "releaseNotes": [
+        {
+          "version": "v1.0.1",
+          "date": "2026-12-29",
+          "notes": {
+            "en": "Official release.",
+            "hi": "आधिकारिक विज्ञप्ति"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Found a clean, ad-free noise meter PWA called Shor — works offline, switches between English & Hindi, keeps audio strictly on-device, and even has a live FFT spectrum view. Worth pinning to your home screen.",
+            "hi": "'शोर' (Shor) नाम का एक साफ-सुथरा और बिना विज्ञापनों वाला नॉइज़ मीटर PWA मिला है — यह ऑफ़लाइन काम करता है, इसमें अंग्रेज़ी और हिंदी के बीच स्विच करने की सुविधा है, ऑडियो पूरी तरह से डिवाइस के अंदर ही रहता है, और इसमें लाइव FFT स्पेक्ट्रम व्यू भी है। इसे अपनी होम स्क्रीन पर पिन करके रखना अच्छा रहेगा।"
+          },
+          "author": "Suman"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/shor"
     }
   ]
 }
