@@ -444,7 +444,13 @@
         ]
       },
       "thumbnail": "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/cover.png",
-      "images": [],
+      "images": [
+        "https://github.com/bp-atelier/shor/blob/main/storefront/01-hero.png",
+        "https://github.com/bp-atelier/shor/blob/main/storefront/02-core-flow.png",
+        "https://github.com/bp-atelier/shor/blob/main/storefront/03-standout-feature.png",
+        "https://github.com/bp-atelier/shor/blob/main/storefront/04-theme-or-customization.png",
+        "https://github.com/bp-atelier/shor/blob/main/storefront/05-payoff.png"
+      ],
       "releaseNotes": [
         {
           "version": "v1.0.1",
