@@ -402,11 +402,11 @@
       };
 
       const SIZE_IGNORE_DIRS = /^(?:\.git|\.github|design|private|storefront|screenshots|docs|node_modules|\.vscode)\//i;
-      const SIZE_IGNORE_FILES = /(?:^|\/)(?:README(?:\.[a-z-]+)?\.md|LICENSE(?:\.[a-z]+)?|CHANGELOG\.md|CONTRIBUTING\.md|app\.json|\.gitignore|\.gitattributes|.*\.penpot|.*\.psd|.*\.fig)$/i;
+      const SIZE_IGNORE_FILES = /(?:^|\/)(?:README(?:\.[a-z-]+)?\.md|LICENSE(?:\.[a-z]+)?|CHANGELOG\.md|CONTRIBUTING\.md|app\.json|Description_prompt\.txt|\.gitignore|\.gitattributes|.*\.penpot|.*\.psd|.*\.fig)$/i;
       const IMAGE_EXT_RE = /\.(?:png|jpe?g|webp|gif|svg)$/i;
-      const STOREFRONT_DIR_RE = /^storefront\/[^/]+$/i;
+      const STOREFRONT_DIR_RE = /^storefront\/(?:screenshots\/)?[^/]+$/i;
       const SCREENSHOTS_DIR_RE = /^screenshots\/[^/]+$/i;
-      const THUMB_FILE_RE = /^(?:storefront|screenshots)\/(?:cover|thumbnail|thumb)\.[^/]+$/i;
+      const THUMB_FILE_RE = /^(?:storefront(?:\/screenshots)?|screenshots)\/(?:cover|thumbnail|thumb)\.[^/]+$/i;
 
       function lsGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
       function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -784,15 +784,35 @@
         } catch (e) { return url; }
       }
 
+      /* Resolve relative Markdown image paths against repo raw URL (supports ./, ../, storefront/) */
+      function resolveRelativeUrl(u, rawBase, baseDir = '') {
+        const clean = String(u || '').trim();
+        if (!rawBase || /^(?:https?:|data:|#|mailto:|tel:)/i.test(clean)) return clean;
+        if (clean.startsWith('/')) return `${rawBase}/${clean.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')}`;
+        const joined = baseDir && !/^storefront\//i.test(clean) ? `${baseDir}/${clean}` : clean;
+        const parts = [];
+        for (const seg of joined.split('/')) {
+          if (!seg || seg === '.') continue;
+          if (seg === '..') { parts.pop(); continue; }
+          parts.push(seg);
+        }
+        return `${rawBase}/${parts.map(encodeURIComponent).join('/')}`;
+      }
+
+      /* Parse storefront/description(.hi).md into Markdown paragraphs with resolved raw image URLs */
+      function storefrontMdToParagraphs(md, rawBase = '', baseDir = 'storefront') {
+        if (!md) return [];
+        const cleaned = String(md)
+          .replace(/\r\n/g, '\n')
+          .replace(/<!--[\s\S]*?-->/g, '')
+          .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => `![${alt}](${resolveRelativeUrl(url, rawBase, baseDir)})`);
+        return cleaned.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      }
+
       /* Clean a README.md into Steam-style Markdown paragraphs as a fallback */
       function readmeToParagraphs(md, rawBase = '') {
         if (!md) return [];
-        const resolveRel = (u) => {
-          const clean = String(u || '').trim();
-          if (!rawBase || /^(?:https?:|data:|#|mailto:|tel:)/i.test(clean)) return clean;
-          const rel = clean.replace(/^\.\//, '');
-          return `${rawBase}/${rel.split('/').map(encodeURIComponent).join('/')}`;
-        };
+        const resolveRel = (u) => resolveRelativeUrl(u, rawBase, '');
         const lines = md
           .replace(/<!--[\s\S]*?-->/g, '')
           .replace(/```[\s\S]*?```/g, '')
@@ -1252,9 +1272,9 @@
             <strong>Repo-First Auto-Sync Workflow:</strong> Your Fine-Grained Token stays only in this browser's localStorage.
             During sync, each repo is scanned once via the GitHub Trees API for:<br/>
             • <code class="mono">app.json</code> (primary metadata — wins over all fallbacks)<br/>
-            • <code class="mono">storefront/cover.*</code> or <code class="mono">thumbnail.*</code> → main card thumbnail (4:3); remaining <code class="mono">storefront/</code> (or <code class="mono">screenshots/</code>) images → 16:9 product gallery<br/>
-            • Exact <strong>App Size</strong> (sums shipped web files, ignoring docs/design/images-only folders)<br/>
-            • <code class="mono">README.md</code> fallback (keeps Markdown formatting & resolves relative images) if <code class="mono">longDesc</code> is empty, plus GitHub Releases if <code class="mono">releaseNotes</code> is empty
+            • <code class="mono">storefront/cover.*</code> or <code class="mono">thumbnail.*</code> → main card thumbnail (4:3); remaining <code class="mono">storefront/</code> (incl. <code class="mono">storefront/screenshots/</code>) or <code class="mono">screenshots/</code> images → 16:9 gallery<br/>
+            • <code class="mono">storefront/description.md</code> & <code class="mono">description.hi.md</code> (auto-rewrites relative <code class="mono">./</code> image links to raw GitHub URLs), with <code class="mono">storefront/metadata.json</code> & <code class="mono">README.md</code> fallbacks<br/>
+            • Exact <strong>App Size</strong> (sums shipped web files, ignoring docs/design/storefront folders) + GitHub Releases fallback if <code class="mono">releaseNotes</code> is empty
           </div>
           <form id="ghConfigForm">
             <div class="grid">
@@ -1306,8 +1326,8 @@
         const json = JSON.stringify(minimal, null, 2);
         return `
           <div class="note">
-            Drop this minimal <code class="mono">app.json</code> in the root of any PWA repository.
-            Optional fields you leave out (<strong>dates, launch URL, file size, images in <code class="mono">storefront/</code>, README description, and GitHub Releases</strong>) are auto-filled when you run <strong>Sync App Repos</strong>.
+          Drop this minimal <code class="mono">app.json</code> in the root of any PWA repository.
+          Optional fields you leave out (<strong>dates, launch URL, file size, <code class="mono">storefront/</code> images, <code class="mono">storefront/description.md</code> / <code class="mono">description.hi.md</code>, README, and GitHub Releases</strong>) are auto-filled when syncing via Admin Panel or <code class="mono">scripts/sync-catalog.mjs</code>.
           </div>
           <div class="field" style="max-width:360px;">
             <label>Template Source</label>
@@ -1442,10 +1462,11 @@
               continue;
             }
 
-            // 2. Single Git Trees API call -> fileSize + thumbnail + storefront/ gallery images
+            // 2. Single Git Trees API call -> fileSize + thumbnail + storefront/ gallery images + available docs
             let autoSize = '';
             let autoThumbnail = '';
             let autoImages = [];
+            const treePaths = new Set();
             try {
               const tr = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(r.name)}/git/trees/${encodeURIComponent(branch)}?recursive=1`, { headers });
               if (tr.ok) {
@@ -1458,6 +1479,7 @@
                 const scThumbs = [];
                 for (const b of blobs) {
                   const p = b.path || '';
+                  treePaths.add(p.toLowerCase());
                   if (STOREFRONT_DIR_RE.test(p) && IMAGE_EXT_RE.test(p)) {
                     if (THUMB_FILE_RE.test(p)) sfThumbs.push(p);
                     else sfImgs.push(p);
@@ -1479,23 +1501,48 @@
               }
             } catch (e) {}
 
-            // 3. Optional README.md fallback if app.json longDesc is empty
+            // 2b. Optional storefront/metadata.json fallback (legacy repos / partial app.json)
+            let sfMeta = null;
+            if (!treePaths.size || treePaths.has('storefront/metadata.json')) {
+              try {
+                const mr = await fetch(`${rawBase}/storefront/metadata.json`, { cache: 'no-store' });
+                if (mr.ok) sfMeta = await mr.json();
+              } catch (e) {}
+            }
+
+            // 3. Description fallback: app.json longDesc -> storefront/description(.hi).md -> README(.hi).md
             let fallbackLongEn = [];
             let fallbackLongHi = [];
-            let usedReadme = false;
+            let descSource = '';
             const hasJsonLongEn = !!(appJson.longDesc && ((Array.isArray(appJson.longDesc.en) && appJson.longDesc.en.length > 0) || (typeof appJson.longDesc.en === 'string' && appJson.longDesc.en.trim())));
             const hasJsonLongHi = !!(appJson.longDesc && ((Array.isArray(appJson.longDesc.hi) && appJson.longDesc.hi.length > 0) || (typeof appJson.longDesc.hi === 'string' && appJson.longDesc.hi.trim())));
             if (!hasJsonLongEn) {
-              try {
-                const rr = await fetch(`${rawBase}/README.md`, { cache: 'no-store' });
-                if (rr.ok) { fallbackLongEn = readmeToParagraphs(await rr.text(), rawBase); if (fallbackLongEn.length) usedReadme = true; }
-              } catch (e) {}
+              if (!treePaths.size || treePaths.has('storefront/description.md')) {
+                try {
+                  const dr = await fetch(`${rawBase}/storefront/description.md`, { cache: 'no-store' });
+                  if (dr.ok) { fallbackLongEn = storefrontMdToParagraphs(await dr.text(), rawBase, 'storefront'); if (fallbackLongEn.length) descSource = 'storefront/description.md'; }
+                } catch (e) {}
+              }
+              if (!fallbackLongEn.length && (!treePaths.size || treePaths.has('readme.md'))) {
+                try {
+                  const rr = await fetch(`${rawBase}/README.md`, { cache: 'no-store' });
+                  if (rr.ok) { fallbackLongEn = readmeToParagraphs(await rr.text(), rawBase); if (fallbackLongEn.length) descSource = 'README fallback'; }
+                } catch (e) {}
+              }
             }
             if (!hasJsonLongHi) {
-              try {
-                const rhr = await fetch(`${rawBase}/README.hi.md`, { cache: 'no-store' });
-                if (rhr.ok) fallbackLongHi = readmeToParagraphs(await rhr.text(), rawBase);
-              } catch (e) {}
+              if (!treePaths.size || treePaths.has('storefront/description.hi.md')) {
+                try {
+                  const dhr = await fetch(`${rawBase}/storefront/description.hi.md`, { cache: 'no-store' });
+                  if (dhr.ok) fallbackLongHi = storefrontMdToParagraphs(await dhr.text(), rawBase, 'storefront');
+                } catch (e) {}
+              }
+              if (!fallbackLongHi.length && (!treePaths.size || treePaths.has('readme.hi.md'))) {
+                try {
+                  const rhr = await fetch(`${rawBase}/README.hi.md`, { cache: 'no-store' });
+                  if (rhr.ok) fallbackLongHi = readmeToParagraphs(await rhr.text(), rawBase);
+                } catch (e) {}
+              }
             }
 
             // 4. Optional GitHub Releases fallback if app.json releaseNotes is empty
@@ -1524,10 +1571,14 @@
             const existing = idx >= 0 ? state.catalog.apps[idx] : null;
             const createdDate = r.created_at ? r.created_at.slice(0, 10) : today();
             const pushedDate = r.pushed_at ? r.pushed_at.slice(0, 10) : createdDate;
+            const sfTags = sfMeta ? [...new Set([...(Array.isArray(sfMeta.categories) ? sfMeta.categories : []), ...(Array.isArray(sfMeta.tags) ? sfMeta.tags : [])].filter(Boolean))] : [];
+            const sfShortEn = sfMeta ? (sfMeta.cardSummary || sfMeta.tagline || '') : '';
+            const sfShort = sfShortEn ? { en: sfShortEn, hi: (existing && existing.shortDesc.hi) || '' } : null;
+            const sfReviews = sfMeta && sfMeta.shareCopy ? [{ text: { en: String(sfMeta.shareCopy).trim(), hi: '' }, author: 'BP Atelier' }] : [];
 
             const merged = normalizeApp({
               slug: appJson.slug,
-              name: appJson.name || (existing ? existing.name : { en: r.name, hi: '' }),
+              name: appJson.name || (existing ? existing.name : { en: (sfMeta && sfMeta.name) || r.name, hi: '' }),
               version: appJson.version || ghVersion || (existing ? existing.version : 'v1.0.0'),
               releaseDate: appJson.releaseDate || (existing ? existing.releaseDate : createdDate),
               lastUpdated: appJson.lastUpdated || pushedDate,
@@ -1535,8 +1586,8 @@
               badge: appJson.badge || (existing ? existing.badge : { en: '', hi: '' }),
               launchUrl: appJson.launchUrl || r.homepage || `https://${owner}.github.io/${r.name}/`,
               githubUrl: appJson.githubUrl || r.html_url,
-              tags: (Array.isArray(appJson.tags) && appJson.tags.length) ? appJson.tags : (Array.isArray(r.topics) && r.topics.length ? r.topics : (existing ? existing.tags : [])),
-              shortDesc: appJson.shortDesc || (existing ? existing.shortDesc : { en: r.description || '', hi: '' }),
+              tags: (Array.isArray(appJson.tags) && appJson.tags.length) ? appJson.tags : (sfTags.length ? sfTags : (Array.isArray(r.topics) && r.topics.length ? r.topics : (existing ? existing.tags : []))),
+              shortDesc: appJson.shortDesc || sfShort || (existing ? existing.shortDesc : { en: r.description || '', hi: '' }),
               longDesc: {
                 en: hasJsonLongEn ? appJson.longDesc.en : (fallbackLongEn.length ? fallbackLongEn : (existing ? existing.longDesc.en : [])),
                 hi: hasJsonLongHi ? appJson.longDesc.hi : (fallbackLongHi.length ? fallbackLongHi : (existing ? existing.longDesc.hi : []))
@@ -1544,7 +1595,7 @@
               thumbnail: appJson.thumbnail || appJson.cover || autoThumbnail || (existing ? existing.thumbnail : ''),
               images: (Array.isArray(appJson.images) && appJson.images.length) ? appJson.images : (autoImages.length ? autoImages : (existing ? existing.images : [])),
               releaseNotes: hasJsonRN ? appJson.releaseNotes : (ghReleases.length ? ghReleases : (existing ? existing.releaseNotes : [])),
-              reviews: (Array.isArray(appJson.reviews) && appJson.reviews.length) ? appJson.reviews : (existing ? existing.reviews : []),
+              reviews: (Array.isArray(appJson.reviews) && appJson.reviews.length) ? appJson.reviews : ((existing && existing.reviews.length) ? existing.reviews : sfReviews),
               hidden: existing ? existing.hidden : false,
               syncedFrom: `${owner}/${r.name}`
             });
@@ -1558,7 +1609,7 @@
             if (autoSize && !appJson.fileSize) notes.push(`size ${autoSize}`);
             if (autoThumbnail && !(appJson.thumbnail || appJson.cover)) notes.push('thumb');
             if (autoImages.length && !(appJson.images && appJson.images.length)) notes.push(`${autoImages.length} img`);
-            if (usedReadme) notes.push('README fallback');
+            if (descSource) notes.push(descSource);
             if (ghReleases.length && !hasJsonRN) notes.push(`${ghReleases.length} release(s)`);
             if (hasHiGap(merged)) notes.push('⚠ HI missing');
             logs.push(`• ${merged.name.en || merged.slug} (${owner}/${r.name}) — ${notes.join(', ')}`);

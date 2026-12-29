@@ -1,0 +1,13 @@
+# Local design source files (keep out of public GitHub Pages site)
+design/
+
+# Private/local reference assets (e.g., payment QR codes)
+private/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
