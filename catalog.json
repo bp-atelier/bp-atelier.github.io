@@ -445,11 +445,11 @@
       },
       "thumbnail": "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/cover.png",
       "images": [
-        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/01-hero.png",
-        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/02-core-flow.png",
-        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/03-standout-feature.png",
-        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/04-theme-or-customization.png",
-        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/05-payoff.png"
+        "https://github.com/bp-atelier/shor/blob/main/storefront/01-hero.png",
+        "https://github.com/bp-atelier/shor/blob/main/storefront/02-core-flow.png",
+        "https://github.com/bp-atelier/shor/blob/main/storefront/03-standout-feature.png",
+        "https://github.com/bp-atelier/shor/blob/main/storefront/04-theme-or-customization.png",
+        "https://github.com/bp-atelier/shor/blob/main/storefront/05-payoff.png"
       ],
       "releaseNotes": [
         {
@@ -779,6 +779,109 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/Chauka"
+    },
+    {
+      "slug": "mobiledarshak",
+      "name": {
+        "en": "Mobiledarshak",
+        "hi": "मोबाइलदर्शक"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-29",
+      "lastUpdated": "2026-12-29",
+      "fileSize": "4.1 MB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/mobiledarshak/",
+      "githubUrl": "https://github.com/bp-atelier/mobiledarshak",
+      "tags": [
+        "Offline-First",
+        "Lifestyle",
+        "Utilities",
+        "Panchang",
+        "Calendar",
+        "India",
+        "Hindi"
+      ],
+      "shortDesc": {
+        "en": "Offline, ad-free Indian Panchang & Kaaldarshak wall calendar with Hindi/English, 4,200+ cities, festivals, and family tithis.",
+        "hi": "ऑफ़लाइन, बिना ऐड वाला भारतीय पंचांग और कालदर्शक कैलेंडर — हिंदी/अंग्रेज़ी, 4,200+ शहर, त्योहार और पारिवारिक तिथियों के साथ।"
+      },
+      "longDesc": {
+        "en": [
+          "# Mobiledarshak — Offline Indian Panchang & Wall Calendar",
+          "Most Panchang apps greet your parents with pop-up ads, fake horoscopes, and a loading spinner that stalls the moment Wi-Fi drops. **Mobiledarshak** brings back the calm certainty of the paper Kaaldarshak hanging on the kitchen wall—rebuilt to run 100% offline, ad-free, and fast even on older budget phones.",
+          "## Why It Hits Different",
+          "Open it and the day is simply there: Gregorian date, Hindu Tithi, Paksha, Masa, Nakshatra, Vikram Samvat, Shaka Samvat, and Hijri month—calculated right on the device using Lahiri (Chitra Paksha) Ayanamsa. Flip the sheet with a tap to browse the month's full almanac index, or tap the glowing moon icon in the top bar for a live **Sky Watch** horizon arc showing how much daylight is left and how many days remain until the next Purnima or Amavasya.",
+          "Built with grandparents and everyday Indian families in mind, it ships with an immediate progress loader, lazy-loaded tabs, high-contrast **Elder Mode**, and automatic **Hindi** detection when a phone is set to Hindi.",
+          "## What's Inside",
+          "- **Kaaldarshak Wall Calendar (with 3D Sheet Flip):** Dual-date monthly grid with festivals, vrats, bank holidays, state-specific holidays, and margin notes. Flip the sheet to scan the entire month's almanac index at once.\n- **Balanced Desktop & Mobile Layout:** On phones, tap any day for a clean bottom sheet. On laptops and PCs, the month grid and full Day Detail sit side-by-side without cramped nested scrollbars.\n- **Live Sky Watch (Sun & Moon Modal):** Tap the moon phase icon in the top bar to view today's live solar arc, solar noon, day vs. night length bar, moon illumination, upcoming Full Moon / New Moon countdown, and quick Day/Night theme switch.\n- **4,200+ Offline Cities + Village Shards:** Defaults to **Delhi** and covers Indian cities, global NRI hubs, on-demand State/UT village lists, exact GPS pinning, and manual coordinates. Searches work naturally in both **English and Hindi** (like `दिल्ली`, `बनारस`, `प्रयागराज`, `मुंबई`), with results pinned right above the mobile keyboard.\n- **Khoj (Finder & Tithi Converter):** Search upcoming Ekadashi, Pradosh, Sankashti, Purnima, Amavasya, and major festivals in English, Hindi, or Hinglish variants. Convert any Gregorian date (1950–2100) to Hindu Tithi (both Purnimanta & Amanta) and back, plus check Muhurats, Eclipses (Grahan), RBI 2nd/4th Saturday bank holidays, and long weekends.\n- **Apne Din (Family Tithis & Notes):** Track birthdays, anniversaries, shraddha, and puja days by Hindu Tithi so they stay accurate every year—plus export `.ics` calendar files or share clean festival cards.",
+          "### Little Details You'll Notice",
+          "- **Phone language auto-detection:** Opens in Hindi automatically if the device language is Hindi; otherwise defaults to English.\n- **Gentle PWA install prompt:** Never ambushes first-time visitors with an install popup the second the app opens.\n- **Offline UPI & Tip modal:** Includes the BP Atelier About & Support section with a bundled local QR code that works offline.\n- **Paper & Ink (Light) + Jantar Mantar (Dark):** Two warm, readable themes with bundled self-hosted Plus Jakarta Sans and Noto Sans Devanagari fonts.",
+          "## Zero-Friction Trust Bar",
+          "- **100% Offline** after first load (core engine, fonts, and 4,200+ cities cached locally)\n- **Zero Ads & Zero Rashifal** — pure astronomy and almanac data\n- **No Sign-up, No Tracking** — family tithis and margin notes stay strictly on your device\n- **Installable PWA** — lightweight and works smoothly on older Android & iOS phones",
+          "## Made For Moments Like This",
+          "- **Helping parents check Ekadashi or Purnima** on an older phone without wading through clutter or ads.\n- **Finding the exact Hindu Tithi** of a grandparent's birthday or family anniversary from decades ago and saving it permanently.\n- **Checking today's Rahu Kaal, Choghadiya, or next bank holiday** while traveling offline on a train or in a village.",
+          "## Screenshot Walkthrough",
+          "![Desktop Calendar tab with balanced month grid and live Day Detail pane](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/01-hero.png)",
+          "![Flipped Kaaldarshak back sheet showing the full month almanac index](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/02-core-flow.png)",
+          "![Live Sky Watch modal with solar horizon arc, daylight bar, and lunar countdowns](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/03-standout-feature.png)",
+          "![Dark Jantar Mantar theme and BP Atelier support options](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/04-theme-or-customization.png)",
+          "![Khoj finder tab for searching vrats, festivals, and Hindu tithis in Hindi or English](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/05-payoff.png)"
+        ],
+        "hi": [
+          "# मोबाइलदर्शक — ऑफ़लाइन भारतीय पंचांग और दीवार कैलेंडर",
+          "ज़्यादातर पंचांग ऐप खुलते ही ऐड, नक़ली राशिफल और घूमने वाले लोडर दिखाने लगते हैं—और जैसे ही इंटरनेट धीमा होता है, सब अटक जाता है। **मोबाइलदर्शक** घर की दीवार पर टंगे पुराने कालदर्शक जैसा सुकून वापस लाता है: 100% ऑफ़लाइन, बिना किसी ऐड के, और पुराने या बजट फ़ोन पर भी आराम से चलने वाला।",
+          "## इसमें कुछ अलग क्या है",
+          "ऐप खोलो और आज का पूरा दिन साफ़ दिख जाता है—अंग्रेज़ी तारीख़, हिंदू तिथि, पक्ष, मास, नक्षत्र, विक्रम संवत, शक संवत और हिजरी महीना, सब कुछ सीधे आपके फ़ोन पर लाहिड़ी अयनांश से कैलकुलेट होता है। एक टैप में **पन्ना पलटो** और पूरे महीने के व्रत-त्योहार एक साथ देख लो। ऊपर बने चाँद वाले आइकन पर टैप करो तो लाइव **आकाश दर्शन (Sky Watch)** खुलता है—जहाँ सूरज की स्थिति, दिन-रात की लंबाई, और अगली पूर्णिमा व अमावस्या के कितने दिन बाकी हैं, सब एक नज़र में मिल जाता है।",
+          "दादा-दादी और पुराने फ़ोन यूज़ करने वाले परिवारों को ध्यान में रखकर इसमें प्रोग्रेस-बार लोडर, तेज़ लेज़ी-लोडेड टैब्स, बड़ा **एल्डर मोड**, और हिंदी फ़ोन पर **अपने-आप हिंदी में खुलने** का सपोर्ट दिया गया है।",
+          "## अंदर क्या-क्या मिलता है",
+          "- **कालदर्शक दीवार कैलेंडर (3D पेज फ्लिप के साथ):** हर दिन की तारीख़, तिथि, त्योहार, व्रत, बैंक हॉलिडे और नोट्स। पन्ना पलटकर पूरे महीने का इंडेक्स एक साथ देख सकते हैं।\n- **साफ़ डेस्कटॉप और मोबाइल लेआउट:** फ़ोन पर किसी भी दिन टैप करने से बॉटम शीट खुलती है। कंप्यूटर/PC पर कैलेंडर ग्रिड और आज की पूरी डिटेल आमने-सामने बिना किसी अजीब स्क्रॉलबार के साफ़ दिखती हैं।\n- **लाइव आकाश दर्शन मोडल:** ऊपर चाँद/सूरज वाले आइकन को टैप करते ही आज का सोलर आर्क, मध्याह्न समय, दिन-रात का अनुपात, चंद्रमा की रोशनी (%), अगली पूर्णिमा/अमावस्या का काउंटडाउन और लाइट/डार्क थीम स्विच खुल जाता है।\n- **4,200+ ऑफ़लाइन शहर और गाँव के शार्ड्स:** डिफ़ॉल्ट लोकेशन **दिल्ली** सेट है। इसमें भारतीय शहर, NRI शहर, राज्य के हिसाब से गाँवों की लिस्ट, सटीक GPS और मैन्युअल निर्देशांक सब हैं। **हिंदी में खोज** (`दिल्ली`, `बनारस`, `प्रयागराज`, `मुंबई`) करने पर सही रिजल्ट्स तुरंत मोबाइल कीबोर्ड के ऊपर दिखते हैं।\n- **खोज टैब (व्रत, पर्व व तिथि परिवर्तक):** एकादशी, प्रदोष, संकष्टी, पूर्णिमा, अमावस्या, और त्योहार हिंदी या अंग्रेज़ी/हिंग्लिश में खोजें। 1950 से 2100 तक की किसी भी तारीख़ को हिंदू तिथि (पूर्णिमांत व अमांत) में बदलें, साथ ही मुहूर्त, ग्रहण, बैंक अवकाश और लॉन्ग वीकेंड देखें।\n- **अपने दिन (पारिवारिक तिथियाँ और नोट्स):** परिवार के जन्मदिन, सालगिरह, श्राद्ध या पूजा को हिंदू तिथि के हिसाब से सेव रखें ताकि हर साल सही दिन याद रहे। `.ics` फ़ाइल एक्सपोर्ट और शेयर कार्ड भी बना सकते हैं।",
+          "### छोटी-छोटी बातें जो अच्छी लगेंगी",
+          "- **भाषा अपने-आप पहचानता है:** फ़ोन की भाषा हिंदी हो तो ऐप पहली बार में ही हिंदी में खुलता है, बाकी सभी के लिए अंग्रेज़ी।\n- **शुरुआत में कोई परेशान करने वाला इंस्टॉल पॉपअप नहीं:** पहली ही विज़िट पर इंस्टॉल प्रॉम्प्ट रोककर नहीं बैठता।\n- **ऑफ़लाइन काम करने वाला सपोर्ट सेक्शन:** BP Atelier के About पेज में वेबसाइट लिंक और लोकल UPI QR कोड शामिल है।\n- **दो आरामदायक थीम्स:** कागज़ व स्याही (लाइट) और जंतर मंतर (डार्क), लोकल हिंदी व अंग्रेज़ी फ़ॉन्ट्स के साथ।",
+          "## भरोसा जो दिखता है",
+          "- **100% ऑफ़लाइन** — एक बार लोड होने के बाद बिना इंटरनेट चलता है\n- **कोई ऐड नहीं, कोई राशिफल नहीं** — सिर्फ़ काम का पंचांग और खगोलीय जानकारी\n- **कोई लॉगिन या ट्रैकिंग नहीं** — आपका सारा डेटा सिर्फ़ आपके फ़ोन में सेव रहता है\n- **इंस्टॉल होने वाला PWA** — हल्का, साफ़ और पुराने फ़ोन के लिए बेहतर",
+          "## किन पलों के लिए बना है",
+          "- **माता-पिता या दादा-दादी के फ़ोन पर** बिना ऐड-भीड़ के एकादशी, पूर्णिमा और त्योहार देखने के लिए।\n- **किसी पुरानी अंग्रेज़ी तारीख़ की सही हिंदू तिथि** निकालकर परिवार की यादगार तिथि हमेशा के लिए सेव रखने के लिए।\n- **सफ़र या गाँव में बिना नेटवर्क** के राहु काल, चौघड़िया और बैंक छुट्टियाँ चेक करने के लिए।",
+          "## स्क्रीनशॉट्स",
+          "![डेस्कटॉप कैलेंडर टैब — बाएँ महीने का ग्रिड और दाएँ पूरी दिन की जानकारी](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/01-hero.png)",
+          "![कालदर्शक का पिछला पन्ना — पूरे महीने के व्रत, त्योहार और मुहूर्त](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/02-core-flow.png)",
+          "![लाइव आकाश दर्शन मोडल — सोलर आर्क, दिन-रात बार और पूर्णिमा/अमावस्या काउंटडाउन](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/03-standout-feature.png)",
+          "![डार्क जंतर मंतर थीम और BP Atelier सपोर्ट विकल्प](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/04-theme-or-customization.png)",
+          "![खोज टैब — हिंदी व अंग्रेज़ी में व्रत, त्योहार और तिथियाँ खोजना](https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/05-payoff.png)"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/mobiledarshak/main/storefront/05-payoff.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-29",
+          "notes": {
+            "en": "Initial public launch with fast splash progress loader, auto-detected Hindi language, Delhi default, improved Hindi search, mobile keyboard-safe city picker, live Sky Watch modal, balanced desktop Calendar view, and BP Atelier support.",
+            "hi": "पहला पब्लिक लॉन्च — तेज़ प्रोग्रेस लोडर, अपने-आप हिंदी पहचान, दिल्ली डिफ़ॉल्ट, बेहतर हिंदी खोज, मोबाइल कीबोर्ड-फ़्रेंडली सिटी पिकर, लाइव आकाश दर्शन मोडल, बेहतर डेस्कटॉप कैलेंडर और BP Atelier सपोर्ट के साथ।"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Feels just like the classic wall calendar at home—except it runs 100% offline, opens fast on older phones, and never throws ads or rashifal popups at your parents.",
+            "hi": "बिल्कुल घर के पुराने दीवार कैलेंडर जैसा फ़ील — बस 100% ऑफ़लाइन चलता है, पुराने फ़ोन पर भी आराम से खुलता है, और दादा-दादी को कोई ऐड या राशिफल पॉपअप नहीं दिखाता।"
+          },
+          "author": "BP Atelier"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/mobiledarshak"
     }
   ]
 }
