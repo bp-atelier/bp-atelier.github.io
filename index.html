@@ -534,7 +534,8 @@
     .back-link:hover { color: var(--ink-primary); transform: translateX(-3px); }
 
     .steam-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-bottom: 40px; }
-    @media (max-width: 900px) { .steam-hero { grid-template-columns: 1fr; } }
+    .steam-hero > * { min-width: 0; }
+    @media (max-width: 900px) { .steam-hero { grid-template-columns: minmax(0, 1fr); } }
 
     .gallery-stage { padding: 4px; border-radius: calc(var(--radius-xl) + 2px); background: var(--gloss-ring); box-shadow: var(--shadow-float); }
     .gallery-main {
@@ -661,10 +662,10 @@
       border-radius: var(--radius-pill); background: rgba(20, 14, 28, 0.64); color: #fff;
       font-size: 0.78rem; font-weight: 700; backdrop-filter: blur(6px); z-index: 4;
     }
-    .thumbs-outer { position: relative; margin-top: 12px; display: flex; align-items: center; gap: 6px; }
+    .thumbs-outer { position: relative; margin-top: 12px; display: flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; }
     .gallery-thumbs {
       display: flex; gap: 9px; overflow-x: auto; scroll-behavior: smooth;
-      scrollbar-width: none; padding: 4px 2px; flex: 1;
+      scrollbar-width: none; padding: 4px 2px; flex: 1; min-width: 0;
     }
     .gallery-thumbs::-webkit-scrollbar { display: none; }
     .thumb-btn {
@@ -691,6 +692,7 @@
     .meta-label { color: var(--ink-muted); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
     .meta-value { color: var(--ink-primary); font-weight: 700; font-size: 0.96rem; }
     .action-stack { display: flex; flex-direction: column; gap: 11px; }
+    .action-stack .btn { white-space: normal; text-align: center; padding: 10px 20px; line-height: 1.35; }
 
     /* Combined QR + Share trigger card */
     .qr-share-trigger {
@@ -781,7 +783,7 @@
     .release-entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-weight: 700; margin-bottom: 4px; }
 
     /* Detailed description (Steam-style rich Markdown) */
-    .detailed-desc { margin: 44px 0; max-width: 860px; }
+    .detailed-desc { margin: 44px 0; max-width: 860px; min-width: 0; overflow-wrap: break-word; }
     .detailed-desc h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 18px; }
     .detailed-desc h3 { font-family: var(--font-display); font-size: clamp(1.22rem, 2.2vw, 1.55rem); margin: 28px 0 10px; color: var(--ink-primary); }
     .detailed-desc h4 { font-family: var(--font-display); font-size: clamp(1.06rem, 1.8vw, 1.25rem); margin: 22px 0 8px; color: var(--ink-primary); }
@@ -798,6 +800,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
       padding: 2px 7px; border-radius: 7px; background: var(--bg-chip);
       border: 1px solid var(--border-subtle); color: var(--ink-primary);
+      overflow-wrap: anywhere;
     }
     .detailed-desc .desc-quote {
       margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--accent-1);
@@ -822,7 +825,7 @@
       margin-top: 8px; font-size: 0.86rem; color: var(--ink-muted); text-align: center; max-width: 640px;
     }
     .desc-img-row {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
       gap: 16px; align-items: start; margin: 22px 0;
     }
     .desc-img-row .detail-showcase-figure { margin: 0 auto; }
@@ -1795,7 +1798,7 @@
           <article class="pwa-card-shell" data-open-slug="${esc(app.slug)}" tabindex="0" role="button" aria-label="${esc(loc(app.name))}">
             <div class="pwa-card">
               <div class="card-media">
-                <img src="${safeUrl(app.thumbnail || (app.images && app.images[0]) || HERO_ART)}" alt="${esc(loc(app.name))}" loading="lazy" />
+                <img src="${safeUrl(normalizeImageUrl(app.thumbnail || (app.images && app.images[0]) || HERO_ART))}" alt="${esc(loc(app.name))}" loading="lazy" />
                 <div class="card-gloss-sheen"></div>
                 ${app.badge ? `<span class="card-badge">${esc(loc(app.badge))}</span>` : ''}
               </div>
@@ -1955,8 +1958,8 @@
               <div>
                 <div class="gallery-stage">
                   <div class="gallery-main" id="galleryMain">
-                    <img id="galleryBackdropImg" class="gallery-backdrop-img" src="${safeUrl(images[state.galleryIdx])}" alt="" aria-hidden="true" />
-                    <img id="galleryMainImg" class="gallery-main-img" src="${safeUrl(images[state.galleryIdx])}" alt="${esc(loc(app.name))}" />
+                    <img id="galleryBackdropImg" class="gallery-backdrop-img" src="${safeUrl(normalizeImageUrl(images[state.galleryIdx]))}" alt="" aria-hidden="true" />
+                    <img id="galleryMainImg" class="gallery-main-img" src="${safeUrl(normalizeImageUrl(images[state.galleryIdx]))}" alt="${esc(loc(app.name))}" />
                     <div class="card-gloss-sheen"></div>
                     ${images.length > 1 ? `
                       <button type="button" class="gal-arrow gal-prev" id="galPrevBtn" aria-label="Previous image">‹</button>
@@ -1971,7 +1974,7 @@
                     <div class="gallery-thumbs" id="galleryThumbs">
                       ${images.map((im, idx) => `
                         <button type="button" class="thumb-btn ${idx === state.galleryIdx ? 'active' : ''}" data-thumb="${idx}" aria-label="View image ${idx + 1}">
-                          <img src="${safeUrl(im)}" alt="" loading="lazy" />
+                          <img src="${safeUrl(normalizeImageUrl(im))}" alt="" loading="lazy" />
                         </button>
                       `).join('')}
                     </div>
@@ -2012,7 +2015,7 @@
                   <button type="button" class="btn btn-ghost" id="openInstallModalBtn">📲 ${t('installBtn')}</button>
                   <button type="button" class="qr-share-trigger" id="openQrShareBtn" aria-label="${esc(t('qrShareTitle'))}">
                     <div class="qr-mini" id="miniQrBox"></div>
-                    <div style="flex:1;">
+                    <div style="flex:1; min-width:0;">
                       <div style="font-weight:700; color:var(--ink-primary); margin-bottom:2px;">${t('qrShareTitle')}</div>
                       <div style="font-size:0.84rem; color:var(--ink-secondary);">${t('qrShareSub')}</div>
                     </div>
@@ -2085,7 +2088,7 @@
           imgEl.classList.add('is-swapping');
           if (bgEl) bgEl.style.opacity = '0.15';
           setTimeout(() => {
-            const nextSrc = safeUrl(images[wrapped]);
+            const nextSrc = safeUrl(normalizeImageUrl(images[wrapped]));
             imgEl.src = nextSrc;
             if (bgEl) { bgEl.src = nextSrc; bgEl.style.opacity = ''; }
             imgEl.classList.remove('is-swapping');
@@ -2348,7 +2351,7 @@
           </div>
           <div class="lightbox-stage" id="lbStage">
             ${imgUrls.length > 1 ? `<button type="button" class="lightbox-nav lightbox-prev" id="lbPrevBtn" aria-label="Previous image">‹</button>` : ''}
-            <img id="lbImg" class="lightbox-img" src="${safeUrl(imgUrls[cur])}" alt="" draggable="false" referrerpolicy="no-referrer" />
+            <img id="lbImg" class="lightbox-img" src="${safeUrl(normalizeImageUrl(imgUrls[cur]))}" alt="" draggable="false" referrerpolicy="no-referrer" />
             ${imgUrls.length > 1 ? `<button type="button" class="lightbox-nav lightbox-next" id="lbNextBtn" aria-label="Next image">›</button>` : ''}
           </div>
           <div class="lightbox-hint">${imgUrls.length > 1 ? 'Hold image to zoom · Swipe left/right to browse' : 'Hold image to zoom'}</div>
@@ -2356,7 +2359,7 @@
             <div class="lightbox-thumbs" id="lbThumbs">
               ${imgUrls.map((u, idx) => `
                 <button type="button" class="lightbox-thumb ${idx === cur ? 'active' : ''}" data-lb-idx="${idx}" aria-label="View image ${idx + 1}">
-                  <img src="${safeUrl(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" />
+                  <img src="${safeUrl(normalizeImageUrl(u))}" alt="" loading="lazy" referrerpolicy="no-referrer" />
                 </button>
               `).join('')}
             </div>
@@ -2397,7 +2400,7 @@
           cur = (nextIdx + imgUrls.length) % imgUrls.length;
           lbImg.classList.add('is-swapping');
           setTimeout(() => {
-            lbImg.src = safeUrl(imgUrls[cur]);
+            lbImg.src = safeUrl(normalizeImageUrl(imgUrls[cur]));
             lbImg.classList.remove('is-swapping');
           }, 80);
           lbCounter.textContent = `${cur + 1} / ${imgUrls.length}`;

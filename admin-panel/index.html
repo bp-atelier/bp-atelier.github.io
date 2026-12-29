@@ -993,7 +993,7 @@
         if (get('lastUpdated') !== undefined) d.lastUpdated = get('lastUpdated');
         if (get('fileSize') !== undefined) d.fileSize = get('fileSize');
         if (get('tags') !== undefined) d.tags = get('tags').split(',').map(s => s.trim()).filter(Boolean);
-        if (get('thumbnail') !== undefined) d.thumbnail = get('thumbnail').trim();
+        if (get('thumbnail') !== undefined) d.thumbnail = normalizeImageUrl(get('thumbnail').trim());
 
         form.querySelectorAll('[data-rn-idx]').forEach(row => {
           const i = Number(row.getAttribute('data-rn-idx'));
@@ -1833,7 +1833,7 @@
           document.getElementById('addImgBtn').addEventListener('click', () => {
             syncDraftFromDom();
             const inp = document.getElementById('newImgUrlInput');
-            const url = (inp.value || '').trim();
+            const url = normalizeImageUrl((inp.value || '').trim());
             if (!url) return toast('Paste an image or GIF URL first.');
             state.draftApp.images.push(url);
             render();

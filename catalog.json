@@ -445,11 +445,11 @@
       },
       "thumbnail": "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/cover.png",
       "images": [
-        "https://github.com/bp-atelier/shor/blob/main/storefront/01-hero.png",
-        "https://github.com/bp-atelier/shor/blob/main/storefront/02-core-flow.png",
-        "https://github.com/bp-atelier/shor/blob/main/storefront/03-standout-feature.png",
-        "https://github.com/bp-atelier/shor/blob/main/storefront/04-theme-or-customization.png",
-        "https://github.com/bp-atelier/shor/blob/main/storefront/05-payoff.png"
+        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/shor/main/storefront/05-payoff.png"
       ],
       "releaseNotes": [
         {
