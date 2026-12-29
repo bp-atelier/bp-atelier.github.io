@@ -675,6 +675,110 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/zero-kata"
+    },
+    {
+      "slug": "chauka",
+      "name": {
+        "en": "Chauka",
+        "hi": "चौका"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-27",
+      "lastUpdated": "2026-12-29",
+      "fileSize": "745 KB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/Chauka/",
+      "githubUrl": "https://github.com/bp-atelier/Chauka",
+      "tags": [
+        "Offline-First",
+        "Games",
+        "3D Board Game",
+        "Connect-4",
+        "AI Opponent",
+        "PWA"
+      ],
+      "shortDesc": {
+        "en": "Tactile 3D Connect-4 with a clever AI, 5 scenic worlds, 8 procedural soundtracks, and 100% offline play.",
+        "hi": "3D Connect-4, स्मार्ट AI, 5 शानदार थीम और 8 बिल्ट-इन म्यूज़िक ट्रैक—बिना ऐड और बिना इंटरनेट के।"
+      },
+      "longDesc": {
+        "en": [
+          "# Chauka",
+          "**3D Connect-4 that actually feels heavy, warm, and alive.**",
+          "Most browser board games look like flat spreadsheets wrapped in banner ads. You wait for popups, squint at stiff icons, and lose the match the second your signal drops. Chauka strips all that noise away and puts a tactile, sunlit 3D Connect-4 board right in your browser—ready in seconds, completely offline.",
+          "## Why It Hits Different",
+          "Drop a coral-orange disc into the center column and hear the pitch climb gently as the stack gets taller, complete with subtle micro-bounces and a faint shake of the frame. Switch the scenery from a sunlit **Park** bench to **Stadium** dusk floodlights, flip on **Indian Classical** (with a warm tanpura drone and soft tabla pulse) or **Lo-Fi** vinyl crackle, and suddenly a five-minute break feels like a tiny tabletop escape.",
+          "Even the AI has personality. Instead of snapping a piece instantly onto the board, `ChaukaAI` runs inside a background Web Worker, sweeps across candidate columns, occasionally feints toward a decoy slot, and lets you pick whether it plays first or second.",
+          "## What's Inside",
+          "- **Real-Time 3D Board & Lighting:** Rendered with Babylon.js (`WebGPU` / `WebGL2`), complete with bevelled framing, responsive framing for phones and desktops, and subtle camera parallax or device-tilt depth.\n- **Pass-and-Play or Smart AI:** Duel a friend on the same screen with custom names, or challenge `ChaukaAI` across **Easy**, **Normal**, and **Hard** difficulties with selectable turn order.\n- **5 Built-In Scenic Worlds:** Jump between **Park**, **Cafe**, **Living Room**, **Conference Hall**, and **Stadium**—all procedurally built so they work offline without heavy remote downloads.\n- **8 Procedural Soundtracks + SFX:** Switch live between **Indian Classical**, **Serene**, **Country**, **Rock**, **EDM**, **Jazz**, **Hip Hop**, and **Lo-Fi** (or **None**) with a 1-second equal-power crossfade. Toggle synthesized SFX anytime.\n- **5 Unlockable Disc Finishes:** Start with **Classic Vibrant**, then earn **Carved Teak** (3 Chaukas), **Brushed Brass** (3 win streak), **Frosted Glass** (10 Chaukas), and **Glowing Neon** (beat Hard AI).\n- **Graphics Quality Control:** Choose **Auto**, **High**, or **Battery Saver** to match your device and battery mood.",
+          "### Little Details You'll Notice",
+          "- **Pitch-Escalating Drops:** Every row up the board nudges the wooden-resin impact sound slightly higher so full columns sound tense and crisp.\n- **3-in-a-Row Tension:** When either player creates an active threat, a subtle low-volume swell builds the stakes without getting in your way.\n- **Cancelable Touch Aiming:** Slide across columns on mobile to aim—if you change your mind, just drag downward to cancel the drop.\n- **Engraved Player Motifs:** Player 1 discs carry concentric rings and Player 2 discs carry an 8-point sunburst, keeping both sides easy to tell apart even at a glance.",
+          "## Built to Respect Your Device",
+          "- **100% Offline-First:** Plays in airplanes, subways, and dead zones right after first load.\n- **Zero Logins, Zero Ads, Zero Tracking:** No accounts, no analytics beacons, no popups.\n- **Local-Only Data:** Names, stats, preferences, and unlocked finishes stay inside your browser's IndexedDB and Cache API.\n- **Installable PWA:** Add it straight to your home screen for a full-screen app feel.",
+          "## Made For Moments Like This",
+          "- **Waiting on coffee or a train:** One quick round against Normal AI with Lo-Fi humming in your earbuds.\n- **Passing the phone across the table:** Local 2-player matches where whoever spots the diagonal Chauka first wins bragging rights.\n- **Grinding for the neon glow:** Stepping up to Hard AI until you finally crack it and unlock the **Glowing Neon** discs.",
+          "## Screenshots",
+          "![Active 3D match in the sunlit Park environment with engraved coral and teal discs](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/01-hero.png)",
+          "![Dusk Stadium floodlights transformation mid-match](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/02-core-flow.png)",
+          "![Settings sound tab featuring 8 procedural music genres and SFX controls](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/03-standout-feature.png)",
+          "![5 built-in scenic worlds and unlockable disc finishes](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/04-theme-or-customization.png)",
+          "![About panel with local stats, cache control, My Website, and Send a Tip](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/05-about-support.png)"
+        ],
+        "hi": [
+          "# चौका (Chauka)",
+          "**असली 3D फ़ील वाला Connect-4, बिना ऐड और बिना झंझट।**",
+          "ज़्यादातर ब्राउज़र बोर्ड गेम बैनर ऐड और फ़्लैट, बोरिंग ग्रिड से भरे होते हैं। नेटवर्क थोड़ा गया तो गेम वहीं अटक जाता है। **Chauka** में ऐसा कुछ नहीं है—ऐप खोलते ही एक शानदार 3D बोर्ड आपके सामने होता है, तेज़, साफ़-सुथरा और पूरी तरह ऑफ़लाइन।",
+          "## ये अलग क्यों लगता है?",
+          "जैसे ही आप कोरल-ऑरेंज डिस्क किसी कॉलम में गिराते हो, उसकी हल्की टक-टक और माइक्रो-बाउंस आवाज़ के साथ बोर्ड हल्का-सा वाइब्रेट होता है—ऊपर की रो भरने के साथ पिच भी धीरे-धीरे चढ़ती है। एक टैप में **Park** की धूप से **Stadium** की फ़्लडलाइट्स में स्विच करो, बैकग्राउंड में **Indian Classical** (तानपुरा ड्रोन और हल्की तबला बीट के साथ) या **Lo-Fi** चलाओ, और पाँच मिनट का ब्रेक भी मज़ेदार हो जाता है।",
+          "यहाँ तक कि AI भी सीधा पत्थर नहीं पटकता। `ChaukaAI` अलग Web Worker में सोचता है, कॉलम के ऊपर घूमता है, कभी-कभी फ़ेक मूव दिखाता है, और आप तय कर सकते हो कि पहले चाल आपकी होगी या AI की।",
+          "## अंदर क्या-क्या मिलता है?",
+          "- **असली 3D बोर्ड और लाइटिंग:** Babylon.js (`WebGPU` / `WebGL2`) से बना स्मूथ 3D बोर्ड, फ़ोन और डेस्कटॉप दोनों के लिए सही फ़्रेमिंग और हल्के कैमरा पैरालैक्स के साथ।\n- **2-प्लेयर लोकल या स्मार्ट AI:** एक ही स्क्रीन पर दोस्त के साथ खेलो या **Easy**, **Normal** और **Hard** लेवल पर `ChaukaAI` से भिड़ो।\n- **5 बिल्ट-इन थीम (Worlds):** **Park**, **Cafe**, **Living Room**, **Conference Hall**, और **Stadium**—सब ऐप के अंदर ही बने हैं, इसलिए ऑफ़लाइन भी तुरंत खुलते हैं।\n- **8 प्रोसीजरल म्यूज़िक ट्रैक + SFX:** **Indian Classical**, **Serene**, **Country**, **Rock**, **EDM**, **Jazz**, **Hip Hop**, और **Lo-Fi** (या **None**)—1 सेकंड के स्मूथ क्रॉसफ़ेड के साथ।\n- **5 अनलॉक होने वाले डिस्क फ़िनिश:** शुरुआत में **Classic Vibrant**, और जीत के साथ **Carved Teak** (3 चौके), **Brushed Brass** (3 विन स्ट्रीक), **Frosted Glass** (10 चौके) और **Glowing Neon** (Hard AI को हराने पर)।\n- **ग्राफ़िक्स क्वालिटी सेटिंग:** अपने फ़ोन या बैटरी के हिसाब से **Auto**, **High** या **Battery Saver** चुनो।",
+          "### छोटे-छोटे डिटेल्स जो नोटिस होंगे",
+          "- **पिच बदलने वाली ड्रॉप साउंड:** कॉलम जितना ऊँचा भरता है, डिस्क गिरने की आवाज़ उतनी ही क्रिस्प और थोड़ी हाई-पिच होती जाती है।\n- **3-इन-ए-रो टेंशन:** जब किसी की जीत बस एक चाल दूर होती है, तो हल्का-सा टेंशन साउंड माहौल बना देता है।\n- **टच ड्रैग से ऐम और कैंसल:** फ़ोन पर उँगली स्लाइड करके कॉलम चुनो—मन बदल जाए तो नीचे खींचकर ड्रॉप कैंसल कर दो।\n- **अलग-अलग पैटर्न वाली डिस्क:** Player 1 की डिस्क पर गोल रिंग्स और Player 2 पर 8-पॉइंट सनबर्स्ट बना है, इसलिए दूर से भी पहचानना आसान है।",
+          "## भरोसा और प्राइवेसी",
+          "- **100% ऑफ़लाइन-फ़र्स्ट:** एक बार लोड होने के बाद फ़्लाइट या मेट्रो में भी आराम से खेलो।\n- **कोई लॉगिन नहीं, कोई ऐड नहीं, कोई ट्रैकिंग नहीं:** सीधे खेलो, बिना किसी पॉपअप या साइन-अप के।\n- **सारा डेटा सिर्फ़ आपके फ़ोन में:** नाम, स्टैट्स, सेटिंग्स और अनलॉक किए हुए फ़िनिश लोकल IndexedDB और Cache API में सेव रहते हैं।\n- **होम स्क्रीन पर इंस्टॉल करो:** ब्राउज़र से सीधे PWA इंस्टॉल करके फुल-स्क्रीन ऐप की तरह चलाओ।",
+          "## किन पलों के लिए बेस्ट है?",
+          "- **कॉफ़ी या ट्रेन का इंतज़ार:** ईयरबड्स में Lo-Fi लगाओ और Normal AI के साथ एक झटपट मैच।\n- **दोस्त के साथ एक ही फ़ोन पर:** पास-एंड-प्ले मोड में देखो कौन पहले डायगोनल चौका मारता है।\n- **Glowing Neon अनलॉक करने का चैलेंज:** Hard AI को हराने तक रीमैच का सिलसिला।",
+          "## स्क्रीनशॉट्स",
+          "![धूप वाले Park थीम में चलता हुआ 3D मैच और पैटर्न वाली डिस्क](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/01-hero.png)",
+          "![एक टैप में Stadium की फ़्लडलाइट्स वाला माहौल](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/02-core-flow.png)",
+          "![8 बिल्ट-इन म्यूज़िक ट्रैक और साउंड इफ़ेक्ट्स वाली Sound सेटिंग्स](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/03-standout-feature.png)",
+          "![5 बिल्ट-इन 3D थीम और अनलॉक होने वाले डिस्क फ़िनिश](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/04-theme-or-customization.png)",
+          "![About सेक्शन: लोकल स्टैट्स, कैश कंट्रोल, My Website और Send a Tip](https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/05-about-support.png)"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/Chauka/main/storefront/05-about-support.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-29",
+          "notes": {
+            "en": "Initial public launch with 3D Connect-4, Web Worker AI (Easy/Normal/Hard), 5 procedural environments, 8 music tracks, unlockable disc finishes, and BP Atelier support.",
+            "hi": "पहला पब्लिक लॉन्च: 3D Connect-4, स्मार्ट AI, 5 थीम, 8 बिल्ट-इन म्यूज़िक ट्रैक, अनलॉक होने वाले डिस्क फ़िनिश और पूरा ऑफ़लाइन सपोर्ट।"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Feels like dropping real wooden-resin discs on a park bench—zero ads, zero lag, and that Hard AI actually makes you think.",
+            "hi": "ऐसा लगता है सच में असली डिस्क गिरा रहे हो—कोई ऐड नहीं, कोई लैग नहीं, और Hard AI सच में दिमाग़ लगवाता है।"
+          },
+          "author": "BP Atelier"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/Chauka"
     }
   ]
 }
