@@ -1353,7 +1353,8 @@
           copiedToast: 'Copied to clipboard!',
           supportTitle: 'Send a Tip', tipKicker: 'With Gratitude',
           tipPayeeName: 'Payee Name', tipNote: 'Note', tipCopy: 'Copy', tipCopied: 'Copied',
-          tipOpenUpi: 'Open UPI App', tipUpi: 'Copy UPI ID', tipCoffee: 'Buy Me a Coffee',
+          tipHint: 'In India? Scan with any UPI app, or copy the UPI ID and paste it in Paytm / PhonePe / GPay / BHIM. Outside India or paying by card/PayPal? Use Buy Me a Coffee.',
+          tipUpi: 'Copy UPI ID', tipCoffee: 'Buy Me a Coffee',
           tipThanks: 'Thank you sincerely for your kindness and support.',
           tipCopiedToast: 'UPI ID copied',
           aboutTitle: 'About BP Atelier', githubBtn: 'Visit GitHub Repository',
@@ -1394,7 +1395,8 @@
           copiedToast: 'कॉपी हो गया!',
           supportTitle: 'सहयोग करें', tipKicker: 'कृतज्ञता सहित',
           tipPayeeName: 'प्राप्तकर्ता', tipNote: 'नोट', tipCopy: 'कॉपी', tipCopied: 'कॉपी हुआ',
-          tipOpenUpi: 'UPI ऐप खोलें', tipUpi: 'UPI ID कॉपी करें', tipCoffee: 'Buy Me a Coffee',
+          tipHint: 'भारत से हैं? किसी भी UPI ऐप से QR स्कैन करें, या UPI ID कॉपी करके Paytm / PhonePe / GPay / BHIM में पेस्ट करें। विदेश से या कार्ड/PayPal से भुगतान करने के लिए Buy Me a Coffee उपयोग करें।',
+          tipUpi: 'UPI ID कॉपी करें', tipCoffee: 'Buy Me a Coffee',
           tipThanks: 'आपकी उदारता और सहयोग के लिए हार्दिक धन्यवाद।',
           tipCopiedToast: 'UPI ID कॉपी हो गई',
           aboutTitle: 'BP Atelier के बारे में', githubBtn: 'GitHub रिपॉज़िटरी देखें',
@@ -2141,7 +2143,6 @@
         const supportedApps = s.supportedApps || 'GPay · PhonePe · Paytm · BHIM';
         const qrImg = s.upiQrImage || 'assets/upi-qr.png';
         const coffeeUrl = s.coffeeUrl || 'https://buymeacoffee.com/beeshoepew';
-        const upiDeepLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&tn=${encodeURIComponent(paymentNote)}&cu=INR`;
 
         openModal(`
           <div class="tip-kicker">${esc(t('tipKicker'))}</div>
@@ -2175,9 +2176,10 @@
             </div>
           </div>
 
-          <div class="tip-actions">
-            <a class="btn btn-primary" href="${esc(upiDeepLink)}">📱 ${esc(t('tipOpenUpi'))}</a>
-            <a class="btn btn-ghost" href="${safeUrl(coffeeUrl)}" target="_blank" rel="noopener noreferrer">☕ ${esc(t('tipCoffee'))} ↗</a>
+          <p class="tip-thanks-note" style="margin: 10px 0 10px; line-height: 1.45;">${esc(t('tipHint'))}</p>
+
+          <div class="tip-actions" style="grid-template-columns: 1fr;">
+            <a class="btn btn-primary" href="${safeUrl(coffeeUrl)}" target="_blank" rel="noopener noreferrer">☕ ${esc(t('tipCoffee'))} ↗</a>
           </div>
 
           <p class="tip-thanks-note">${esc(t('tipThanks'))}</p>
