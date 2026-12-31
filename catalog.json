@@ -69,73 +69,116 @@
         "en": "GitaZ",
         "hi": "गीताZ"
       },
-      "version": "v1.0.1",
+      "version": "v1.0.2",
       "releaseDate": "2026-12-27",
-      "lastUpdated": "2026-12-28",
-      "fileSize": "25.5 MB",
+      "lastUpdated": "2026-12-31",
+      "fileSize": "25.4 MB",
       "badge": {
-        "en": "New",
-        "hi": "New"
+        "en": "Updated",
+        "hi": "अपडेटेड"
       },
       "launchUrl": "https://bp-atelier.github.io/GitaZ/",
       "githubUrl": "https://github.com/bp-atelier/GitaZ",
       "tags": [
         "Offline-First",
-        "Religious",
-        "Book"
+        "Spirituality",
+        "Books",
+        "Reader",
+        "Multilingual",
+        "PWA"
       ],
       "shortDesc": {
-        "en": "Srimad Bhagawad Gita",
-        "hi": "श्रीमद भगवद गीता"
+        "en": "Read all 701 Bhagavad Gita verses like calm, unhurried stories in 24 languages—with audio, insights, and shareable quote cards.",
+        "hi": "701 भगवद गीता श्लोक 24 भाषाओं में शांत स्टोरी की तरह पढ़ो—ऑडियो, भावार्थ और शेयर करने लायक कोट कार्ड्स के साथ।"
       },
       "longDesc": {
         "en": [
-          "Radhe Radhe, Jai Shri Krishna.",
-          "> Special thanks to",
-          "![credits](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/credits.png)"
+          "# GitaZ — Calm wisdom, one verse at a time",
+          "Most Gita apps read like cramped PDFs dumped onto a phone screen—tiny text, loud banners, and a wall of menus before you even reach a single shloka. **GitaZ** flips that. Open it, and you get one verse breathing in quiet space, dressed in warm dusk light, ready for a swipe.",
+          "## Why It Hits Different",
+          "Reading the Bhagavad Gita shouldn't feel like homework. GitaZ borrows the easy rhythm of tapping through stories and slows it down to a breath. Tap the right side to move forward, left to step back, or just swipe across the card. Every chapter carries its own subtle color mood—shifting softly behind the words as you move from Arjuna's hesitation to stillness.",
+          "And when a verse hits close to home, you don't have to leave the screen to look it up. Tap **Unpack** and the original Sanskrit, transliteration, deeper commentary, and a grounded modern takeaway slide right up.",
+          "## What's Inside",
+          "- **All 18 chapters, 701 verses, zero clutter:** Read the complete Srimad Bhagavad Gita one unhurried card at a time, with a thin progress bar keeping track without nagging you.\n- **24 languages, proper native scripts:** Switch between English, Sanskrit, 10 Indian languages (Hindi, Punjabi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia, Malayalam), and 12 international languages (Simplified Chinese, Spanish, German, Japanese, French, Brazilian Portuguese, Korean, Russian, Italian, Dutch, Polish, Turkish). Language packs load on demand so the app stays light.\n- **Unpack any verse in one tap:** See the original Sanskrit Devanagari, romanized transliteration, Deeper Meaning commentary, and a crisp Modern Take without leaving your place.\n- **Share cards that actually look good:** Copy the verse as clean text, or export a ready-to-post PNG quote card in **Story (9:16)** or **Post (1:1)** format, matched to your active chapter mood, theme, and language.\n- **Jump straight to `2.47` (or search by vibe):** Open the Chapters sheet to browse with mood dots, type a verse reference like `2.47` to jump straight there, or search across tags, text, and transliteration.\n- **Listen aloud:** Hit **Listen** on any verse or inside the Unpack sheet to hear it read aloud using your device's built-in speech voices.\n- **Save what stays with you:** Heart your favorite verses, then filter straight to your Saved deck when you need a quiet refresher.\n- **Dark Dusk & Warm Parchment modes:** Swap between deep obsidian dark mode and soft paper-like light mode, plus adjust reading text size with `A−` / `A+` (four comfort steps).",
+          "### Little Details You'll Notice",
+          "- **Gentle keyboard control:** On desktop, press the Left/Right arrow keys or Spacebar to drift through verses.\n- **Subtle tactile feedback:** Saving a verse sends up a tiny floating heart; opening a sheet lets the ambient glow breathe behind it.\n- **Remembers your exact spot:** Close the tab mid-chapter and GitaZ opens right back to the verse, language, theme, and text size you left behind.\n- **Open-source gratitude built in:** Full attribution lives right inside the app—Vedic Scriptures Open Dataset (`vedicscriptures.github.io`), Swami Gambirananda, Swami Ramsukhdas (with Swami Tejomayananda for Chapter 13 alignment), A.C. Bhaktivedanta Swami Prabhupada, and Swami Chinmayananda.",
+          "## Zero-Friction Trust",
+          "- **100% free, zero ads, zero paywalls.**\n- **No sign-up or login.** Open and read immediately.\n- **No tracking or analytics.** Nothing leaves your browser.\n- **Local-only storage.** Saved verses, reading progress, theme, language, and font size stay on your device.\n- **Offline-ready PWA.** Install it to your home screen; cached shells and loaded language packs work even without signal.",
+          "## Made For Moments Like This",
+          "- **Two quiet minutes before bed:** Switch to Dark Dusk mode, read three verses instead of doomscrolling, and put the phone down calm.\n- **Sharing a verse that hit hard:** Generate a clean 9:16 quote card in Hindi or English for your WhatsApp status or Instagram Story in two taps.\n- **Finding that one line you half-remember:** Open Chapters, type `2.47` or a keyword, and land right on the shloka and its meaning.",
+          "## Inside GitaZ",
+          "![Dark Dusk reading card displaying Bhagavad Gita Chapter 2, Verse 47 with amber mood glow and Listen control](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/01-hero.png)",
+          "![Unpack sheet showing original Sanskrit, transliteration, and Deeper Meaning commentary](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/02-core-flow.png)",
+          "![Share Verse sheet with live 9:16 Story quote card preview matched to chapter mood](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/03-standout-feature.png)",
+          "![Warm Parchment Light Mode reading Chapter 2, Verse 47 in Hindi with Devanagari typography](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/04-theme-or-customization.png)",
+          "![Chapters drawer with color mood dots and instant jump or keyword search](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/05-chapters.png)",
+          "![Language picker displaying 24 Indian and international languages in native scripts](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/06-languages.png)"
         ],
         "hi": [
-          "राधे राधे, जय श्री कृष्णा"
+          "# GitaZ — शांत मन से, एक वक़्त में एक श्लोक",
+          "अक्सर गीता वाले ऐप्स फ़ोन पर भारी PDF जैसे लगते हैं—छोटा फ़ॉन्ट, चिल्लाते हुए बैनर और श्लोक पढ़ने से पहले मेन्यू की दीवार। **GitaZ** बिल्कुल उल्टा है। ऐप खोलो, और सामने बस एक श्लोक—हल्की रोशनी, साफ़ जगह और सुकून के साथ। बस स्वाइप करो और पढ़ते जाओ।",
+          "## ये ऐप अलग क्यों महसूस होता है",
+          "भगवद गीता पढ़ना कोई बोरिंग असाइनमेंट नहीं होना चाहिए। GitaZ में स्टोरी स्वाइप करने जैसा आसान फ्लो है, बस रफ़्तार थोड़ी धीमी और शांत है। आगे बढ़ने के लिए राइट टैप करो, पीछे जाने के लिए लेफ़्ट, या सीधा कार्ड स्वाइप कर दो। हर अध्याय का अपना हल्का सा कलर मूड है—जैसे-जैसे आगे बढ़ोगे, बैकग्राउंड का रंग भी धीरे-धीरे बदलता रहेगा।",
+          "अगर कोई श्लोक दिल को छू जाए, तो अलग से कहीं सर्च करने की ज़रूरत नहीं। बस **भावार्थ (Unpack)** पर टैप करो—ओरिजिनल संस्कृत, लिप्यंतरण (transliteration), गहरा अर्थ और मॉडर्न टेक, सब वहीं खुल जाएगा।",
+          "## ऐप के अंदर क्या-क्या है",
+          "- **पूरे 18 अध्याय, 701 श्लोक, बिना किसी शोर के:** एक बार में एक कार्ड पढ़ो। ऊपर पतली सी प्रोग्रेस बार बस धीरे से बताती रहती है कि आप कहाँ तक पहुँचे हो।\n- **24 भाषाएँ, असली स्क्रिप्ट के साथ:** इंग्लिश, संस्कृत, 10 भारतीय भाषाएँ (हिन्दी, पंजाबी, बंगाली, मराठी, तेलुगु, तमिल, गुजराती, कन्नड़, उड़िया, मलयालम) और 12 इंटरनेशनल भाषाएँ (चीनी, स्पेनिश, जर्मन, जापानी, फ्रेंच, पुर्तगाली, कोरियाई, रूसी, इटैलियन, डच, पोलिश, तुर्की)। लैंग्वेज पैक ज़रूरत पड़ने पर लोड होते हैं, इसलिए ऐप हल्का रहता है।\n- **एक टैप में गहरा अर्थ (Unpack):** मूल संस्कृत श्लोक, transliteration, डीपर मीनिंग और आज के ज़माने का आसान मतलब एक ही शीट में।\n- **बढ़िया दिखने वाले शेयर कार्ड्स:** श्लोक को सिंपल टेक्स्ट की तरह कॉपी करो, या फिर **Story (9:16)** और **Post (1:1)** साइज़ में रेडी-टू-शेयर इमेज कार्ड डाउनलोड/शेयर करो—वो भी उसी थीम, मूड और भाषा में।\n- **सीधा `2.47` पर जंप करो या कीवर्ड से ढूंढो:** चैप्टर्स शीट खोलो, मूड डॉट्स के साथ अध्याय देखो, या सर्च बॉक्स में सीधा `2.47` या कोई शब्द लिखकर तुरंत उस श्लोक पर पहुँच जाओ।\n- **सुनो भी:** किसी भी श्लोक या उसके भावार्थ पर **सुनें (Listen)** दबाओ और अपने फ़ोन की आवाज़ में आराम से सुनो।\n- **पसंदीदा श्लोक सेव करो:** दिल वाले आइकन पर टैप करके अपने फ़ेवरेट श्लोक सेव करो और जब मन करे, सिर्फ़ सेव किए गए श्लोक ही पढ़ो।\n- **डार्क डस्क और वार्म पार्चमेंट मोड:** रात के लिए सुकून वाला डार्क मोड और दिन के लिए काग़ज़ जैसा हल्का लाइट मोड। साथ में `A−` / `A+` से फ़ॉन्ट साइज़ अपने हिसाब से सेट करो।",
+          "### वो छोटी बातें जो आपको पसंद आएंगी",
+          "- **डेस्कटॉप पर कीबोर्ड से पढ़ो:** Left/Right एरो की या Spacebar दबाओ और श्लोक बदलते जाओ।\n- **हल्के, प्यारे एनीमेशन:** श्लोक सेव करने पर छोटा सा हार्ट ऊपर तैरता है और शीट्स के पीछे बैकग्राउंड का ग्लो सांस लेता रहता है।\n- **वहीं से शुरू, जहाँ छोड़ा था:** ऐप बंद करके बाद में खोलो—आपका पिछला श्लोक, भाषा, थीम और टेक्स्ट साइज़ सब याद रहता है।\n- **ओपन-सोर्स को पूरा क्रेडिट:** ऐप के Credits सेक्शन में सभी स्रोत साफ़ लिखे हैं—Vedic Scriptures Open Dataset (`vedicscriptures.github.io`), स्वामी गम्भीरानन्द, स्वामी रामसुखदास (अध्याय 13 अलाइनमेंट के लिए स्वामी तेजोमयानन्द), ए.सी. भक्तिवेदान्त स्वामी प्रभुपाद और स्वामी चिन्मयानन्द।",
+          "## कोई झंझट नहीं, सीधा भरोसा",
+          "- **100% फ्री—कोई ऐड नहीं, कोई सब्सक्रिप्शन नहीं।**\n- **कोई लॉगिन झंझट नहीं।** बस ऐप खोलो और पढ़ना शुरू करो।\n- **कोई ट्रैकिंग या एनालिटिक्स नहीं।** आपका डेटा कहीं नहीं भेजा जाता।\n- **सब कुछ आपके फ़ोन में सेव।** सेव किए गए श्लोक, प्रोग्रेस, थीम, भाषा और फ़ॉन्ट साइज़ सिर्फ़ ब्राउज़र की लोकल स्टोरेज में रहते हैं।\n- **ऑफ़लाइन चलने वाला PWA:** होम स्क्रीन पर इंस्टॉल कर लो। एक बार खुले हुए लैंग्वेज पैक और ऐप शेल बिना इंटरनेट के भी खुलते हैं।",
+          "## इन पलों के लिए परफेक्ट",
+          "- **सोने से पहले 2 शांत मिनट:** डार्क मोड ऑन करो, रील्स स्क्रॉल करने के बजाय तीन श्लोक पढ़ो और शांत मन से सो जाओ।\n- **स्टोरी या स्टेटस पर अच्छा श्लोक लगाना हो:** दो टैप में हिन्दी या इंग्लिश का साफ़ 9:16 कोट कार्ड बनाओ और WhatsApp या Instagram स्टोरी पर लगाओ।\n- **वो एक लाइन जो आधी याद है:** चैप्टर्स शीट खोलो, `2.47` या कोई कीवर्ड टाइप करो और सीधा श्लोक व उसके अर्थ पर पहुँच जाओ।",
+          "## ऐप की झलक",
+          "![डार्क डस्क मोड में अध्याय 2, श्लोक 47—हल्के एम्बर मूड ग्लो और Listen बटन के साथ](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/01-hero.png)",
+          "![Unpack शीट में मूल संस्कृत श्लोक, लिप्यंतरण और गहरा अर्थ](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/02-core-flow.png)",
+          "![Share Verse शीट में लाइव 9:16 Story कोट कार्ड प्रिव्यू](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/03-standout-feature.png)",
+          "![वार्म पार्चमेंट लाइट मोड में हिन्दी के देवनागरी फ़ॉन्ट में अध्याय 2, श्लोक 47](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/04-theme-or-customization.png)",
+          "![चैप्टर्स शीट में कलर मूड डॉट्स और तुरंत जंप/सर्च का ऑप्शन](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/05-chapters.png)",
+          "![लैंग्वेज पिकर में 24 भारतीय और इंटरनेशनल भाषाएँ अपनी असली स्क्रिप्ट में](https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/06-languages.png)"
         ]
       },
       "thumbnail": "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/cover.png",
       "images": [
-        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/01-preview.png",
-        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/02.-chapters.png",
-        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/03-languages.png"
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/05-chapters.png",
+        "https://raw.githubusercontent.com/bp-atelier/GitaZ/main/storefront/06-languages.png"
       ],
       "releaseNotes": [
+        {
+          "version": "v1.0.2",
+          "date": "2026-12-31",
+          "notes": {
+            "en": "Polished Hindi UI localization and chapter metadata, plus refreshed BP Atelier storefront assets and copy.",
+            "hi": "हिन्दी UI और अध्याय डिटेल्स को और बेहतर किया गया, साथ ही नया BP Atelier स्टोरफ्रंट और स्क्रीनशॉट्स जोड़े गए।"
+          }
+        },
         {
           "version": "v1.0.1",
           "date": "2026-12-28",
           "notes": {
-            "en": "Storefront changes",
-            "hi": "स्टोरफ्रंट वाले बदलाव। "
+            "en": "Storefront updates.",
+            "hi": "स्टोरफ्रंट वाले बदलाव।"
           }
         },
         {
           "version": "v1.0.0",
           "date": "2026-12-27",
           "notes": {
-            "en": "Added new languages",
-            "hi": "नए भाषाओ को जोड़ा "
+            "en": "Added multi-language verse and insight packs.",
+            "hi": "नई भाषाओं के श्लोक और भावार्थ पैक जोड़े गए।"
           }
         }
       ],
       "reviews": [
         {
           "text": {
-            "en": "Story ke liye acche hein",
-            "hi": "Story ke liye acche hein"
+            "en": "Feels like a calm breathing room on my phone. The 9:16 quote cards and chapter mood shifts make reading the Gita a daily habit.",
+            "hi": "फ़ोन में एक शांत सुकून जैसा महसूस होता है। 9:16 कोट कार्ड्स और हर अध्याय का बदलता कलर मूड इसे रोज़ पढ़ने लायक बनाता है।"
           },
-          "author": "BP"
-        },
-        {
-          "text": {
-            "en": "Nice Themes",
-            "hi": "Nice Themes"
-          },
-          "author": "Also BP"
+          "author": "BP Atelier"
         }
       ],
       "hidden": false,
