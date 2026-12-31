@@ -925,6 +925,106 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/mobiledarshak"
+    },
+    {
+      "slug": "solar-hisaab",
+      "name": {
+        "en": "Solar Hisaab",
+        "hi": "सोलर हिसाब"
+      },
+      "version": "v1.1.0",
+      "releaseDate": "2026-12-31",
+      "lastUpdated": "2026-12-31",
+      "fileSize": "743 KB",
+      "badge": {
+        "en": "Updated",
+        "hi": "अपडेटेड"
+      },
+      "launchUrl": "https://bp-atelier.github.io/solar-hisaab/",
+      "githubUrl": "https://github.com/bp-atelier/solar-hisaab",
+      "tags": [
+        "Offline-First",
+        "Utility",
+        "Solar",
+        "Calculator",
+        "India",
+        "Bilingual"
+      ],
+      "shortDesc": {
+        "en": "Offline bilingual solar sizing calculator, bill vs. solar visualizer, 2D house diagram, anti-scam quote auditor & 12-chapter wiki.",
+        "hi": "ऑफ़लाइन सोलर कैलकुलेटर, बिल बनाम सोलर तुलना, 2D घर नक्शा, एंटी-स्कैम कोटेशन जांच और 12-चैप्टर हिंदी/इंग्लिश विकी।"
+      },
+      "longDesc": {
+        "en": [
+          "# Solar Hisaab — Know your real solar size before a dealer sends a quote.",
+          "Buying solar in India shouldn't feel like guessing blind while a salesperson throws around `kWp`, `C10`, `MPPT`, and a single lump-sum WhatsApp price. Most homeowners either get oversized into paying for steel they never use, or under-sized into a battery that dies by midnight. **Solar Hisaab** gives you the exact panel count, inverter rating, battery math, house diagram, and anti-scam quote check right inside your browser—100% offline, in English and Hindi.",
+          "## Why It Hits Different",
+          "No lead-gen forms asking for your phone number. No \"callback from our solar advisor.\" You open the app, tap the appliances you actually run, and watch your real kW, daily units, and fair market price update in milliseconds. Compare it directly against your last electricity bill, visualize where the wires and batteries sit on an actual Indian house cutaway, and catch inflated quotes before you pay a single rupee in advance.",
+          "## What's Inside",
+          "- **Visual Load Calculator with Real Per-Item Math:** Pick from one-tap presets (*Small Home, WFH Desk, Kirana / Shop, Farm / Borewell*), tweak built-in appliances with distinct artwork, or add your own custom appliances—complete with a helper tip on where to read Watts (`W = V × A`) off the device sticker.\n- **Current Bill vs. Solar Generation Visualizer:** Enter your monthly units, per-unit rate, and fixed/government charges (or tap a sample bill). Watch your current monthly usage stack up against expected solar generation, including adjustable **Peak Sun Hours** and **Solar Generation Loss %**.\n- **2D House Layout & Airflow Diagram:** Check roof footprint warnings, elevated vs. low stands, tree/tank shade, DC/AC wire flow, and battery heat-trap alerts (because heat above 25°C quietly kills lead-acid batteries).\n- **Quote Check & Anti-Scam Auditor:** Drop in a vendor's kW pitch and lump-sum price to flag oversizing and price markups against an editable city-wise Bill of Materials (BOM). The **PM Surya Ghar Subsidy Awareness Note** is visible by default with December 2026 updates.\n- **12-Chapter Bilingual Solar Wiki:** Three-layer progressive guides (*Simple analogy → Practical buying table → Deep dive & vendor traps*) covering **Tubular Lead-Acid vs. Lithium LiFePO4**, **Peak Sun Hours**, **W / kW / kVA / kWh / Ah jargon**, **PM Surya Ghar 2026**, **PM-KUSUM**, **Net Metering**, **ALMM / DCR warranties**, **wiring safety**, and **monsoon ROI**.",
+          "### Little Details You'll Notice",
+          "- **Read Aloud Support:** Tap Listen on your calculated setup or any Wiki chapter to hear it spoken clearly in English or Hindi.\n- **One-Tap WhatsApp Summaries:** Export your exact appliance list, sizing, or quote audit as clean text you can drop straight into a dealer chat.\n- **Offline JSON Backups:** Save and reload your entire solar project locally with zero cloud accounts.\n- **Light & Dark Themes + Installable PWA:** Tuned for sunny rooftops and late-night bill checks, with a built-in Install button (and Safari Add to Home Screen guide) inside About.",
+          "## Zero-Friction Trust Bar",
+          "- **100% Offline-First** — runs locally after the first load\n- **Zero Login, Zero Ads, Zero Tracking** — never asks for your phone number\n- **Local-Only Data** — your appliances, bills, and quotes stay on your device\n- **Installable PWA** — works cleanly on Android, iOS, and desktop",
+          "## Made For Moments Like This",
+          "- **Comparing 3 dealer quotes on WhatsApp:** Enter each lump-sum price in *Quote Check* to see who is quietly adding 30% extra capacity or cheap wiring.\n- **Upgrading a home or shop with frequent power cuts:** Toggle between *Off-Grid*, *On-Grid*, and *Hybrid* to see when you actually need batteries—and whether Tubular Lead-Acid or Lithium LiFePO4 makes more sense over 10 years.\n- **Double-checking your electricity bill before calling a vendor:** Load your real monthly units and fixed charges to see how much of your bill solar can actually offset after real-world dust, heat, and inverter losses.",
+          "## Screenshot Walkthrough",
+          "![Active Solar Calculator showing the recommended setup banner and live Current Bill vs Solar Generation comparison bars](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/01-hero.png)",
+          "![Redesigned appliance cards displaying per-item daily Wh, monthly units, combined household total, and day/night usage chips](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/02-core-flow.png)",
+          "![Interactive 2D Indian house diagram showing roof panels, animated DC/AC wire flow, airflow safety, and callout labels](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/03-standout-feature.png)",
+          "![Quote Check tab in Dark Mode catching an oversized and inflated 5 kW vendor quote alongside the default PM Surya Ghar note](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/04-theme-or-customization.png)",
+          "![Expanded Solar Wiki drawer explaining Tubular Lead-Acid vs Lithium LiFePO4 batteries with a practical side-by-side table](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/05-payoff.png)"
+        ],
+        "hi": [
+          "# सोलर हिसाब — डीलर का कोटेशन आने से पहले अपनी असली सोलर ज़रूरत खुद जांचें।",
+          "भारत में सोलर लगवाना कई बार अंधेरे में तीर चलाने जैसा लगता है—डीलर `kWp`, `C10`, `MPPT` जैसे भारी शब्द बोलता है और व्हाट्सएप पर सिर्फ़ एक बड़ा सा टोटल बिल भेज देता है। नतीजा? या तो ज़रूरत से बड़ा सिस्टम चिपक जाता है, या बैटरी आधी रात को दम तोड़ देती है। **सोलर हिसाब** आपको अपने ब्राउज़र में ही सही प्लेट संख्या, इन्वर्टर साइज़, बैटरी का हिसाब, घर का नक्शा और एंटी-स्कैम कोटेशन जांच देता है—100% ऑफ़लाइन, इंग्लिश और हिंग्लिश/हिंदी दोनों में।",
+          "## यह ऐप अलग क्यों है?",
+          "न कोई फ़ोन नंबर मांगने वाला फ़ॉर्म, न किसी \"सोलर एडवाइज़र\" के बार-बार कॉल्स। बस ऐप खोलो, अपने घर या दुकान के उपकरण टैप करो, और पलक झपकते ही सही kW, रोज़ की यूनिट और सही बाज़ार खर्च सामने आ जाता है। अपने पिछले बिजली बिल से सीधी तुलना करो, 2D घर के नक्शे पर तारों का रास्ता व बैटरी की गर्मी सुरक्षा देखो, और एडवांस देने से पहले महँगा कोटेशन पकड़ लो।",
+          "## अंदर क्या-क्या है?",
+          "- **विज़ुअल लोड कैलकुलेटर और हर उपकरण का असली हिसाब:** एक-टैप प्रीसेट (*छोटा घर, WFH डेस्क, किराना / दुकान, खेत / बोरवेल*) चुनें, नई कलरफुल आर्टवर्क वाले कार्ड से उपकरण जोड़ें, या अपना खुद का कस्टम उपकरण ऐड करें—साथ में गाइड कि स्टीकर पर वॉट (`W = V × A`) कहाँ देखें।\n- **मौजूदा बिजली बिल बनाम सोलर उत्पादन:** महीने की यूनिट, प्रति यूनिट रेट और फिक्स्ड/सरकारी चार्ज डालें (या सैंपल बिल टैप करें)। अपने खुद के **Peak Sun Hours** और **सोलर लॉस (%)** के साथ साफ़ बार-चार्ट में देखें कि सोलर आपका कितना बिल बचाएगा।\n- **2D घर का नक्शा और हवा का बहाव:** छत की जगह कम होने की चेतावनी, ऊंचा बनाम नीचा स्टैंड, पेड़/टंकी की छाया, DC/AC तारों का फ्लो और बैटरी हीट-ट्रैप अलर्ट (क्योंकि 25°C से ऊपर गर्मी लेड-एसिड बैटरी की उम्र घटाती है)।\n- **कोटेशन जांच और एंटी-स्कैम ऑडिटर:** डीलर का बताया kW और टोटल प्राइस डालकर ओवर-साइजिंग और ज़्यादा रेट तुरंत पकड़ें। एडिटेबल BOM से अपने शहर का रेट मैच करें। **PM सूर्य घर सब्सिडी नोट** दिसंबर 2026 के अपडेट्स के साथ हमेशा सामने दिखता है।\n- **12-चैप्टर हिंदी/इंग्लिश सोलर विकी:** 3 आसान लेयर में सब कुछ—**Tubular Lead-Acid बनाम Lithium LiFePO4**, **Peak Sun Hours**, **W / kW / kVA / kWh / Ah**, **PM सूर्य घर 2026**, **PM-KUSUM**, **नेट मीटरिंग**, **ALMM / DCR वारंटी**, **तार की सुरक्षा** और **मानसून ROI**।",
+          "### छोटी-छोटी बातें जो ध्यान खींचती हैं",
+          "- **सुनने का फ़ीचर (Read Aloud):** अपना पूरा सोलर सेटअप या कोई भी विकी चैप्टर हिंदी या इंग्लिश में बोलकर सुनें।\n- **व्हाट्सएप के लिए वन-टैप कॉपी:** उपकरण लिस्ट, साइज़िंग और कोटेशन ऑडिट साफ़ टेक्स्ट में कॉपी करके सीधे डीलर को भेजें।\n- **ऑफ़लाइन JSON बैकअप:** बिना किसी क्लाउड अकाउंट के अपना पूरा प्रोजेक्ट फ़ोन में सेव और रीलोड करें।\n- **लाइट व डार्क मोड + इंस्टॉल बटन:** तेज़ धूप हो या रात का समय, आराम से इस्तेमाल करें—About सेक्शन में सीधा ऐप इंस्टॉल बटन और Safari होम-स्क्रीन गाइड शामिल है।",
+          "## ज़ीरो-फ़्रिक्शन ट्रस्ट बार",
+          "- **100% ऑफ़लाइन-फ़र्स्ट** — पहली बार खुलने के बाद इंटरनेट नहीं चाहिए\n- **कोई लॉगिन नहीं, कोई ऐड नहीं, कोई ट्रैकिंग नहीं**\n- **लोकल डेटा** — आपका बिल, उपकरण और कोटेशन सिर्फ़ आपके फ़ोन में रहता है\n- **होम स्क्रीन पर इंस्टॉल** — Android, iPhone और डेस्कटॉप पर आसानी से चलता है",
+          "## कब सबसे ज़्यादा काम आता है?",
+          "- **जब व्हाट्सएप पर 3 डीलरों के कोटेशन की तुलना करनी हो:** हर बिल को *कोटेशन जांच* में डालकर पकड़ें कि कौन 30% एक्स्ट्रा लोड या सस्ते तार जोड़ रहा है।\n- **जब ज़्यादा बिजली कट वाली जगह पर बैटरी चुननी हो:** *ऑफ़-ग्रिड*, *ऑन-ग्रिड* और *हाइब्रिड* के बीच स्विच करके समझें कि Tubular Lead-Acid या Lithium LiFePO4 में से आपके लिए 10 साल में कौन सस्ता पड़ेगा।\n- **जब वेंडर को कॉल करने से पहले अपने बिल की असलियत जाननी हो:** अपनी असली यूनिट और फिक्स्ड चार्ज डालकर देखें कि धूल, गर्मी और इन्वर्टर लॉस के बाद सोलर से असली बचत कितनी होगी।",
+          "## स्क्रीनशॉट वॉकथ्रू",
+          "![सोलर कैलकुलेटर में सुझाया गया सेटअप और मौजूदा बिजली बिल बनाम सोलर उत्पादन की तुलना](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/01-hero.png)",
+          "![नए डिज़ाइन किए गए उपकरण कार्ड जिनमें रोज़ की Wh/यूनिट, मासिक यूनिट, बाकी सबके साथ कुल खपत और दिन/रात चिप्स दिखते हैं](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/02-core-flow.png)",
+          "![भारतीय घर का 2D नक्शा जिसमें छत के पैनल, एनिमेटेड DC/AC तार फ्लो, हवा का बहाव और लेबल दिख रहे हैं](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/03-standout-feature.png)",
+          "![डार्क मोड में कोटेशन जांच टैब, जो 5 kW के महँगे वेंडर बिल पर चेतावनी और PM सूर्य घर नोट दिखा रहा है](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/04-theme-or-customization.png)",
+          "![सोलर विकी में Tubular Lead-Acid बनाम Lithium LiFePO4 बैटरी की आसान तुलना टेबल](https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/05-payoff.png)"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/solar-hisaab/main/storefront/05-payoff.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.1.0",
+          "date": "2026-12-31",
+          "notes": {
+            "en": "Expanded 12-chapter bilingual Wiki (LiFePO4 vs. Lead-Acid, Peak Sun Hours, PM Surya Ghar & PM-KUSUM 2026), electricity bill vs. solar visualizer, custom Peak Sun Hours & loss %, redesigned appliance cards with per-item units, custom appliances, default subsidy note, and PWA install guide.",
+            "hi": "12-चैप्टर हिंदी/इंग्लिश विकी (LiFePO4 बनाम लेड-एसिड, पीक सन आवर्स, PM सूर्य घर और PM-KUSUM 2026), बिजली बिल बनाम सोलर तुलना, कस्टम धूप/लॉस %, नए उपकरण कार्ड, कस्टम उपकरण और PWA इंस्टॉल गाइड जोड़ा गया।"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Finally a solar calculator that speaks plain English and Hindi, checks my actual bill, and flags inflated dealer quotes without asking for my phone number.",
+            "hi": "आखिरकार एक सोलर कैलकुलेटर जो बिना फ़ोन नंबर मांगे आसान भाषा में सही हिसाब बताता है और डीलर के महँगे कोटेशन को तुरंत पकड़ लेता है।"
+          },
+          "author": "BP Atelier"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/solar-hisaab"
     }
   ]
 }
