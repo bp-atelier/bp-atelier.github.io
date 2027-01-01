@@ -1128,6 +1128,110 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/KyuR"
+    },
+    {
+      "slug": "meta-remover",
+      "name": {
+        "en": "Meta Remover",
+        "hi": "Meta Remover"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2027-01-01",
+      "lastUpdated": "2027-01-01",
+      "fileSize": "487 KB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/meta-remover/",
+      "githubUrl": "https://github.com/bp-atelier/meta-remover",
+      "tags": [
+        "Offline-First",
+        "Privacy",
+        "Utilities",
+        "Metadata",
+        "EXIF",
+        "Hex Inspector"
+      ],
+      "shortDesc": {
+        "en": "Inspect hidden EXIF, GPS, hashes, and hex on any file—then edit or strip metadata 100% locally in your browser.",
+        "hi": "किसी भी फ़ाइल के EXIF, GPS, हैश और हेक्स चेक करो और मेटाडेटा 100% लोकली ब्राउज़र में साफ़ करो।"
+      },
+      "longDesc": {
+        "en": [
+          "# Meta Remover",
+          "**See what your files are leaking. Strip it locally.**",
+          "Every photo, PDF, audio track, or doc carries invisible luggage—GPS coordinates, camera serial numbers, author names, editing software, and timestamps. Most \"metadata cleaners\" ask you to upload your private file to a stranger's server just to delete it. Meta Remover parses, inspects, edits, and rebuilds your files right inside your browser—nothing ever leaves your device.",
+          "## Why It Hits Different",
+          "Drop a file in and watch it open like an x-ray. Within a second you know whether it's leaking exact coordinates, device serials, hidden comments, or mismatched magic bytes.",
+          "Want a fast cleanup? Tap **Privacy Only** or **Strip All** and hit Save. Want total control? Edit a single tag inline, toggle individual chunks, inspect raw XMP XML, or page straight through the file's hex bytes. No bloat, no pop-ups, no \"upgrade to Pro for batch cleaning.\" Just a crisp monochrome utility built to respect your time and privacy.",
+          "## What's Inside",
+          "- **Deep File Inspection (Any Format):** Categorized summary with high-risk privacy badges, detected GPS coordinates, camera/media specs, document properties, and Shannon entropy (`b/B`).\n- **Lossless Metadata Editing & Stripping:** Cleanly modifies files without touching your media quality:\n  - **Images:** JPEG (APP/EXIF/XMP/IPTC/ICC/COM and trailing bytes), PNG (`tEXt`/`iTXt`/`zTXt`/`eXIf`/`tIME`/`iCCP`/`pHYs` with valid CRC32 rebuild), and WebP (RIFF `EXIF`/`XMP`/`ICCP`).\n  - **PDF:** Edit or wipe Info dictionary fields and XMP metadata streams via `pdf-lib`.\n  - **Audio:** MP3 (ID3v1/ID3v2), WAV (`LIST/INFO`, `id3`, `bext`, `XMP`), and FLAC (`VORBIS_COMMENT`, `PICTURE`).\n  - **Office Docs:** DOCX, XLSX, and PPTX (`docProps/core.xml`, `app.xml`, `custom.xml`).\n- **Quick Presets + Nuclear Option:** One-tap **Strip All**, **Privacy Only**, **Keep Color**, and **Reset**. For images, flip on **Nuclear Re-encode** to redraw pixels onto a fresh Canvas (JPEG, WebP, or lossless PNG) with adjustable quality so zero hidden payloads or stego bytes survive.\n- **On-Demand Video Cleaning (WASM):** Strips container metadata and chapters from video losslessly (`-c copy -map_metadata -1`) using lazy-loaded single-threaded FFmpeg WASM—only downloaded when you toggle it on, then cached offline.\n- **Cryptographic Hashes & Hex Inspector:** Async MD5, SHA-1, SHA-256, and SHA-512 with one-tap copy, magic-byte vs. declared MIME mismatch warnings, container chunk/offset breakdown, and a paginated hex + ASCII viewer.",
+          "### Little Details You'll Notice",
+          "- **Custom output suffix:** Set your own filename suffix (default `_clean`) in Settings—saved locally so `photo.jpg` always exports as `photo_clean.jpg`.\n- **Native Share & byte delta:** Share cleaned files straight from your phone via Web Share API, with an instant badge showing exactly how many bytes were shaved off.\n- **Light & dark monochrome theme:** Switches cleanly between warm paper light (`#fafaf9`) and obsidian dark (`#0f1012`) with subtle emerald risk-clear accents.\n- **Zero-wait async hashing:** File metadata renders immediately while MD5/SHA hashes calculate in the background.",
+          "## Zero-Friction Trust",
+          "- **100% local processing** — zero uploads, zero backend servers\n- **Works offline** — installable PWA with service worker caching\n- **No accounts, no ads, no tracking, no stored history**\n- **Exact control** — per-field inline edit, individual removal toggles, and undo",
+          "## Made For Moments Like This",
+          "1. **Before posting a photo online:** Confirm your phone didn't bake your home GPS coordinates or camera serial into the JPEG, strip it in one tap, and share straight from the export bar.\n2. **Sending a PDF or DOCX to a client:** Wipe internal author names, revision history clues, and editing software tags without mangling the layout.\n3. **Double-checking a suspicious file:** Check its real magic bytes against its file extension, measure Shannon entropy, inspect trailing bytes past EOI/IEND, and verify SHA-256 hashes—all offline.",
+          "## Screenshot Walkthrough",
+          "![Minimal light-mode landing screen with zero-upload badge and drag-and-drop file zone](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/01-hero.png)",
+          "![Active inspection of a photo showing high-risk tags, GPS coordinates, quick presets, and editable metadata fields](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/02-core-flow.png)",
+          "![Deep Inspector Hashes tab displaying magic bytes, signature match status, and copyable MD5/SHA fingerprints](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/03-standout-feature.png)",
+          "![Obsidian dark mode with Privacy Only preset active, flagging sensitive tags for removal](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/04-theme-or-customization.png)",
+          "![Binary Structure tab listing container segments, metadata flags, offsets, and byte sizes](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/05-payoff.png)"
+        ],
+        "hi": [
+          "# Meta Remover",
+          "**देखो आपकी फ़ाइल क्या छुपा रही है। लोकली साफ़ करो।**",
+          "हर फ़ोटो, PDF, ऑडियो या डॉक्यूमेंट के अंदर अनदेखा डेटा छिपा होता है—GPS लोकेशन, कैमरा सीरियल नंबर, ऑथर का नाम, एडिटिंग सॉफ़्टवेयर और टाइमस्टैम्प। ज़्यादातर \"मेटाडेटा क्लीनर\" फ़ाइल साफ़ करने के नाम पर उसे किसी अनजान सर्वर पर अपलोड करवाते हैं। Meta Remover सब कुछ सीधे आपके ब्राउज़र में पढ़ता, एडिट करता और दोबारा बनाता है—आपकी फ़ाइल कभी फ़ोन या लैपटॉप से बाहर नहीं जाती।",
+          "## यह ऐप अलग क्यों महसूस होता है",
+          "कोई भी फ़ाइल ड्रॉप करो और वो एक्स-रे की तरह खुल जाती है। एक सेकंड में पता चल जाता है कि उसमें सटीक लोकेशन, डिवाइस सीरियल, हिडन कमेंट्स या MIME मिसमैच है या नहीं।",
+          "तेज़ काम चाहिए? **Privacy Only** या **Strip All** पर टैप करो और Save दबा दो। पूरा कंट्रोल चाहिए? एक-एक टैग इनलाइन एडिट करो, किसी भी चंक को अलग से हटाओ, Raw XMP XML देखो या सीधे फ़ाइल के हेक्स बाइट्स स्क्रॉल करो। न कोई फालतू पॉप-अप, न सब्सक्रिप्शन का झंझट—बस एक साफ़, मोनोक्रोम यूटिलिटी।",
+          "## अंदर क्या-क्या है",
+          "- **किसी भी फ़ाइल का डीप इंस्पेक्शन:** हाई-रिस्क प्राइवेसी बैज, GPS कोऑर्डिनेट्स, कैमरा/मीडिया डिटेल्स, डॉक्यूमेंट प्रॉपर्टीज़ और Shannon entropy (`b/B`) की साफ़ समरी।\n- **लॉसलेस मेटाडेटा एडिटिंग और स्ट्रिपिंग:** क्वालिटी खराब किए बिना मेटाडेटा हटाओ या बदलो:\n  - **इमेज:** JPEG (APP/EXIF/XMP/IPTC/ICC/COM और trailing bytes), PNG (`tEXt`/`iTXt`/`zTXt`/`eXIf`/`tIME`/`iCCP`/`pHYs` — सही CRC32 रीबिल्ड के साथ) और WebP (RIFF `EXIF`/`XMP`/`ICCP`)।\n  - **PDF:** `pdf-lib` से Info dictionary और XMP मेटाडेटा स्ट्रीम एडिट या वाइप करो।\n  - **ऑडियो:** MP3 (ID3v1/ID3v2), WAV (`LIST/INFO`, `id3`, `bext`, `XMP`) और FLAC (`VORBIS_COMMENT`, `PICTURE`)।\n  - **Office डॉक्स:** DOCX, XLSX और PPTX (`docProps/core.xml`, `app.xml`, `custom.xml`)।\n- **क्विक प्रीसेट्स + Nuclear Re-encode:** एक टैप में **Strip All**, **Privacy Only**, **Keep Color** और **Reset**। इमेजेज़ के लिए **Nuclear Re-encode** ऑन करो—पिक्सेल नए Canvas पर दोबारा बनते हैं (JPEG, WebP या लॉसलेस PNG, क्वालिटी स्लाइडर के साथ) ताकि कोई भी हिडन पेलोड या स्टेगो डेटा ज़िंदा न बचे।\n- **ऑन-डिमांड वीडियो क्लीनिंग (WASM):** FFmpeg WASM (`-c copy -map_metadata -1`) से वीडियो की क्वालिटी बदले बिना कंटेनर मेटाडेटा हटाता है—सिर्फ़ टॉगल ऑन करने पर डाउनलोड होता है और बाद में ऑफ़लाइन के लिए कैश हो जाता है।\n- **हैश और हेक्स इंस्पेक्टर:** एक-टैप कॉपी के साथ MD5, SHA-1, SHA-256 और SHA-512, मैजिक बाइट्स बनाम डिक्लेयर्ड MIME चेक, कंटेनर चंक/ऑफ़सेट लिस्ट और पेजिनेटेड Hex + ASCII व्यूअर।",
+          "### छोटे-छोटे डिटेल्स जो आपको पसंद आएँगे",
+          "- **कस्टम फ़ाइलनेम सफ़िक्स:** सेटिंग्स में अपना सफ़िक्स (डिफ़ॉल्ट `_clean`) सेट करो—लोकली सेव रहता है, ताकि `photo.jpg` हमेशा `photo_clean.jpg` बनकर निकले।\n- **डायरेक्ट Share और साइज़ डेल्टा:** साफ़ फ़ाइल सीधे फ़ोन के Web Share मेनू से भेजो, साथ में दिखेगा कितने बाइट्स कम हुए।\n- **लाइट और डार्क मोनोक्रोम थीम:** वार्म पेपर लाइट (`#fafaf9`) और ऑब्सीडियन डार्क (`#0f1012`) के बीच आराम से स्विच करो।\n- **फ़ास्ट एसिंक हैशिंग:** फ़ाइल के टैग तुरंत खुलते हैं जबकि MD5/SHA हैश बैकग्राउंड में कैलकुलेट होते हैं।",
+          "## ज़ीरो-फ़्रिक्शन ट्रस्ट",
+          "- **100% लोकल प्रोसेसिंग** — न कोई अपलोड, न कोई सर्वर\n- **ऑफ़लाइन काम करता है** — होम स्क्रीन पर इंस्टॉल होने वाला PWA\n- **कोई लॉगिन नहीं, कोई ऐड नहीं, कोई ट्रैकिंग नहीं, कोई हिस्ट्री सेव नहीं**\n- **पूरा कंट्रोल** — हर फ़ील्ड के लिए इनलाइन एडिट, रिमूव टॉगल और Undo",
+          "## ऐसे काम आता है रोज़मर्रा में",
+          "1. **फ़ोटो ऑनलाइन डालने से पहले:** चेक करो कहीं घर की GPS लोकेशन या कैमरा सीरियल फ़ोटो में छुपकर तो नहीं जा रहा—एक टैप में हटाओ और सीधे शेयर करो।\n2. **क्लाइंट को PDF या DOCX भेजने से पहले:** लेआउट बिगाड़े बिना ऑथर का नाम, एडिटिंग सॉफ़्टवेयर और बाकी इंटरनल टैग्स साफ़ करो।\n3. **किसी संदिग्ध फ़ाइल की जाँच करनी हो:** असली मैजिक बाइट्स को एक्सटेंशन से मिलाओ, entropy देखो, EOI/IEND के बाद छुपे बाइट्स चेक करो और SHA-256 हैश कॉपी करो—सब कुछ ऑफ़लाइन।",
+          "## स्क्रीनशॉट वॉकथ्रू",
+          "![ज़ीरो-अपलोड बैज और ड्रैग-एंड-ड्रॉप ज़ोन वाली साफ़ लाइट-मोड होम स्क्रीन](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/01-hero.png)",
+          "![फ़ोटो का एक्टिव इंस्पेक्शन — हाई-रिस्क टैग्स, GPS कोऑर्डिनेट्स, क्विक प्रीसेट्स और एडिटेबल फ़ील्ड्स](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/02-core-flow.png)",
+          "![Deep Inspector का Hashes टैब — मैजिक बाइट्स, सिग्नेचर स्टेटस और कॉपी होने वाले MD5/SHA हैश](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/03-standout-feature.png)",
+          "![ऑब्सीडियन डार्क मोड में Privacy Only प्रीसेट एक्टिव — सेंसिटिव टैग्स हटने के लिए मार्क](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/04-theme-or-customization.png)",
+          "![Binary Structure टैब — कंटेनर सेगमेंट्स, मेटाडेटा फ़्लैग्स, ऑफ़सेट्स और बाइट साइज़](https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/05-payoff.png)"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/meta-remover/main/storefront/05-payoff.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2027-01-01",
+          "notes": {
+            "en": "Initial public launch with lossless editing for images, PDF, audio, and Office docs, optional FFmpeg WASM video stripping, and deep binary/hex inspection.",
+            "hi": "पहला पब्लिक लॉन्च — इमेज, PDF, ऑडियो और Office डॉक्स की लॉसलेस क्लीनिंग, ऑप्शनल FFmpeg WASM वीडियो स्ट्रिपिंग और डीप हेक्स/हैश इंस्पेक्टर के साथ।"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Finally a metadata stripper that doesn't ask me to upload private photos to some random cloud server—and the hex tab is a neat bonus.",
+            "hi": "आख़िरकार एक ऐसा मेटाडेटा रिमूवर मिला जो प्राइवेट फ़ोटो किसी सर्वर पर अपलोड नहीं करवाता—ऊपर से हेक्स टैब भी कमाल का है।"
+          },
+          "author": "BP Atelier"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/meta-remover"
     }
   ]
 }
