@@ -72,7 +72,7 @@
       "version": "v1.0.2",
       "releaseDate": "2026-12-27",
       "lastUpdated": "2026-12-31",
-      "fileSize": "25.4 MB",
+      "fileSize": "25.3 MB",
       "badge": {
         "en": "Updated",
         "hi": "अपडेटेड"
@@ -192,8 +192,8 @@
       },
       "version": "v1.0.0",
       "releaseDate": "2026-12-28",
-      "lastUpdated": "2026-12-28",
-      "fileSize": "510 KB",
+      "lastUpdated": "2026-12-31",
+      "fileSize": "414 KB",
       "badge": {
         "en": "Official Release",
         "hi": "ऑफिशल रिलीज़ "
@@ -310,8 +310,8 @@
       },
       "version": "v1.0.1",
       "releaseDate": "2026-12-25",
-      "lastUpdated": "2026-12-29",
-      "fileSize": "671 KB",
+      "lastUpdated": "2026-12-31",
+      "fileSize": "575 KB",
       "badge": {
         "en": "New",
         "hi": "नया"
@@ -416,8 +416,8 @@
       },
       "version": "v1.0.1",
       "releaseDate": "2026-12-27",
-      "lastUpdated": "2026-12-29",
-      "fileSize": "433 KB",
+      "lastUpdated": "2026-12-31",
+      "fileSize": "337 KB",
       "badge": {
         "en": "New",
         "hi": "नया"
@@ -524,8 +524,8 @@
       },
       "version": "v1.0.0",
       "releaseDate": "2026-12-27",
-      "lastUpdated": "2026-12-29",
-      "fileSize": "526 KB",
+      "lastUpdated": "2026-12-31",
+      "fileSize": "430 KB",
       "badge": {
         "en": "New",
         "hi": "नया"
@@ -624,8 +624,8 @@
       },
       "version": "v1.0.0",
       "releaseDate": "2026-12-25",
-      "lastUpdated": "2026-12-29",
-      "fileSize": "592 KB",
+      "lastUpdated": "2026-12-31",
+      "fileSize": "495 KB",
       "badge": {
         "en": "New",
         "hi": "नया"
@@ -727,8 +727,8 @@
       },
       "version": "v1.0.0",
       "releaseDate": "2026-12-27",
-      "lastUpdated": "2026-12-29",
-      "fileSize": "745 KB",
+      "lastUpdated": "2026-12-31",
+      "fileSize": "649 KB",
       "badge": {
         "en": "New",
         "hi": "नया"
@@ -831,7 +831,7 @@
       },
       "version": "v1.0.0",
       "releaseDate": "2026-12-29",
-      "lastUpdated": "2026-12-29",
+      "lastUpdated": "2026-12-31",
       "fileSize": "4.1 MB",
       "badge": {
         "en": "New",
@@ -935,7 +935,7 @@
       "version": "v1.1.0",
       "releaseDate": "2026-12-31",
       "lastUpdated": "2026-12-31",
-      "fileSize": "745 KB",
+      "fileSize": "649 KB",
       "badge": {
         "en": "Updated",
         "hi": "अपडेटेड"
@@ -1025,6 +1025,109 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/solar-hisaab"
+    },
+    {
+      "slug": "kyur",
+      "name": {
+        "en": "KyuR",
+        "hi": "KyuR"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2027-01-01",
+      "lastUpdated": "2027-01-01",
+      "fileSize": "475 KB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/KyuR/",
+      "githubUrl": "https://github.com/bp-atelier/KyuR",
+      "tags": [
+        "Offline-First",
+        "Utilities",
+        "Privacy",
+        "QR Code",
+        "Design",
+        "Scanner",
+        "UPI"
+      ],
+      "shortDesc": {
+        "en": "Offline QR studio & safe scanner. Custom shapes, presets, logos, Self-Test with Quick-Fix, and zero tracking.",
+        "hi": "ऑफ़लाइन QR स्टूडियो और सेफ़ स्कैनर। कस्टम शेप्स, प्रीसेट्स, लोगो, Self-Test और ज़ीरो ट्रैकिंग।"
+      },
+      "longDesc": {
+        "en": [
+          "# KyuR — QR codes that look sharp and scan safely.",
+          "Most free QR sites want your email, slap a tracker behind your link, or spit out a fuzzy black-and-white square that fails the moment you print it. **KyuR** flips that script: it's an offline QR studio and a \"view first\" scanner that runs completely inside your browser, with zero accounts and zero servers watching what you encode.",
+          "## Why It Hits Different",
+          "Open KyuR and you're straight into a live preview—no landing page, no signup wall. Pick a shape, tweak a gradient, drop in a logo, and watch every pixel update instantly at full crispness. Switch to the **Scan** tab and it never ambushes you by auto-opening a sketchy link: you always see the **root domain** or parsed payment details first.",
+          "It feels less like a throwaway web utility and more like a pocket workshop that respects your eyes and your privacy.",
+          "## What's Inside",
+          "- **7 Built-in Payload Builders:** Generate QR codes for **URL**, **Plain Text**, **Wi-Fi**, **UPI Payment**, **Email**, **SMS**, and **vCard** contacts—no manual string formatting.\n- **18 Curated Design Presets:** Start with one tap from palettes like *Teal Atelier*, *Indigo Dusk*, *Midnight Boba*, *Emerald Grove*, *Obsidian Night*, and *Pine Darkroom*, then tweak anything you want.\n- **Deep Shape Customization:** Mix **6 body module styles** (`square`, `rounded`, `dots`, `classy-rounded`, `bars-h`, `bars-v`) with **8 outer finder frames** and **8 inner finder eyes**, plus fine sliders for **Module Size**, **Module Length**, and **Ink Density**.\n- **Color & Gradient Control:** Solid colors, linear and radial gradients, independent finder eye colors, transparent backgrounds, and quick palettes—all paired with live **WCAG contrast ratio** checks.\n- **Local Center Logos:** Drop in a brand mark or icon straight from your device. Choose cutout mask shape and halo padding, and KyuR automatically nudges Error Correction up to **H (30%)** so scanners recover obscured modules.\n- **Self-Test & One-Click Quick-Fix:** Test your styled QR right before exporting. If contrast or camera distance trips up the decoder, **Quick-Fix** finds the smallest adjustment (margin, slider tweak, hue-preserving contrast nudge, or logo sizing) that passes—while keeping your content, frame, eye, and body shape intact.\n- **Crisp Vector & Raster Exports:** Download **SVG** or **PNG** (`512px`, `1024px`, `2048px`), or copy the PNG straight to your clipboard.\n- **View First Safe Scanner:** Uses native `BarcodeDetector` with a lazy-loaded `jsQR` fallback for cross-browser offline scanning. Supports live camera (with flip & torch where available) and **image upload** for screenshots. URLs highlight the **root domain**, UPI/Wi-Fi/vCard payloads are parsed cleanly, and unsafe URI schemes are blocked.\n- **Local History & Backup:** Pin, search, and manage scans and saved presets in `IndexedDB`. Export or import everything as a plain JSON backup anytime.",
+          "### Little Details You'll Notice",
+          "- **Zero-flash Dark & Light Mode:** Theme loads before React hydrates, so switching tabs never blinds you.\n- **Bilingual UI:** Flip between **English** and **Hindi** anytime from Settings.\n- **Tactile Feedback:** Optional gentle haptic pulse when locking onto a QR code, plus `prefers-reduced-motion` support.\n- **Same-SVG Export Parity:** What you see in the live preview is the exact SVG rasterized for PNG export and Self-Test—no surprises after downloading.",
+          "## Zero-Friction Trust",
+          "- **100% Offline-First:** Cached on your device with zero runtime network caching.\n- **No Login, No Ads, No Tracking:** Zero backend, zero analytics, zero link shorteners.\n- **Local-Only Data:** Logos, scan history, presets, and settings never leave your device.\n- **Installable PWA:** Add to your home screen for an app-like experience in seconds.",
+          "## Made For Moments Like This",
+          "- **Setting up a shop counter or freelancer card:** Build a clean, branded UPI or vCard QR with your logo, run Self-Test, and export a print-ready `2048px` PNG or SVG.\n- **Sharing home Wi-Fi with guests:** Generate a scannable Wi-Fi QR in seconds instead of reading a 16-character password across the room.\n- **Checking a random table QR before trusting it:** Scan it in KyuR (or upload a screenshot) to inspect the real root domain or UPI ID before tapping open.",
+          "## Screenshot Walkthrough",
+          "![KyuR Create studio in light mode with a live styled QR preview](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/01-hero.png)",
+          "![UPI payment builder updating the live QR code instantly](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/02-core-flow.png)",
+          "![Custom body modules, finder eye shapes, and live scannability Self-Test](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/03-standout-feature.png)",
+          "![Dark mode with curated Obsidian Night preset styling](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/04-theme-or-customization.png)",
+          "![Privacy-first offline scanner keeping camera processing strictly on-device](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/05-payoff.png)"
+        ],
+        "hi": [
+          "# KyuR — दिखने में साफ़, स्कैन करने में सेफ़ QR कोड।",
+          "ज़्यादातर फ़्री QR वेबसाइट्स आपसे ईमेल माँगती हैं, लिंक के पीछे ट्रैकर लगा देती हैं, या ऐसा धुँधला ब्लैक-एंड-व्हाइट कोड देती हैं जो प्रिंट करने के बाद स्कैन ही नहीं होता। **KyuR** इसी का उल्टा है: यह एक ऑफ़लाइन QR स्टूडियो और \"View First\" सेफ़ स्कैनर है जो पूरा का पूरा आपके ब्राउज़र में चलता है—कोई लॉगिन नहीं, कोई सर्वर नहीं, कोई ट्रैकिंग नहीं।",
+          "## यह अलग क्यों लगता है",
+          "ऐप खोलते ही आप सीधे लाइव प्रीव्यू में पहुँच जाते हैं—न कोई लंबी लैंडिंग स्क्रीन, न साइन-अप का झंझट। शेप चुनिए, ग्रेडिएंट सेट कीजिए, अपना लोगो लगाइए, और हर बदलाव लाइव देखिए। **Scan** टैब में जाते हैं तो कोई भी लिंक अपने-आप नहीं खुलता: पहले साफ़-साफ़ **रूट डोमेन** या पेमेंट की डिटेल्स दिखती हैं, फिर आपकी मर्ज़ी।",
+          "सीधे शब्दों में, यह कोई ऐड से भरी वेब साइट नहीं, बल्कि आपकी पॉकेट के लिए बना एक साफ़-सुथरा QR टूलकिट है।",
+          "## अंदर क्या-क्या है",
+          "- **7 रेडीमेड पेलोड बिल्डर्स:** **URL**, **Plain Text**, **Wi-Fi**, **UPI पेमेंट**, **Email**, **SMS**, और **vCard** कॉन्टैक्ट्स के लिए तुरंत QR बनाइए।\n- **18 क्यूरेटेड डिज़ाइन प्रीसेट्स:** *Teal Atelier*, *Indigo Dusk*, *Midnight Boba*, *Emerald Grove*, *Obsidian Night*, और *Pine Darkroom* जैसे स्टाइल्स एक टैप में लगाइए, फिर अपनी पसंद से ट्यून कीजिए।\n- **डीप शेप कस्टमाइज़ेशन:** **6 बॉडी मॉड्यूल शेप्स** (`square`, `rounded`, `dots`, `classy-rounded`, `bars-h`, `bars-v`) के साथ **8 आउटर फ़ाइंडर फ़्रेम** और **8 इनर फ़ाइंडर आईज़** मिक्स कीजिए, और **Module Size**, **Length**, व **Ink Density** स्लाइडर्स से फ़ाइन-ट्यून कीजिए।\n- **कलर और ग्रेडिएंट कंट्रोल:** सॉलिड कलर, लीनियर/रेडियल ग्रेडिएंट, अलग-अलग फ़ाइंडर आई कलर, ट्रांसपेरेंट बैकग्राउंड, और लाइव **WCAG कॉन्ट्रास्ट रेशियो** चेक।\n- **लोकल सेंटर लोगो:** फ़ोन से ही अपना लोगो लगाइए। कटआउट मास्क और हैलो पैडिंग चुनिए—स्कैनिंग सेफ़ रखने के लिए KyuR खुद Error Correction को **H (30%)** पर ले जाने की सलाह देता है।\n- **Self-Test और वन-क्लिक Quick-Fix:** डाउनलोड करने से पहले ही चेक कर लीजिए कि QR कैमरा से स्कैन होगा या नहीं। अगर कॉन्ट्रास्ट या साइज से दिक्कत आती है, तो **Quick-Fix** कम से कम बदलाव करके (मार्जिन, स्लाइडर, कॉन्ट्रास्ट या लोगो साइज) उसे पास करा देता है—आपका कंटेंट, फ़्रेम, आई और शेप वही रहता है।\n- **शार्प PNG और SVG एक्सपोर्ट:** **SVG** या **PNG** (`512px`, `1024px`, `2048px`) डाउनलोड कीजिए, या सीधे क्लिपबोर्ड पर कॉपी कीजिए।\n- **View First सेफ़ स्कैनर:** नेटिव `BarcodeDetector` और क्रॉस-ब्राउज़र `jsQR` फ़ॉलबैक के साथ पूरी तरह ऑफ़लाइन स्कैनिंग। लाइव कैमरा (फ़्लिप और टॉर्च सपोर्ट के साथ) और स्क्रीनशॉट के लिए **Upload Image** दोनों हैं। URL में **रूट डोमेन** हाइलाइट होता है और असुरक्षित लिंक स्कीम ब्लॉक रहती हैं।\n- **लोकल हिस्ट्री और बैकअप:** स्कैन हिस्ट्री और सेव किए हुए प्रीसेट्स आपके डिवाइस के `IndexedDB` में रहते हैं। पिन कीजिए, सर्च कीजिए, और कभी भी JSON बैकअप एक्सपोर्ट/इंपोर्ट कीजिए।",
+          "### छोटी-छोटी बढ़िया बातें",
+          "- **नो-फ़्लैश डार्क और लाइट मोड:** ऐप खुलते ही सही थीम लोड होती है—स्क्रीन आँखों में चुभती नहीं।\n- **बाइलिंगुअल UI:** सेटिंग्स से कभी भी **English** और **Hindi** के बीच स्विच कीजिए।\n- **हैप्टिक फ़ीडबैक:** QR लॉक होने पर हल्का वाइब्रेशन (ऑप्शनल), और `prefers-reduced-motion` का पूरा ध्यान।\n- **प्रीव्यू = एक्सपोर्ट:** जो SVG आपको स्क्रीन पर दिखता है, वही PNG और Self-Test के लिए रेंडर होता है—डाउनलोड के बाद कोई सरप्राइज़ नहीं।",
+          "## भरोसा जो साफ़ दिखता है",
+          "- **100% ऑफ़लाइन-फ़र्स्ट:** डिवाइस में कैश होकर चलता है, कोई एक्स्ट्रा नेटवर्क कॉल नहीं।\n- **कोई लॉगिन, कोई ऐड, कोई ट्रैकिंग नहीं:** न बैकएंड, न एनालिटिक्स, न लिंक शॉर्टनर।\n- **सिर्फ़ आपका डेटा:** लोगो, हिस्ट्री, प्रीसेट्स और सेटिंग्स फ़ोन से बाहर नहीं जातीं।\n- **होम स्क्रीन इंस्टॉल:** PWA के रूप में कुछ सेकंड में इंस्टॉल कर लीजिए।",
+          "## ऐसे मौक़ों के लिए परफ़ेक्ट",
+          "- **दुकान या फ़्रीलांसर कार्ड के लिए:** अपने लोगो के साथ बढ़िया UPI या vCard QR बनाइए, Self-Test कीजिए, और प्रिंट के लिए `2048px` PNG या SVG निकालिए।\n- **गेस्ट्स के साथ Wi-Fi शेयर करना हो:** लंबा पासवर्ड बोलकर लिखवाने से बेहतर, एक सेकंड में Wi-Fi QR दिखा दीजिए।\n- **किसी अनजान QR को खोलने से पहले चेक करना हो:** सीधे कैमरा से स्कैन करने के बजाय KyuR में देखिए (या स्क्रीनशॉट अपलोड कीजिए) ताकि असली रूट डोमेन या UPI ID पहले साफ़ दिख जाए।",
+          "## स्क्रीनशॉट वॉकथ्रू",
+          "![लाइट मोड में KyuR क्रिएट स्टूडियो और लाइव स्टाइलिश QR प्रीव्यू](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/01-hero.png)",
+          "![UPI पेमेंट बिल्डर जो लाइव QR कोड तुरंत अपडेट करता है](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/02-core-flow.png)",
+          "![कस्टम बॉडी मॉड्यूल्स, फ़ाइंडर आई शेप्स और Self-Test चेक](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/03-standout-feature.png)",
+          "![Obsidian Night प्रीसेट के साथ क्रिस्प डार्क मोड](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/04-theme-or-customization.png)",
+          "![प्राइवेसी-फ़र्स्ट ऑफ़लाइन स्कैनर—कैमरा प्रोसेसिंग सिर्फ़ आपके डिवाइस पर](https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/05-payoff.png)"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/KyuR/main/storefront/05-payoff.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2027-01-01",
+          "notes": {
+            "en": "Initial public launch with 18 curated presets, custom shapes & finder eyes, Self-Test with one-click Quick-Fix, View First offline scanner, and English/Hindi UI.",
+            "hi": "पहला पब्लिक लॉन्च: 18 क्यूरेटेड प्रीसेट्स, कस्टम शेप्स व फ़ाइंडर आईज़, Self-Test और वन-क्लिक Quick-Fix, View First ऑफ़लाइन स्कैनर, और English/Hindi UI।"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Designed a UPI QR with my own colors, ran Self-Test, got a clean SVG, and never made an account.",
+            "hi": "बिना किसी अकाउंट के अपने कलर में UPI QR बनाया, Self-Test पास किया, और साफ़ SVG निकाल लिया।"
+          },
+          "author": "BP Atelier"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/KyuR"
     }
   ]
 }
