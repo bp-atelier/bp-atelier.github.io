@@ -934,8 +934,8 @@
       },
       "version": "v1.1.0",
       "releaseDate": "2026-12-31",
-      "lastUpdated": "2026-12-31",
-      "fileSize": "649 KB",
+      "lastUpdated": "2027-01-02",
+      "fileSize": "678 KB",
       "badge": {
         "en": "Updated",
         "hi": "अपडेटेड"
@@ -1336,6 +1336,110 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/sarkaari-edits"
+    },
+    {
+      "slug": "baby-goat-files",
+      "name": {
+        "en": "Baby Goat Files",
+        "hi": "Baby Goat Files"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-31",
+      "lastUpdated": "2027-01-02",
+      "fileSize": "363 KB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/baby-goat-files/",
+      "githubUrl": "https://github.com/bp-atelier/baby-goat-files",
+      "tags": [
+        "Offline-First",
+        "Privacy",
+        "Utilities",
+        "File Viewer",
+        "Editor",
+        "OCR"
+      ],
+      "shortDesc": {
+        "en": "Cozy offline mobile file workbench to create, edit, preview, peek inside ZIPs, and run local OCR—zero servers, zero tracking.",
+        "hi": "एक आरामदायक ऑफ़लाइन फ़ाइल वर्कबेंच—नोट्स लिखो, PDF/DOCX/XLSX/ZIP खोलो और लोकल OCR चलाओ, बिना किसी सर्वर या ट्रैकिंग के।"
+      },
+      "longDesc": {
+        "en": [
+          "# Baby Goat Files",
+          "**A cozy, offline-first file workbench that lives right on your phone.**",
+          "Phones are great at photos and messages, but terrible at everyday \"orphan\" files—`.md`, `.json`, `.csv`, `.srt`, `.log`, `.zip`, and random work attachments. Most apps either ask you to create an account, bury simple tools behind ads, or upload your files to a remote server just to read them. Baby Goat Files opens, edits, previews, and inspects them **100% locally** inside a warm, tactile plush workspace—with a tiny baby goat keeping you company.",
+          "## Why It Feels Cozy",
+          "Tap **+ Create New** to start from a clean template, or tap **Pick File** (or share straight from Android) to open almost anything in a blink. The initial core app stays under **30 KB gzipped** so it boots instantaneously even on slow mobile data—heavy viewers for PDF, Excel, Word, EPUB, ZIP, EXIF, and offline OCR only load the moment you actually need them.",
+          "No accounts. No API keys. No pop-ups. No cloud sync. Just a soft, squishy notebook-meets-file-bench built to run forever on your device.",
+          "## What's Inside",
+          "- **Instant Core Editor & Safe Previews:** Create and edit `.txt`, `.md` (sanitized live HTML preview via `marked` + `DOMPurify`), `.json` (validate, pretty-print, minify, and collapsible tree view), `.csv`/`.tsv`, `.html` (`<iframe sandbox=\"\">` safe preview), `.xml`, `.yaml`, `.css`, `.js`, `.sql`, `.log`, `.ini`, and `.srt` (timestamp validator).\n- **Comfort Writing Tools:** Undo/Redo, Sans/Mono font toggle, line wrap, word & character count, **Plain / Dot-Grid / Ruled** paper backgrounds, and clean `@media print` **Export PDF** with full emoji and non-Latin script support.\n- **Lazy-Loaded Document & Archive Viewers:** Zero bloat on boot—loads only when opened:\n  - **PDF** (`pdfjs-dist` canvas renderer with zoom, page navigation, and selectable text)\n  - **Spreadsheets** (`xlsx` for `.xlsx`, `.xls`, `.ods`, `.csv`, `.tsv` with sheet tabs and `100 rows/page` pagination)\n  - **Word Documents** (`mammoth` `.docx` → clean readable HTML)\n  - **Archives** (`jszip` `.zip` peeker with inline text/image preview and single-file extraction)\n  - **E-Books** (`.epub` chapter-by-chapter vertical reader)\n  - **Read-Only Code** (`.py`, `.c`, `.cpp`, `.java`, `.sh`, etc. with line numbers)\n- **Image Inspector & 100% Offline OCR:** View dimensions, file size, MIME type, and EXIF metadata via `exifr`. Tap **Read Text (OCR)** to lazy-load self-hosted `tesseract.js` WASM + English model (~2.8 MB, cached after first use) with automatic `<canvas>` downscaling (`max 1600px`, grayscale + contrast boost) and downloadable `.txt` output.\n- **On-Device Drafts & Universal Save:** Auto-saves drafts locally to IndexedDB with delete/clear controls, and exports copies anywhere via native `navigator.share()` or `<a download>`.",
+          "### Little Details You'll Notice",
+          "- **5-State Baby Goat Mascot:** Inline SVG companion that reacts while sleeping on empty home, reading during OCR, balancing wobbling papers on heavy loads, holding a blush heart-sealed envelope on save, and looking puzzled on unknown formats.\n- **Warm Oat & Night Lamp Themes:** Switch smoothly between Warm Oat Milk cream linen (`#faf6f0`) and cozy Night Lamp dark mode (`#1e1a17`).\n- **Tactile Squishy UI:** Pillowy rounded buttons with soft bottom lips, press-down micro-animations, pastel extension pills, and gentle haptic feedback on supported phones.\n- **History-Aware Navigation:** Pressing the phone Back button closes open sheets and files first before exiting cleanly.",
+          "## Zero-Friction Trust",
+          "- **100% local processing** — zero uploads, zero backend servers\n- **Works offline** — installable PWA with Service Worker caching & Android Web Share Target\n- **No accounts, no ads, no tracking, no API keys**\n- **Strict safety sandboxing** — HTML previews run in `<iframe sandbox=\"\">`, Markdown is sanitized with `DOMPurify`, and user scripts are never executed with `eval()`",
+          "## Made For Moments Like This",
+          "1. **Quick Markdown or JSON notes on the go:** Draft a checklist on dot-grid paper, flip to live preview, and export a clean PDF or `.md` copy with one tap.\n2. **Peeking inside a ZIP or spreadsheet attachment:** Check what's inside a `.zip` archive or browse a `.xlsx` sheet without cluttering your Downloads folder.\n3. **Pulling text from a photo offline:** Run local OCR on a receipt, whiteboard, or printed note—even on airplane mode—and copy or download the extracted `.txt`.",
+          "## Screenshot Walkthrough",
+          "![Warm Oat Milk home screen with sleeping Baby Goat mascot, Create New and Pick File buttons, and supported format pills](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/01-hero.png)",
+          "![Markdown editor on cozy dot-grid paper with toolbar controls for preview, undo/redo, font, wrap, paper style, and PDF export](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/02-core-flow.png)",
+          "![Sanitized live Markdown preview rendering headings, blockquotes, lists, checklists, and inline tags](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/03-standout-feature.png)",
+          "![Cozy Night Lamp dark mode displaying the Markdown preview with muted matcha and warm cream tones](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/04-theme-or-customization.png)",
+          "![Create a new file template sheet with sticky-tab pills for Markdown, TXT, JSON, CSV, HTML, and SRT](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/05-payoff.png)"
+        ],
+        "hi": [
+          "# Baby Goat Files",
+          "**एक आरामदायक, ऑफ़लाइन-फ़र्स्ट फ़ाइल वर्कबेंच जो सीधे आपके फ़ोन पर चलता है।**",
+          "फ़ोन फ़ोटो और मैसेज के लिए शानदार हैं, लेकिन रोज़मर्रा की \"ऑर्फ़न\" फ़ाइलों — `.md`, `.json`, `.csv`, `.srt`, `.log`, `.zip` और अजीब अटैचमेंट्स — को खोलने में अक्सर परेशान करते हैं। ज़्यादातर ऐप्स या तो लॉगिन माँगते हैं, ऐड दिखाते हैं, या फ़ाइल पढ़ने के लिए उसे किसी दूर सर्वर पर अपलोड करवाते हैं। Baby Goat Files इन सबको **100% लोकली** आपके डिवाइस पर खोलता, एडिट करता और प्रीव्यू करता है — एक प्यारे बेबी गोट साथी के साथ।",
+          "## यह क्यों ख़ास है",
+          "**+ Create New** दबाकर तुरंत किसी टेम्पलेट से शुरुआत करें, या **Pick File** (या Android Share मेनू) से कोई भी फ़ाइल पल भर में खोलें। इसका कोर बंडल **30 KB gzipped** से भी छोटा है ताकि धीमे नेटवर्क पर भी तुरंत खुले — PDF, Excel, Word, EPUB, ZIP, EXIF और ऑफ़लाइन OCR के भारी व्यूअर तभी लोड होते हैं जब आप वास्तव में वैसी फ़ाइल खोलते हैं।",
+          "कोई अकाउंट नहीं। कोई API की नहीं। कोई पॉप-अप नहीं। कोई क्लाउड सिंक नहीं। बस एक नरम, आरामदायक नोटबुक और फ़ाइल वर्कबेंच जो हमेशा आपके फ़ोन पर चले।",
+          "## अंदर क्या-क्या है",
+          "- **इंस्टेंट कोर एडिटर और सेफ़ प्रीव्यू:** `.txt`, `.md` (`marked` + `DOMPurify` से सैनिटाइज़्ड लाइव प्रीव्यू), `.json` (वैलिडेट, प्रीटी-प्रिंट, मिनिफ़ाई और कोलेप्सिबल ट्री व्यू), `.csv`/`.tsv`, `.html` (`<iframe sandbox=\"\">` सुरक्षित प्रीव्यू), `.xml`, `.yaml`, `.css`, `.js`, `.sql`, `.log`, `.ini`, और `.srt` (टाइमस्टैम्प चेकर)।\n- **आरामदायक राइटिंग टूल्स:** Undo/Redo, Sans/Mono फ़ॉन्ट टॉगल, लाइन रैप, शब्द/अक्षर गिनती, **Plain / Dot-Grid / Ruled** पेपर बैकग्राउंड, और `@media print` से साफ़ **Export PDF** (इमोजी और देवनागरी सहित)।\n- **लेज़ी-लोडेड डॉक्यूमेंट और आर्काइव व्यूअर:** बूट पर ज़ीरो ब्लोट — ज़रूरत पड़ने पर ही लोड होते हैं:\n  - **PDF** (`pdfjs-dist` कैनवास रेंडरर, ज़ूम, पेज नेविगेशन और सिलेक्टेबल टेक्स्ट)\n  - **स्प्रेडशीट** (`xlsx` — `.xlsx`, `.xls`, `.ods`, `.csv`, `.tsv` शीट टैब्स और `100 rows/page` पेजिनेशन के साथ)\n  - **Word डॉक्स** (`mammoth` `.docx` → साफ़ रीडेबल HTML)\n  - **आर्काइव** (`jszip` `.zip` पीकर — बिना एक्सट्रैक्ट किए अंदर की फ़ाइलों का प्रीव्यू और सिंगल-फ़ाइल डाउनलोड)\n  - **ई-बुक** (`.epub` चैप्टर-बाय-चैप्टर रीडर)\n  - **रीड-ओनली कोड** (`.py`, `.c`, `.cpp`, `.java`, `.sh` आदि लाइन नंबरों के साथ)\n- **इमेज इंस्पेक्टर और 100% ऑफ़लाइन OCR:** डाइमेंशन, फ़ाइल साइज़, MIME टाइप और EXIF मेटाडेटा (`exifr`) देखें। **Read Text (OCR)** टैप करते ही सेल्फ़-होस्टेड `tesseract.js` WASM + अंग्रेज़ी मॉडल (~2.8 MB, पहली बार कैश हो जाता है) `<canvas>` डाउनस्केलिंग (`max 1600px`) के साथ ऑफ़लाइन टेक्स्ट निकालकर कॉपी या `.txt` डाउनलोड के लिए देता है।\n- **ऑन-डिवाइस ड्राफ़्ट और यूनिवर्सल सेव:** ड्राफ़्ट लोकली IndexedDB में ऑटो-सेव होते हैं और `navigator.share()` या `<a download>` से कहीं भी शेयर/डाउनलोड किए जा सकते हैं।",
+          "### छोटे-छोटे डिटेल्स जो आपको पसंद आएँगे",
+          "- **5-स्टेट Baby Goat मैस्कॉट:** ख़ाली होम पर सोता हुआ, OCR के दौरान चश्मे में पढ़ता हुआ, भारी फ़ाइलों पर कागज़ सँभालता हुआ, सेव करने पर हार्ट-सील लिफ़ाफ़ा लिए और अनजान फ़ॉर्मेट पर हैरान होता हुआ।\n- **Warm Oat और Night Lamp थीम:** हल्की क्रीम लिनन थीम (`#faf6f0`) और रात के लिए आरामदायक नाइट लैंप डार्क मोड (`#1e1a17`) के बीच एक टैप में स्विच करें।\n- **सॉफ़्ट स्क्विशी UI:** गोल पिल-बटन, हल्का प्रेस-डाउन एनिमेशन, पेस्टल एक्सटेंशन बैज और सपोर्टेड फ़ोन पर हल्का हैप्टिक फ़ीडबैक।\n- **स्मार्ट बैक नेविगेशन:** फ़ोन का बैक बटन पहले ओपन शीट या फ़ाइल बंद करता है, फिर ऐप से बाहर निकलता है।",
+          "## ज़ीरो-फ़्रिक्शन ट्रस्ट",
+          "- **100% लोकल प्रोसेसिंग** — न कोई अपलोड, न कोई सर्वर\n- **ऑफ़लाइन काम करता है** — Service Worker कैशिंग और Android Web Share Target के साथ इंस्टॉल होने वाला PWA\n- **कोई अकाउंट नहीं, कोई ऐड नहीं, कोई ट्रैकिंग नहीं, कोई API की नहीं**\n- **मज़बूत सुरक्षा सैंडबॉक्स** — HTML प्रीव्यू `<iframe sandbox=\"\">` में चलता है, Markdown `DOMPurify` से साफ़ होता है, और कोई भी यूज़र स्क्रिप्ट `eval()` नहीं होती",
+          "## ऐसे काम आता है रोज़मर्रा में",
+          "1. **चलते-फिरते Markdown या JSON नोट्स:** डॉट-ग्रिड पेपर पर चेकलिस्ट लिखें, लाइव प्रीव्यू देखें और एक टैप में PDF या `.md` कॉपी सेव करें।\n2. **ZIP या स्प्रेडशीट अटैचमेंट झाँककर देखना:** Downloads फ़ोल्डर भरे बिना `.zip` के अंदर की फ़ाइलें देखें या `.xlsx` शीट स्क्रॉल करें।\n3. **ऑफ़लाइन फ़ोटो से टेक्स्ट निकालना:** रसीद, व्हाइटबोर्ड या प्रिंटेड नोट की फ़ोटो से एयरप्लेन मोड में भी टेक्स्ट निकालें और `.txt` में सेव करें।",
+          "## स्क्रीनशॉट वॉकथ्रू",
+          "![वार्म ओट मिल्क होम स्क्रीन — सोता हुआ बेबी गोट मैस्कॉट, Create New व Pick File बटन और सपोर्टेड फ़ॉर्मेट बैज](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/01-hero.png)",
+          "![डॉट-ग्रिड पेपर पर Markdown एडिटर — प्रीव्यू, Undo/Redo, फ़ॉन्ट, रैप, पेपर स्टाइल और PDF एक्सपोर्ट बटन के साथ](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/02-core-flow.png)",
+          "![सैनिटाइज़्ड लाइव Markdown प्रीव्यू — हेडिंग, ब्लॉककोट, लिस्ट, चेकलिस्ट और टैग्स के साथ](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/03-standout-feature.png)",
+          "![आरामदायक नाइट लैंप डार्क मोड में Markdown प्रीव्यू](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/04-theme-or-customization.png)",
+          "![Create a new file टेम्पलेट शीट — Markdown, TXT, JSON, CSV, HTML और SRT बैज के साथ](https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/05-payoff.png)"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/baby-goat-files/main/storefront/05-payoff.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2027-01-02",
+          "notes": {
+            "en": "Initial public release with the plush Oat Milk & Night Lamp themes, 5-state BabyGoat mascot, instant text/Markdown/JSON/CSV/HTML editor, lazy-loaded PDF/DOCX/XLSX/EPUB/ZIP viewers, EXIF inspector, and offline Tesseract OCR.",
+            "hi": "पहला पब्लिक लॉन्च — वार्म ओट मिल्क और नाइट लैंप थीम, 5-स्टेट बेबी गोट मैस्कॉट, इंस्टेंट टेक्स्ट/Markdown/JSON/CSV/HTML एडिटर, लेज़ी-लोडेड PDF/DOCX/XLSX/EPUB/ZIP व्यूअर, EXIF इंस्पेक्टर और ऑफ़लाइन Tesseract OCR के साथ।"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Finally a tiny, cozy phone app that just opens .md, .json, .srt, .zip, and random orphan files without nagging me to sign in or upload anything.",
+            "hi": "आख़िरकार एक प्यारा और हल्का ऐप मिला जो बिना लॉगिन या अपलोड के .md, .json, .srt, .zip और हर अजीब फ़ाइल फ़ॉर्मेट तुरंत खोल देता है।"
+          },
+          "author": "BP Atelier"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/baby-goat-files"
     }
   ]
 }
