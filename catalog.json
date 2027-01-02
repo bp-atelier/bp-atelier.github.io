@@ -1232,6 +1232,110 @@
       ],
       "hidden": false,
       "syncedFrom": "bp-atelier/meta-remover"
+    },
+    {
+      "slug": "sarkaari-edits",
+      "name": {
+        "en": "Sarkaari Edits",
+        "hi": "Sarkaari Edits"
+      },
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-28",
+      "lastUpdated": "2027-01-02",
+      "fileSize": "574 KB",
+      "badge": {
+        "en": "New",
+        "hi": "नया"
+      },
+      "launchUrl": "https://bp-atelier.github.io/sarkaari-edits/",
+      "githubUrl": "https://github.com/bp-atelier/sarkaari-edits",
+      "tags": [
+        "Offline-First",
+        "Utility",
+        "Photo Tool",
+        "PDF",
+        "Exam Forms",
+        "Privacy-First"
+      ],
+      "shortDesc": {
+        "en": "Resize exam photos, signatures, thumb impressions, and PDFs to exact KB ranges — 100% offline inside your phone browser.",
+        "hi": "SSC, UPSC, NEET या किसी भी फ़ॉर्म के लिए फ़ोटो, साइन और PDF को सटीक KB रेंज में तैयार करें — 100% ऑफ़लाइन, सीधे फ़ोन में।"
+      },
+      "longDesc": {
+        "en": [
+          "# Sarkaari Edits\n**Exact KB photos, signatures, and PDFs — straight on your phone.**",
+          "You spend twenty minutes filling out an exam form, hit upload, and get slapped with *\"File must be between 20 KB and 50 KB.\"* Worse, most online resizers ask you to upload your passport photo, signature, or Aadhaar card to a random server packed with pop-up ads. Sarkaari Edits flips that: everything happens right inside your browser, completely offline, and never leaves your phone.",
+          "## Why It Hits Different",
+          "There is no queue, no watermark, and no guesswork. Pick an exam preset (or type your own Min/Max KB), drop in a photo or PDF, tweak it with crisp tactile controls, and save a file engineered to pass strict portal validators on the first try.",
+          "Even the annoying math is handled for you. Some Indian portals count **1 KB as 1000 bytes (decimal)** while others count **1024 bytes (binary KiB)**. Sarkaari Edits aims straight inside the safe overlap window so both checks say green.",
+          "## What's Inside",
+          "- **16 Ready-to-Edit Portal Presets:** Starting presets for SSC / SBI / IBPS, SSC CGL, UPSC, RPSC / SSO, NEET (photo, signature, and thumb impression), RRB Railway, Certificate PDFs (`50–300 KB`, `100–500 KB`), ID Front + Back → A4 PDF merge, and Custom Image / PDF ranges. Every single field stays editable.\n- **Safe KB & KiB Range Solver:** Binary-searches JPEG quality (and scales unlocked images gently when needed). When a file ends up *too small*, it safely pads using valid JPEG COM (`0xFF 0xFE`) metadata or uncompressed PDF catalog padding—never junk bytes after EOF.\n- **Smart PDF Handling + Single-Page Preview:** If your PDF already fits the KB target, Sarkaari Edits passes it through untouched so vector text stays razor sharp. Need to check pages before processing? Flip through one page at a time with Prev/Next controls and page numbers.\n- **Combine ID / Images → One A4 PDF:** Select 1–8 photos (like Aadhaar front and back), reorder with arrow buttons, rotate 90°, and bundle them cleanly into a single A4 PDF.\n- **Crop, Rotate & Aspect Ratio Presets:** Switch freely between `Preset`, `Free`, `1:1`, `Passport (3.5:4.5)`, `3:4`, `4:3`, `16:9`, and `Signature (3:1)`. Going back from the Save screen keeps your exact crop intact instead of resetting it.\n- **Clean White Paper & High-Contrast B&W Filters:** Rescue phone photos of signatures and thumb impressions taken in dim room light or on slightly gray paper.\n- **Name & Date Footer Strip (Zero Stretching):** Adds a crisp white band underneath passport photos with your name and photo date, using cover-fit cropping so your face is never squished or covered.",
+          "### Little Details You'll Notice",
+          "- **Choose your save folder & rename at the end:** Output filename sits right on the Save screen, using the browser's native folder picker where supported (with clean download and Share fallbacks on mobile).\n- **Hardware Back navigation that behaves:** Pressing Back on your phone steps back through modals and screens instead of closing the app.\n- **Accidental pull-to-refresh protection:** Swiping down from the top won't wipe your in-progress crop or merge queue.\n- **Bilingual EN | हिं + Light & Dark themes:** Switch language instantly and toggle between sunlit paper Light mode and low-glare Dark mode—saved locally with zero flash on load.",
+          "## Zero-Friction Trust Bar",
+          "- **100% On-Device:** Strict Content Security Policy, zero uploads, zero external CDNs at runtime.\n- **Zero Ads & Zero Tracking:** No logins, no analytics, no cookies for ads, no telemetry.\n- **Offline Ready:** Install once as a PWA; the bundled service worker caches the app shell and PDF worker locally.\n- **Open Source:** MIT-licensed utility crafted by **BP Atelier**.",
+          "## Made For Moments Like This",
+          "- **Midnight exam deadline:** You need a `20–50 KB` SSC photo with your name and date printed neatly underneath, and you don't have a laptop nearby.\n- **Gray paper signature photo:** Your phone snap of a blue-ink signature keeps getting rejected as blurry or too big—hit *Clean White Paper*, set `10–20 KB`, done.\n- **Two-sided ID upload:** A portal asks for a single PDF under `300 KB` combining Aadhaar front and back. Snap both, reorder if needed, export one clean A4 PDF.",
+          "## Inside the App",
+          "![Main preset picker with search, exam categories, and offline-ready status](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/01-hero.png)",
+          "![Filtered presets and one-tap Camera, Gallery, PDF, and ID merge controls](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/02-core-flow.png)",
+          "![Step-by-step bilingual Help guide and collapsible FAQs](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/03-standout-feature.png)",
+          "![Low-glare Dark mode paired with instant Hindi UI switching](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/04-theme-or-customization.png)",
+          "![Creator details, website link, and optional offline-ready support modal](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/05-payoff.png)",
+          "> *Note: Always verify exact KB limits and pixel dimensions against the latest official recruitment or exam notice before uploading.*"
+        ],
+        "hi": [
+          "# Sarkaari Edits\n**सटीक KB में फ़ोटो, साइन और PDF — सीधे आपके फ़ोन पर।**",
+          "20 मिनट लगाकर फ़ॉर्म भरो, अपलोड पर टैप करो और स्क्रीन पर एरर आ जाए — *\"File must be between 20 KB and 50 KB.\"* ऊपर से ज़्यादातर ऑनलाइन रिसाइज़र ऐप पॉप-अप ऐड से भरे होते हैं और आपकी पासपोर्ट फ़ोटो, साइन या आधार कार्ड को किसी अनजान सर्वर पर अपलोड करवाते हैं। Sarkaari Edits इसका बिल्कुल उल्टा है: सारा काम सीधे आपके ब्राउज़र में, 100% ऑफ़लाइन होता है। कोई फ़ाइल फ़ोन से बाहर नहीं जाती।",
+          "## यह ऐप अलग क्यों लगता है",
+          "न कोई इंतज़ार, न वॉटरमार्क, न अंदाज़े से क्वालिटी गिराने की टेंशन। बस प्रीसेट चुनो (या अपना Min/Max KB डालो), फ़ोटो या PDF ऐड करो, हल्का-सा सेट करो और ऐसी फ़ाइल सेव करो जो पोर्टल पर पहली बार में पास हो जाए।",
+          "सबसे बड़ी झंझट वाला गणित भी ऐप खुद संभालता है। कुछ पोर्टल **1 KB = 1000 बाइट (decimal)** गिनते हैं और कुछ **1024 बाइट (binary KiB)**। यह ऐप दोनों के बीच की सेफ़ रेंज में फ़ाइल बनाता है ताकि दोनों नियम पास हों।",
+          "## ऐप में क्या-क्या मिलता है",
+          "- **16 एडिटेबल पोर्टल प्रीसेट:** SSC / SBI / IBPS, SSC CGL, UPSC, RPSC / SSO, NEET (फ़ोटो, साइन और अंगूठे का निशान), RRB रेलवे, सर्टिफ़िकेट PDF (`50–300 KB`, `100–500 KB`), ID आगे + पीछे → A4 PDF मर्ज, और कस्टम इमेज / PDF रेंज। हर नंबर आप बाद में खुद भी बदल सकते हो।\n- **सेफ़ KB और KiB रेंज सॉल्वर:** सही साइज़ के लिए अपने-आप बेस्ट JPEG क्वालिटी ढूँढता है। अगर फ़ाइल *बहुत छोटी* रह जाए, तो यह वैलिड JPEG COM मेटाडेटा या PDF कैटलॉग पैडिंग जोड़कर सुरक्षित तरीक़े से साइज़ पूरा करता है।\n- **स्मार्ट PDF हैंडलिंग + सिंगल-पेज प्रीव्यू:** अगर आपका PDF पहले से सही KB रेंज में है, तो ऐप उसे बिना छुए वैसे का वैसा रख देता है ताकि टेक्स्ट बिल्कुल शार्प रहे। साथ में Prev/Next बटन और पेज नंबर के साथ एक बार में एक पेज का प्रीव्यू देख सकते हो।\n- **ID / इमेज जोड़कर एक A4 PDF बनाएँ:** 1–8 फ़ोटो (जैसे आधार आगे-पीछे) चुनो, तीर से क्रम बदलो, 90° घुमाओ और एक साफ़ A4 PDF बना लो।\n- **क्रॉप, रोटेट और आस्पेक्ट रेशियो ऑप्शन:** `Preset`, `Free`, `1:1`, `Passport (3.5:4.5)`, `3:4`, `4:3`, `16:9` और `Signature (3:1)` में से चुनें। सेव स्क्रीन से \"पीछे\" दबाने पर भी आपका किया हुआ क्रॉप रीसेट नहीं होता।\n- **Clean White Paper और High Contrast B&W फ़िल्टर:** हल्की रोशनी या ग्रे कागज़ पर लिए गए साइन और अंगूठे के निशान को एक टैप में साफ़ सफ़ेद बैकग्राउंड देता है।\n- **नाम और तारीख़ की पट्टी (बिना फ़ोटो खिंचे):** पासपोर्ट फ़ोटो के नीचे साफ़ सफ़ेद पट्टी पर नाम और तारीख़ जोड़ें। कवर-फ़िट क्रॉप की वजह से चेहरा कभी खिंचता या कटता नहीं है।",
+          "### छोटे डीटेल्स जो काम आसान बनाते हैं",
+          "- **सेव स्क्रीन पर फ़ाइल का नाम और फ़ोल्डर पिकर:** सेव करते वक्त ही फ़ाइल का नाम बदल सकते हो। सपोर्टेड ब्राउज़र में खुद फ़ोल्डर चुन सकते हो, बाकी फ़ोन में डाउनलोड या शेयर का साफ़ ऑप्शन मिलता है।\n- **फ़ोन का Back बटन सही काम करता है:** बैक दबाने पर ऐप सीधे बंद होने की बजाय पिछले टैब या स्क्रीन पर जाता है।\n- **गलती से रीलोड नहीं होगा:** ऊपर से नीचे स्वाइप करने पर चल रहा काम रीसेट नहीं होता।\n- **इंग्लिश / हिंदी स्विच + लाइट और डार्क थीम:** एक टैप में भाषा और थीम बदलो — आपकी सेटिंग लोकली सेव रहती है।",
+          "## भरोसा करने की असली वजहें",
+          "- **100% आपके फ़ोन पर:** कोई अपलोड नहीं, कोई बाहरी CDN कॉल नहीं।\n- **कोई ऐड नहीं, कोई ट्रैकिंग नहीं:** न लॉगिन, न एनालिटिक्स, न विज्ञापन कुकीज़।\n- **ऑफ़लाइन तैयार:** एक बार PWA की तरह इंस्टॉल करो और कम नेटवर्क में भी आराम से चलाओ।\n- **ओपन सोर्स:** **BP Atelier** द्वारा बनाया गया MIT-लाइसेंस वाला मुफ़्त टूल।",
+          "## इन मौक़ों के लिए बना है",
+          "- **रात को फ़ॉर्म की आख़िरी तारीख़:** `20–50 KB` वाली SSC फ़ोटो पर नाम और तारीख़ चाहिए, और पास में लैपटॉप नहीं है।\n- **ग्रे कागज़ वाला साइन:** फ़ोन से खींचा हुआ साइन बार-बार रिजेक्ट हो रहा है — *सफ़ेद कागज़ (साफ़)* चुनो, `10–20 KB` सेट करो, काम ख़त्म।\n- **आधार आगे-पीछे एक PDF में:** पोर्टल `300 KB` के अंदर एक ही PDF माँग रहा है। दोनों फ़ोटो चुनो, क्रम सेट करो और A4 PDF सेव कर लो।",
+          "## स्क्रीनशॉट टूर",
+          "![सर्च, एग्ज़ाम कैटेगरी और ऑफ़लाइन-रेडी स्टेटस के साथ मेन स्क्रीन](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/01-hero.png)",
+          "![फ़िल्टर प्रीसेट और कैमरा, गैलरी, PDF व ID मर्ज बटन](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/02-core-flow.png)",
+          "![स्टेप-बाय-स्टेप मदद और खुलने-बंद होने वाले FAQ](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/03-standout-feature.png)",
+          "![आँखों को सुकून देने वाला डार्क मोड और हिंदी UI](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/04-theme-or-customization.png)",
+          "![निर्माता की जानकारी, वेबसाइट लिंक और सपोर्ट ऑप्शन](https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/05-payoff.png)",
+          "> *नोट: अपलोड करने से पहले ताज़ा आधिकारिक नोटिस से KB और पिक्सल नियम ज़रूर मिला लें।*"
+        ]
+      },
+      "thumbnail": "https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/cover.png",
+      "images": [
+        "https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/01-hero.png",
+        "https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/02-core-flow.png",
+        "https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/03-standout-feature.png",
+        "https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/04-theme-or-customization.png",
+        "https://raw.githubusercontent.com/bp-atelier/sarkaari-edits/main/storefront/05-payoff.png"
+      ],
+      "releaseNotes": [
+        {
+          "version": "v1.0.0",
+          "date": "2027-01-02",
+          "notes": {
+            "en": "Initial public launch with 16 editable portal presets, safe KB/KiB range solver, single-page PDF preview, aspect-ratio cropping, Name & Date strip without stretching, bilingual EN/HI UI, Light/Dark themes, and strict on-device processing.",
+            "hi": "पहला पब्लिक लॉन्च: 16 एडिटेबल प्रीसेट, सही KB/KiB रेंज सॉल्वर, सिंगल-पेज PDF प्रीव्यू, आस्पेक्ट रेशियो क्रॉप, बिना खिंचे नाम-तारीख़ की पट्टी, इंग्लिश/हिंदी स्विच, लाइट/डार्क थीम और 100% ऑफ़लाइन लोकल प्रोसेसिंग।"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "text": {
+            "en": "Finally a form photo and PDF resizer that actually stays inside both 1000-byte KB and 1024-byte KiB limits without uploading my Aadhaar anywhere.",
+            "hi": "आख़िरकार एक ऐसा ऐप जो बिना डॉक्यूमेंट कहीं अपलोड किए फ़ोटो और PDF को दोनों KB/KiB लिमिट के अंदर बिल्कुल सही फ़िट करता है।"
+          },
+          "author": "BP Atelier"
+        }
+      ],
+      "hidden": false,
+      "syncedFrom": "bp-atelier/sarkaari-edits"
     }
   ]
 }
